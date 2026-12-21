@@ -10,6 +10,7 @@
   --color-surface: var(--bg-surface);
   --color-subtle: var(--bg-subtle);
   --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
   --color-border-strong: var(--border-strong);
 
   --color-text-primary: var(--text-primary);
@@ -17,7 +18,15 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
 
+  --color-pastel-sky-bg: var(--pastel-sky-bg);
+  --color-pastel-sky-border: var(--pastel-sky-border);
+  --color-pastel-sky-ink: var(--pastel-sky-ink);
+  --color-pastel-sage-bg: var(--pastel-sage-bg);
+  --color-pastel-sage-border: var(--pastel-sage-border);
+  --color-pastel-sage-ink: var(--pastel-sage-ink);
+
   --color-tier-flagship-bg: var(--tier-flagship-bg);
+  --color-tier-flagship-hover: var(--tier-flagship-hover);
   --color-tier-flagship-ink: var(--tier-flagship-ink);
   --color-tier-flagship-text: var(--tier-flagship-text);
   --color-tier-flagship-tint: var(--tier-flagship-tint);
@@ -29,6 +38,7 @@
 
   --color-tier-featured-tint: var(--tier-featured-tint);
   --color-tier-featured-tint-ink: var(--tier-featured-tint-ink);
+  --color-tier-featured-border: var(--tier-featured-border);
 
   --color-tier-placeholder-border: var(--tier-placeholder-border);
   --color-tier-placeholder-tint: var(--tier-placeholder-tint);
@@ -36,6 +46,10 @@
 
   --color-tier-error-tint: var(--tier-error-tint);
   --color-tier-error-ink: var(--tier-error-ink);
+  --color-tier-error-border: var(--tier-error-border);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-modal: var(--shadow-modal);
 }
 
 @layer base {

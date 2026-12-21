@@ -1,32 +1,56 @@
-import { PORTFOLIO } from '../../data/portfolio';
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
+import {
+  PORTFOLIO,
+  TECH_CATEGORIES,
+  filterTechStack,
+  type TechFilter,
+} from '../../data/portfolio';
+import { cardVariants, sectionRevealVariants } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
+import { TechIcon } from '../ui/TechIcon';
 
 interface AboutSectionProps {
   previewMode: boolean;
 }
 
 export function AboutSection({ previewMode }: AboutSectionProps) {
-  const timelineItems = previewMode
-    ? PORTFOLIO.about.timeline.filter((item) => !item.isPlaceholder)
-    : PORTFOLIO.about.timeline;
+  const [activeCategory, setActiveCategory] = useState<TechFilter>('All');
+  const shouldReduceMotion = useReducedMotion();
+
+  const visibleTech = useMemo(
+    () => filterTechStack(PORTFOLIO.techStack, activeCategory),
+    [activeCategory],
+  );
 
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-b border-border-subtle py-16 md:py-24"
+      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-5 lg:col-span-5">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+        <motion.div
+          variants={sectionRevealVariants}
+          initial={shouldReduceMotion ? 'visible' : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <div className="mb-10 lg:mb-12">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+              About &amp; Technical Stack
+            </p>
             <h2
               id="about-heading"
-              className="text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[1.875rem]"
+              className="mt-2 text-[1.625rem] font-semibold leading-[1.18] tracking-[-0.025em] text-text-primary lg:text-[2.125rem]"
             >
-              About &amp; Education
+              Engineering practical software from UM Digos.
             </h2>
+          </div>
 
-            <div className="space-y-4 text-base leading-[1.65] text-text-secondary">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="space-y-4 text-base leading-[1.65] text-text-secondary lg:col-span-7 lg:text-[1.0625rem]">
               {PORTFOLIO.about.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="max-w-[65ch]">
                   {paragraph}
@@ -34,66 +58,134 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               ))}
             </div>
 
-            {(!PORTFOLIO.about.courseworkIsPlaceholder || !previewMode) && (
-              <div className="space-y-2 rounded-lg border border-dashed border-tier-placeholder-border bg-surface p-4">
-                <PlaceholderHint
-                  text="Editable coursework & honors note"
-                  previewMode={previewMode}
-                />
-                <p className="text-sm text-text-secondary">
-                  {PORTFOLIO.about.courseworkNote}
-                </p>
+            <aside
+              aria-label="Education and engineering focus"
+              className="space-y-5 rounded-2xl border border-pastel-sage-border bg-pastel-sage-bg/50 p-6 sm:p-7 lg:col-span-5"
+            >
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-pastel-sage-border bg-surface text-pastel-sage-ink">
+                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                    {PORTFOLIO.profile.institution}
+                  </h3>
+                  <p className="text-sm font-medium text-pastel-sage-ink">
+                    Student Developer · {PORTFOLIO.profile.location}
+                  </p>
+                </div>
               </div>
-            )}
+
+              <div className="space-y-2">
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
+                  Focus Pillars
+                </p>
+                <ul className="flex flex-wrap gap-2">
+                  {PORTFOLIO.about.focusPillars.map((pillar) => (
+                    <li
+                      key={pillar}
+                      className="rounded-lg border border-pastel-sage-border bg-surface px-3 py-1 text-sm font-medium text-text-primary"
+                    >
+                      {pillar}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {(!PORTFOLIO.about.courseworkIsPlaceholder || !previewMode) && (
+                <div className="space-y-2 rounded-xl border border-dashed border-tier-placeholder-border bg-surface/90 p-4">
+                  <PlaceholderHint
+                    text="Editable coursework note"
+                    previewMode={previewMode}
+                  />
+                  <p className="text-sm leading-[1.6] text-text-secondary">
+                    {PORTFOLIO.about.courseworkNote}
+                  </p>
+                </div>
+              )}
+            </aside>
           </div>
 
-          <div className="lg:col-span-7">
-            <ol className="space-y-6 border-l border-border-subtle pl-6">
-              {timelineItems.map((entry) => (
-                <li key={`${entry.period}-${entry.title}`} className="relative">
+          <div className="mt-14 space-y-6">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="space-y-1">
+                <div className="flex items-baseline gap-2.5">
+                  <h3 className="text-xl font-semibold tracking-[-0.015em] text-text-primary">
+                    Tech Stack
+                  </h3>
                   <span
-                    aria-hidden="true"
-                    className={`absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-canvas ${
-                      entry.isPlaceholder
-                        ? 'bg-tier-placeholder-border'
-                        : 'bg-text-primary'
-                    }`}
-                  />
-                  <div
-                    className={`rounded-lg border bg-surface p-5 ${
-                      entry.isPlaceholder
-                        ? 'border-dashed border-tier-placeholder-border'
-                        : 'border-border-subtle'
+                    aria-live="polite"
+                    className="font-mono text-[13px] text-text-muted"
+                  >
+                    {String(visibleTech.length).padStart(2, '0')}
+                  </span>
+                </div>
+                <p className="text-sm text-text-secondary">
+                  React-first frontend ecosystem backed by full-stack, mobile,
+                  database, and QA tooling.
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Filter tech stack by category"
+                className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-1"
+              >
+                {TECH_CATEGORIES.map((category) => {
+                  const isSelected = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveCategory(category)}
+                      className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
+                        isSelected
+                          ? 'border-tier-flagship-bg bg-tier-flagship-bg text-tier-flagship-ink'
+                          : 'border-border-subtle bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <AnimatePresence mode="popLayout">
+                {visibleTech.map((tech) => (
+                  <motion.div
+                    key={tech.id}
+                    layout="position"
+                    variants={cardVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className={`flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-3.5 py-3 transition-colors ${
+                      tech.primary
+                        ? 'border-pastel-sky-border bg-pastel-sky-bg/45 hover:border-tier-flagship-bg/60'
+                        : 'border-border-subtle bg-surface hover:border-border-hover'
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[12px] font-medium text-text-muted">
-                        {entry.period}
-                      </span>
-                      <span className="font-mono text-[12px] text-text-muted">
-                        {entry.org}
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <TechIcon name={tech.id} className="h-[22px] w-[22px]" />
+                      <span className="truncate text-sm font-medium text-text-primary">
+                        {tech.name}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                      {entry.title}
-                    </h3>
-                    <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
-                      {entry.detail}
-                    </p>
-                    {entry.isPlaceholder && (
-                      <div className="mt-3">
-                        <PlaceholderHint
-                          text="Edit in src/data/portfolio.ts → about.timeline"
-                          previewMode={previewMode}
-                        />
-                      </div>
+                    {tech.primary && (
+                      <span className="shrink-0 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[11px] font-semibold text-tier-flagship-tint-ink">
+                        Primary
+                      </span>
                     )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

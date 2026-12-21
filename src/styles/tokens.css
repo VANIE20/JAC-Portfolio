@@ -2,104 +2,124 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Monochrome Foundation */
-  --bg-canvas: #FAFAFA;
+  /* Soft Sky & Sage Editorial Foundation */
+  --bg-canvas: #F7FAFC;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F2F2F2;
-  --border-subtle: #E4E4E7;
-  --border-strong: #18181B;
+  --bg-subtle: #EDF4FA;
+  --border-subtle: #DCE6F0;
+  --border-hover: #BDD0E2;
+  --border-strong: #0F172A;
 
-  --text-primary: #09090B;
-  --text-secondary: #52525B;
-  --text-muted: #5E5E66;
-  --text-inverse: #FAFAFA;
-  --link-visited: #3F3F46;
+  /* Tinted Slate Typography (never flat gray) */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-inverse: #F8FAFC;
+  --link-visited: #3B5B8C;
 
-  /* Semantic Bright Importance Tiers (STRICTLY functional, never decorative) */
-  /* Tier 1: Flagship Project / Primary CTA / Focus Ring */
+  /* Soft Sky & Sage Pastel Surfaces */
+  --pastel-sky-bg: #EBF4FF;
+  --pastel-sky-border: #C7DFF7;
+  --pastel-sky-ink: #1D4ED8;
+  --pastel-sage-bg: #EBF7F1;
+  --pastel-sage-border: #C2E5D3;
+  --pastel-sage-ink: #065F46;
+
+  /* Bright Semantic Tiers (Functional Only) */
+  /* Tier 1: Vivid Cobalt — Flagship / Primary CTA / Focus Ring / Active Nav */
   --tier-flagship-bg: #1D4ED8;
+  --tier-flagship-hover: #1E40AF;
   --tier-flagship-ink: #FFFFFF;
   --tier-flagship-text: #1D4ED8;
-  --tier-flagship-tint: #EFF6FF;
-  --tier-flagship-tint-ink: #1E40AF;
+  --tier-flagship-tint: #E8F1FF;
+  --tier-flagship-tint-ink: #1E3A8A;
 
-  /* Tier 2: Live / Available / Open to Opportunities */
+  /* Tier 2: Vivid Emerald — Live / Available / Verified */
   --tier-live-dot: #059669;
-  --tier-live-tint: #ECFDF5;
-  --tier-live-tint-ink: #047857;
+  --tier-live-tint: #E6F9F0;
+  --tier-live-tint-ink: #065F46;
 
-  /* Tier 3: Featured / Technical Highlight (Signal Vermilion) */
-  --tier-featured-tint: #FFF7ED;
-  --tier-featured-tint-ink: #B43C0A;
+  /* Tier 3: Vivid Amber — Featured / Technical Highlight */
+  --tier-featured-tint: #FEF3C7;
+  --tier-featured-tint-ink: #92400E;
+  --tier-featured-border: #F59E0B;
 
   /* Tier 4: Editable Placeholder / Draft Slot (Hidden in Preview Mode) */
   --tier-placeholder-border: #D97706;
   --tier-placeholder-tint: #FFFBEB;
   --tier-placeholder-tint-ink: #92400E;
 
-  /* Validation / Error */
-  --tier-error-tint: #FEF2F2;
-  --tier-error-ink: #B91C1C;
+  /* Tier 5: Vivid Rose — Validation Error */
+  --tier-error-tint: #FFF1F2;
+  --tier-error-ink: #BE123C;
+  --tier-error-border: #F43F5E;
 
-  /* Interactive & Browser Surface Tokens */
+  /* Browser Surfaces & Elevation (Offset + Soft Blur, no halo) */
   --focus-ring: #1D4ED8;
-  --spotlight-rgb: 24, 24, 27;
-  --spotlight-alpha: 0.05;
   --selection-bg: #1D4ED8;
   --selection-ink: #FFFFFF;
-  --shadow-modal: 0 20px 50px -12px rgba(9, 9, 11, 0.18);
-  --header-bg: rgba(250, 250, 250, 0.85);
+  --header-bg: rgba(247, 250, 252, 0.86);
+  --shadow-card: 0 6px 20px -10px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 24px 56px -14px rgba(15, 23, 42, 0.20);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Monochrome Foundation */
-  --bg-canvas: #09090B;
-  --bg-surface: #111114;
-  --bg-subtle: #1B1B1F;
-  --border-subtle: #27272A;
-  --border-strong: #FAFAFA;
+  /* Deep Slate-Sky Foundation */
+  --bg-canvas: #0B1117;
+  --bg-surface: #111923;
+  --bg-subtle: #182330;
+  --border-subtle: #233142;
+  --border-hover: #354A63;
+  --border-strong: #E2E8F0;
 
-  --text-primary: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #909099;
-  --text-inverse: #09090B;
-  --link-visited: #D4D4D8;
+  /* Crisp Cool-Light Typography */
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #0B1117;
+  --link-visited: #93C5FD;
 
-  /* Tier 1: Flagship Project / Primary CTA / Focus Ring */
+  /* Dark-Calibrated Soft Sky & Sage Surfaces */
+  --pastel-sky-bg: #102238;
+  --pastel-sky-border: #1E3A5F;
+  --pastel-sky-ink: #93C5FD;
+  --pastel-sage-bg: #0F261F;
+  --pastel-sage-border: #1C4538;
+  --pastel-sage-ink: #6EE7B7;
+
+  /* Bright Semantic Tiers (Dark-Calibrated) */
   --tier-flagship-bg: #60A5FA;
-  --tier-flagship-ink: #09090B;
+  --tier-flagship-hover: #93C5FD;
+  --tier-flagship-ink: #0B1117;
   --tier-flagship-text: #60A5FA;
-  --tier-flagship-tint: #0F1F3D;
+  --tier-flagship-tint: #10233F;
   --tier-flagship-tint-ink: #93C5FD;
 
-  /* Tier 2: Live / Available / Open to Opportunities */
   --tier-live-dot: #10B981;
-  --tier-live-tint: #052E1F;
-  --tier-live-tint-ink: #34D399;
+  --tier-live-tint: #0A2A20;
+  --tier-live-tint-ink: #6EE7B7;
 
-  /* Tier 3: Featured / Technical Highlight */
-  --tier-featured-tint: #2C1608;
-  --tier-featured-tint-ink: #FB923C;
+  --tier-featured-tint: #2D1F08;
+  --tier-featured-tint-ink: #FCD34D;
+  --tier-featured-border: #F59E0B;
 
-  /* Tier 4: Editable Placeholder / Draft Slot */
-  --tier-placeholder-border: #D97706;
-  --tier-placeholder-tint: #291D06;
-  --tier-placeholder-tint-ink: #FBBF24;
+  --tier-placeholder-border: #F59E0B;
+  --tier-placeholder-tint: #261A06;
+  --tier-placeholder-tint-ink: #FCD34D;
 
-  /* Validation / Error */
-  --tier-error-tint: #2A0E0E;
-  --tier-error-ink: #F87171;
+  --tier-error-tint: #2F1017;
+  --tier-error-ink: #FDA4AF;
+  --tier-error-border: #FB7185;
 
-  /* Interactive & Browser Surface Tokens */
+  /* Browser Surfaces & Elevation */
   --focus-ring: #60A5FA;
-  --spotlight-rgb: 250, 250, 250;
-  --spotlight-alpha: 0.06;
   --selection-bg: #60A5FA;
-  --selection-ink: #09090B;
-  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.72);
-  --header-bg: rgba(9, 9, 11, 0.85);
+  --selection-ink: #0B1117;
+  --header-bg: rgba(11, 17, 23, 0.86);
+  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 28px 64px -14px rgba(0, 0, 0, 0.72);
 }
 
 /* Themed Browser Surfaces */
@@ -110,7 +130,7 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: var(--border-subtle) transparent;
+  scrollbar-color: var(--border-hover) transparent;
   scrollbar-width: thin;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -138,38 +158,6 @@ a.editorial-link:visited {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-}
-
-/* Pure CSS Pointer-Fine Hover Spotlight */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(var(--spotlight-rgb), var(--spotlight-alpha)),
-    transparent 70%
-  );
-  transition: opacity 160ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spotlight-card::before {
-    display: none;
-  }
 }
 
 /* Horizontal mobile tabs helper */

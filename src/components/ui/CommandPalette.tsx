@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
+  Award,
   Copy,
   Eye,
   FolderKanban,
@@ -10,13 +11,17 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import type { ProjectItem } from '../../data/portfolio';
+import {
+  NAV_SECTIONS,
+  type CertificationItem,
+  type ProjectItem,
+} from '../../data/portfolio';
 import type { Theme } from '../../lib/theme';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 
 interface CommandItem {
   id: string;
-  group: 'Navigation' | 'Projects' | 'Actions';
+  group: 'Navigation' | 'Projects' | 'Certifications' | 'Actions';
   label: string;
   hint: string;
   keywords: string;
@@ -27,6 +32,7 @@ interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   projects: readonly ProjectItem[];
+  certifications: readonly CertificationItem[];
   theme: Theme;
   previewMode: boolean;
   onToggleTheme: () => void;
@@ -34,12 +40,14 @@ interface CommandPaletteProps {
   onCopyEmail: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenProject: (project: ProjectItem) => void;
+  onOpenCertification: (cert: CertificationItem) => void;
 }
 
 export function CommandPalette({
   open,
   onClose,
   projects,
+  certifications,
   theme,
   previewMode,
   onToggleTheme,
@@ -47,6 +55,7 @@ export function CommandPalette({
   onCopyEmail,
   onNavigateSection,
   onOpenProject,
+  onOpenCertification,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -58,40 +67,28 @@ export function CommandPalette({
       ? projects.filter((project) => !project.isPlaceholder)
       : projects;
 
-    const navCommands: CommandItem[] = [
-      {
-        id: 'nav-work',
-        group: 'Navigation',
-        label: 'Jump to Selected Work',
-        hint: '#work',
-        keywords: 'projects portfolio rivalry terrain work',
-        onSelect: () => onNavigateSection('work'),
-      },
-      {
-        id: 'nav-skills',
-        group: 'Navigation',
-        label: 'Jump to Skills & Tooling',
-        hint: '#skills',
-        keywords: 'skills stack typescript react threejs windows',
-        onSelect: () => onNavigateSection('skills'),
-      },
-      {
-        id: 'nav-about',
-        group: 'Navigation',
-        label: 'Jump to About & UM Digos Timeline',
-        hint: '#about',
-        keywords: 'about bio education um digos timeline',
-        onSelect: () => onNavigateSection('about'),
-      },
-      {
-        id: 'nav-contact',
-        group: 'Navigation',
-        label: 'Jump to Contact',
-        hint: '#contact',
-        keywords: 'contact email form reach out',
-        onSelect: () => onNavigateSection('contact'),
-      },
-    ];
+    const visibleCertifications = previewMode
+      ? certifications.filter((cert) => !cert.isPlaceholder)
+      : certifications;
+
+    const navKeywords: Record<string, string> = {
+      home: 'hero top intro profile portrait',
+      about: 'bio education um digos tech stack react skills',
+      experience: 'timeline work internships achievements honors',
+      certifications: 'certificates credentials awards badges',
+      contributions: 'open source community pull requests docs',
+      projects: 'work portfolio rivalry terrain sk tourna diagnostics',
+      contacts: 'contact email form manila clock github linkedin resume',
+    };
+
+    const navCommands: CommandItem[] = NAV_SECTIONS.map((section) => ({
+      id: `nav-${section.id}`,
+      group: 'Navigation',
+      label: `Jump to ${section.label}`,
+      hint: `#${section.id}`,
+      keywords: `${section.label} ${section.id} ${navKeywords[section.id] ?? ''}`,
+      onSelect: () => onNavigateSection(section.id),
+    }));
 
     const projectCommands: CommandItem[] = visibleProjects.map((project) => ({
       id: `project-${project.id}`,
@@ -100,6 +97,15 @@ export function CommandPalette({
       hint: project.category,
       keywords: `${project.title} ${project.tagline} ${project.category} ${project.stack.join(' ')}`,
       onSelect: () => onOpenProject(project),
+    }));
+
+    const certCommands: CommandItem[] = visibleCertifications.map((cert) => ({
+      id: `cert-${cert.id}`,
+      group: 'Certifications',
+      label: cert.title,
+      hint: cert.date,
+      keywords: `${cert.title} ${cert.issuer} ${cert.credentialId} ${cert.skills.join(' ')}`,
+      onSelect: () => onOpenCertification(cert),
     }));
 
     const actionCommands: CommandItem[] = [
@@ -132,13 +138,20 @@ export function CommandPalette({
       },
     ];
 
-    return [...projectCommands, ...navCommands, ...actionCommands];
+    return [
+      ...projectCommands,
+      ...navCommands,
+      ...certCommands,
+      ...actionCommands,
+    ];
   }, [
     projects,
+    certifications,
     theme,
     previewMode,
     onNavigateSection,
     onOpenProject,
+    onOpenCertification,
     onToggleTheme,
     onTogglePreview,
     onCopyEmail,
@@ -228,7 +241,7 @@ export function CommandPalette({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.14 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
             aria-hidden="true"
           />
 
@@ -256,7 +269,7 @@ export function CommandPalette({
               ease: EASE_CRISP,
             }}
             style={{ boxShadow: 'var(--shadow-modal)' }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-lg border border-border-subtle bg-surface"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-border-subtle bg-surface"
           >
             <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3">
               <Search
@@ -268,8 +281,8 @@ export function CommandPalette({
                 type="text"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search projects, sections, or actions..."
-                aria-label="Search commands and projects"
+                placeholder="Search sections, projects, or certifications..."
+                aria-label="Search sections, projects, and commands"
                 aria-controls="command-palette-list"
                 aria-activedescendant={
                   activeItem ? `cmd-option-${activeItem.id}` : undefined
@@ -280,7 +293,7 @@ export function CommandPalette({
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-subtle hover:text-text-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-subtle hover:text-text-primary"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -290,7 +303,7 @@ export function CommandPalette({
               {filtered.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 px-4 py-10 text-center">
                   <p className="text-sm text-text-secondary">
-                    No matching commands or projects.
+                    No matching sections or projects.
                   </p>
                   <button
                     type="button"
@@ -298,7 +311,7 @@ export function CommandPalette({
                       setQuery('');
                       inputRef.current?.focus();
                     }}
-                    className="inline-flex min-h-[40px] items-center rounded-md border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-medium text-text-primary transition-colors hover:border-border-strong"
+                    className="inline-flex min-h-[40px] items-center rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
                   >
                     Clear search
                   </button>
@@ -323,46 +336,52 @@ export function CommandPalette({
                           type="button"
                           onMouseEnter={() => setActiveIndex(index)}
                           onClick={() => executeItem(item)}
-                          className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                             isActive
-                              ? 'bg-subtle text-text-primary'
-                              : 'text-text-secondary hover:bg-subtle/60'
+                              ? 'bg-pastel-sky-bg text-pastel-sky-ink'
+                              : 'text-text-secondary hover:bg-subtle/70'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 truncate">
                             {item.group === 'Projects' && (
                               <FolderKanban
-                                className="h-4 w-4 shrink-0 text-text-muted"
+                                className="h-4 w-4 shrink-0 opacity-75"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {item.group === 'Certifications' && (
+                              <Award
+                                className="h-4 w-4 shrink-0 opacity-75"
                                 aria-hidden="true"
                               />
                             )}
                             {item.group === 'Navigation' && (
                               <ArrowRight
-                                className="h-4 w-4 shrink-0 text-text-muted"
+                                className="h-4 w-4 shrink-0 opacity-75"
                                 aria-hidden="true"
                               />
                             )}
                             {item.id === 'action-theme' &&
                               (theme === 'dark' ? (
                                 <Sun
-                                  className="h-4 w-4 shrink-0 text-text-muted"
+                                  className="h-4 w-4 shrink-0 opacity-75"
                                   aria-hidden="true"
                                 />
                               ) : (
                                 <Moon
-                                  className="h-4 w-4 shrink-0 text-text-muted"
+                                  className="h-4 w-4 shrink-0 opacity-75"
                                   aria-hidden="true"
                                 />
                               ))}
                             {item.id === 'action-preview' && (
                               <Eye
-                                className="h-4 w-4 shrink-0 text-text-muted"
+                                className="h-4 w-4 shrink-0 opacity-75"
                                 aria-hidden="true"
                               />
                             )}
                             {item.id === 'action-copy-email' && (
                               <Copy
-                                className="h-4 w-4 shrink-0 text-text-muted"
+                                className="h-4 w-4 shrink-0 opacity-75"
                                 aria-hidden="true"
                               />
                             )}
@@ -370,7 +389,7 @@ export function CommandPalette({
                               {item.label}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[12px] text-text-muted">
+                          <span className="shrink-0 font-mono text-[12px] opacity-75">
                             {item.hint}
                           </span>
                         </button>

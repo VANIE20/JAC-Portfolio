@@ -1,0 +1,194 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDownRight, Award, Trophy } from 'lucide-react';
+import { PORTFOLIO } from '../../data/portfolio';
+import { sectionRevealVariants } from '../../lib/motion';
+import { PlaceholderHint } from '../ui/PlaceholderHint';
+
+interface ExperienceSectionProps {
+  previewMode: boolean;
+}
+
+export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  const visibleExperience = previewMode
+    ? PORTFOLIO.experience.filter((item) => !item.isPlaceholder)
+    : PORTFOLIO.experience;
+
+  const visibleAchievements = previewMode
+    ? PORTFOLIO.achievements.filter((item) => !item.isPlaceholder)
+    : PORTFOLIO.achievements;
+
+  const allHidden =
+    visibleExperience.length === 0 && visibleAchievements.length === 0;
+
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+        <motion.div
+          variants={sectionRevealVariants}
+          initial={shouldReduceMotion ? 'visible' : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <div className="mb-10 lg:mb-12">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+              Experience &amp; Honors
+            </p>
+            <h2
+              id="experience-heading"
+              className="mt-2 text-[1.625rem] font-semibold leading-[1.18] tracking-[-0.025em] text-text-primary lg:text-[2.125rem]"
+            >
+              Experience &amp; Achievements
+            </h2>
+            <p className="mt-2.5 max-w-[62ch] text-base text-text-secondary">
+              Timeline slots for internships, campus roles, and academic
+              recognition—toggle Preview Mode anytime to inspect the
+              recruiter-ready view.
+            </p>
+          </div>
+
+          {allHidden ? (
+            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-6 sm:flex-row sm:items-center sm:p-8">
+              <div className="space-y-1.5">
+                <p className="font-display text-lg font-semibold text-text-primary">
+                  Updating for the current UM Digos term
+                </p>
+                <p className="max-w-[60ch] text-sm leading-[1.6] text-text-secondary">
+                  Academic honors and internship experience entries are being
+                  updated for the current UM Digos term. Explore shipped
+                  engineering work in Projects below.
+                </p>
+              </div>
+              <a
+                href="#projects"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+              >
+                <span>Jump to Projects</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <ol className="space-y-6 border-l border-border-subtle pl-4 sm:pl-6">
+                  {visibleExperience.map((item) => (
+                    <li key={item.id} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-[21px] top-6 h-2.5 w-2.5 rounded-full border-2 border-canvas sm:-left-[29px] ${
+                          item.isPlaceholder
+                            ? 'bg-tier-placeholder-border'
+                            : 'bg-tier-flagship-bg'
+                        }`}
+                      />
+                      <article
+                        className={`rounded-2xl border bg-surface p-6 shadow-card ${
+                          item.isPlaceholder
+                            ? 'border-dashed border-tier-placeholder-border'
+                            : 'border-border-subtle'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-[13px] font-medium text-text-muted">
+                            {item.period}
+                          </span>
+                          <span className="font-mono text-[12px] text-text-muted">
+                            {item.location}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                          {item.role}
+                        </h3>
+                        <p className="mt-0.5 text-sm font-medium text-pastel-sky-ink">
+                          {item.organization}
+                        </p>
+
+                        <ul className="mt-4 space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
+                          {item.bullets.map((bullet) => (
+                            <li key={bullet} className="flex gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-text-muted"
+                              />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {item.isPlaceholder && (
+                          <div className="mt-4">
+                            <PlaceholderHint
+                              text={`Edit in src/data/portfolio.ts → id: "${item.id}"`}
+                              previewMode={previewMode}
+                            />
+                          </div>
+                        )}
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <aside
+                aria-label="Achievements and honors"
+                className="rounded-2xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-6 lg:col-span-4"
+              >
+                <div className="mb-5 flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-pastel-sky-border bg-surface text-pastel-sky-ink">
+                    <Trophy className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                    Achievements &amp; Honors
+                  </h3>
+                </div>
+
+                <ul className="space-y-4">
+                  {visibleAchievements.map((achievement) => (
+                    <li
+                      key={achievement.id}
+                      className={`rounded-xl border bg-surface p-4 ${
+                        achievement.isPlaceholder
+                          ? 'border-dashed border-tier-placeholder-border'
+                          : 'border-border-subtle'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 text-pastel-sky-ink">
+                          <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span className="font-mono text-[12px] font-medium">
+                            {achievement.year}
+                          </span>
+                        </div>
+                        {achievement.isPlaceholder && (
+                          <PlaceholderHint
+                            text="Draft"
+                            previewMode={previewMode}
+                          />
+                        )}
+                      </div>
+                      <h4 className="mt-2 font-display text-[0.9375rem] font-semibold text-text-primary">
+                        {achievement.title}
+                      </h4>
+                      <p className="mt-0.5 text-xs font-medium text-text-muted">
+                        {achievement.issuer}
+                      </p>
+                      <p className="mt-2 text-sm leading-[1.55] text-text-secondary">
+                        {achievement.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

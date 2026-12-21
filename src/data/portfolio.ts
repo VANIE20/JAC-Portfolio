@@ -1,15 +1,17 @@
 /**
  * ============================================================================
- * JHUVANIE PORTFOLIO — SINGLE SOURCE OF TRUTH
+ * JHUVANIE PORTFOLIO v2 — SINGLE SOURCE OF TRUTH
  * ============================================================================
- * Edit this file to update your profile, links, availability, projects,
- * skills, and UM Digos timeline.
+ * Edit this file to update your profile, portrait URL, links, availability,
+ * tech stack, experience, achievements, certifications, contributions,
+ * and projects.
  *
  * Tips for future updates:
- * 1. Replace placeholder email/social URLs and set `isPlaceholder: false`.
- * 2. When a draft project is ready to publish, move it out of 'Drafts',
- *    set `isPlaceholder: false`, and choose a tier ('featured' | 'standard').
- * 3. Toggle "Preview" in the header to verify how recruiters see the site
+ * 1. Add your portrait path (e.g. '/avatar.jpg' in public/) to `profile.avatarUrl`.
+ * 2. Replace placeholder email/social URLs and set `isPlaceholder: false`.
+ * 3. Replace dummy entries in `experience`, `achievements`, `certifications`,
+ *    and `contributions` as you publish real records and flip `isPlaceholder: false`.
+ * 4. Toggle "Preview" in the header to verify how recruiters see the site
  *    with all editable placeholder hints & draft slots hidden.
  * ============================================================================
  */
@@ -29,13 +31,92 @@ export type ProjectCategory =
 
 export type ProjectFilter = 'All' | ProjectCategory;
 
-export type SkillCategory =
-  | 'Frontend & UI'
-  | '3D & Graphics'
-  | 'Systems & Tooling'
-  | 'Workflow';
+export type TechCategory =
+  | 'Frontend'
+  | 'Backend'
+  | 'Mobile'
+  | 'Database'
+  | 'Tools';
 
-export type SkillFilter = 'All' | SkillCategory;
+export type TechFilter = 'All' | TechCategory;
+
+export type TechIconKey =
+  | 'react'
+  | 'typescript'
+  | 'nextjs'
+  | 'tailwind'
+  | 'vite'
+  | 'html5'
+  | 'css3'
+  | 'bootstrap'
+  | 'nodejs'
+  | 'express'
+  | 'php'
+  | 'laravel'
+  | 'python'
+  | 'react-native'
+  | 'flutter'
+  | 'dart'
+  | 'postgresql'
+  | 'mysql'
+  | 'mongodb'
+  | 'prisma'
+  | 'git'
+  | 'github'
+  | 'docker'
+  | 'vscode'
+  | 'figma'
+  | 'postman'
+  | 'playwright';
+
+export interface TechStackItem {
+  id: TechIconKey;
+  name: string;
+  category: TechCategory;
+  primary?: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  location: string;
+  bullets: string[];
+  isPlaceholder: boolean;
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  detail: string;
+  isPlaceholder: boolean;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  summary: string;
+  skills: TechIconKey[];
+  verifyUrl?: string;
+  isPlaceholder: boolean;
+}
+
+export interface ContributionItem {
+  id: string;
+  title: string;
+  target: string;
+  category: 'Frontend' | 'Tooling' | 'Docs' | 'Community';
+  year: string;
+  summary: string;
+  href?: string;
+  isPlaceholder: boolean;
+}
 
 export interface ProjectItem {
   id: string;
@@ -55,46 +136,68 @@ export interface ProjectItem {
   placeholderHint?: string;
 }
 
+export type SocialChannelId = 'github' | 'linkedin' | 'email' | 'resume';
+
+export interface SocialLinkItem {
+  id: SocialChannelId;
+  label: string;
+  handle: string;
+  href: string;
+  isPlaceholder?: boolean;
+}
+
+export type ContactTopic =
+  | 'Internship'
+  | 'Project Collab'
+  | 'Freelance'
+  | 'General Inquiry';
+
 export interface PortfolioData {
   profile: {
     name: string;
     handle: string;
+    roleTag: string;
     headline: string;
     subheadline: string;
     institution: string;
     shortInstitution: string;
     location: string;
+    timezone: string;
+    avatarUrl?: string;
+    avatarAlt: string;
     availability: {
       active: boolean;
       label: string;
     };
     email: string;
     emailIsPlaceholder: boolean;
-    nowItems: Array<{ label: string; value: string; isPlaceholder?: boolean }>;
-    socials: Array<{ label: string; href: string; isPlaceholder?: boolean }>;
+    factStrip: Array<{ label: string; value: string }>;
+    socials: SocialLinkItem[];
   };
-  projects: ProjectItem[];
-  skills: Array<{
-    category: SkillCategory;
-    summary: string;
-    items: Array<{
-      name: string;
-      level: 'Primary' | 'Production' | 'Exploring';
-    }>;
-  }>;
   about: {
     paragraphs: string[];
+    focusPillars: string[];
     courseworkNote: string;
     courseworkIsPlaceholder: boolean;
-    timeline: Array<{
-      period: string;
-      title: string;
-      org: string;
-      detail: string;
-      isPlaceholder?: boolean;
-    }>;
   };
+  techStack: TechStackItem[];
+  experience: ExperienceItem[];
+  achievements: AchievementItem[];
+  certifications: CertificationItem[];
+  contributions: ContributionItem[];
+  projects: ProjectItem[];
+  contactTopics: readonly ContactTopic[];
 }
+
+export const NAV_SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contributions', label: 'Contributions' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contacts', label: 'Contacts' },
+] as const;
 
 export const PROJECT_CATEGORIES: readonly ProjectFilter[] = [
   'All',
@@ -104,12 +207,13 @@ export const PROJECT_CATEGORIES: readonly ProjectFilter[] = [
   'Drafts',
 ] as const;
 
-export const SKILL_CATEGORIES: readonly SkillFilter[] = [
+export const TECH_CATEGORIES: readonly TechFilter[] = [
   'All',
-  'Frontend & UI',
-  '3D & Graphics',
-  'Systems & Tooling',
-  'Workflow',
+  'Frontend',
+  'Backend',
+  'Mobile',
+  'Database',
+  'Tools',
 ] as const;
 
 export function filterProjects(
@@ -128,17 +232,71 @@ export function filterProjects(
   });
 }
 
+export function filterTechStack(
+  items: readonly TechStackItem[],
+  category: TechFilter,
+): TechStackItem[] {
+  if (category === 'All') {
+    return [...items];
+  }
+  return items.filter((item) => item.category === category);
+}
+
+/**
+ * Maps free-form project stack labels to a matching inline SVG TechIconKey when available.
+ */
+export function resolveTechIconKey(label: string): TechIconKey | null {
+  const normalized = label.trim().toLowerCase();
+  const map: Record<string, TechIconKey> = {
+    react: 'react',
+    typescript: 'typescript',
+    'next.js': 'nextjs',
+    nextjs: 'nextjs',
+    'tailwind css': 'tailwind',
+    tailwind: 'tailwind',
+    vite: 'vite',
+    html5: 'html5',
+    css3: 'css3',
+    bootstrap: 'bootstrap',
+    'node.js': 'nodejs',
+    'node test': 'nodejs',
+    express: 'express',
+    php: 'php',
+    laravel: 'laravel',
+    python: 'python',
+    'react native': 'react-native',
+    flutter: 'flutter',
+    dart: 'dart',
+    postgresql: 'postgresql',
+    mysql: 'mysql',
+    mongodb: 'mongodb',
+    prisma: 'prisma',
+    git: 'git',
+    github: 'github',
+    docker: 'docker',
+    'vs code': 'vscode',
+    figma: 'figma',
+    postman: 'postman',
+    playwright: 'playwright',
+  };
+  return map[normalized] ?? null;
+}
+
 export const PORTFOLIO: PortfolioData = {
   profile: {
     name: 'Jhuvanie',
     handle: '@jhuvanie',
-    headline:
-      'Jhuvanie — Building fast web apps, 3D tools & systems software.',
+    roleTag: 'React & TS',
+    headline: 'Jhuvanie — React-first web apps, 3D tools & systems software.',
     subheadline:
       'Student developer at University of Mindanao Digos City focused on typed React interfaces, procedural 3D tooling, and practical software for campus and community organizations.',
     institution: 'University of Mindanao Digos City',
     shortInstitution: 'UM Digos',
     location: 'Digos City, PH',
+    timezone: 'Asia/Manila',
+    // EDIT: Add your portrait image in public/ (e.g. '/jhuvanie-portrait.jpg') and set avatarUrl here.
+    avatarUrl: undefined,
+    avatarAlt: 'Portrait of Jhuvanie',
     availability: {
       active: true,
       label: 'Open to internships & project collabs',
@@ -146,37 +304,260 @@ export const PORTFOLIO: PortfolioData = {
     // EDIT: Replace with your real public contact email and set emailIsPlaceholder: false
     email: 'jhuvanie.dev@example.com',
     emailIsPlaceholder: true,
-    nowItems: [
-      { label: 'Location', value: 'Digos City, PH' },
+    factStrip: [
       { label: 'Campus', value: 'UM Digos' },
-      { label: 'Focus', value: 'Full-Stack · 3D · Systems' },
-      { label: 'Shipped', value: '4 Projects + 2 Drafts' },
+      { label: 'Base', value: 'Digos City, PH' },
+      { label: 'Shipped', value: '4 Builds' },
     ],
     // EDIT: Update hrefs with your live GitHub, LinkedIn, and hosted Resume PDF URL
     socials: [
       {
+        id: 'github',
         label: 'GitHub',
+        handle: '@jhuvanie',
         href: 'https://github.com/jhuvanie',
         isPlaceholder: true,
       },
       {
+        id: 'linkedin',
         label: 'LinkedIn',
+        handle: 'in/jhuvanie',
         href: 'https://linkedin.com/in/jhuvanie',
         isPlaceholder: true,
       },
       {
+        id: 'email',
+        label: 'Email',
+        handle: 'Direct mailto',
+        href: 'mailto:jhuvanie.dev@example.com',
+        isPlaceholder: true,
+      },
+      {
+        id: 'resume',
         label: 'Resume PDF',
-        href: '#contact',
+        handle: 'Download CV',
+        href: '#contacts',
         isPlaceholder: true,
       },
     ],
   },
 
+  about: {
+    paragraphs: [
+      'I am Jhuvanie, a student developer at the University of Mindanao Digos City. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a tournament bracket platform for local organizers, a math-driven 3D terrain lab in the browser, or a hardware-safe Windows overlay.',
+      'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and barangay environments.',
+    ],
+    focusPillars: ['React & TypeScript', 'Procedural 3D', 'Windows Systems'],
+    // EDIT: Replace with your exact degree program, year level, or notable coursework
+    courseworkNote:
+      'Add your exact degree track, year standing, or key UM Digos coursework in src/data/portfolio.ts.',
+    courseworkIsPlaceholder: true,
+  },
+
+  techStack: [
+    // Frontend (8) — React strictly first with primary flag
+    { id: 'react', name: 'React', category: 'Frontend', primary: true },
+    { id: 'typescript', name: 'TypeScript', category: 'Frontend' },
+    { id: 'nextjs', name: 'Next.js', category: 'Frontend' },
+    { id: 'tailwind', name: 'Tailwind CSS', category: 'Frontend' },
+    { id: 'vite', name: 'Vite', category: 'Frontend' },
+    { id: 'html5', name: 'HTML5', category: 'Frontend' },
+    { id: 'css3', name: 'CSS3', category: 'Frontend' },
+    { id: 'bootstrap', name: 'Bootstrap', category: 'Frontend' },
+
+    // Backend (5)
+    { id: 'nodejs', name: 'Node.js', category: 'Backend' },
+    { id: 'express', name: 'Express', category: 'Backend' },
+    { id: 'php', name: 'PHP', category: 'Backend' },
+    { id: 'laravel', name: 'Laravel', category: 'Backend' },
+    { id: 'python', name: 'Python', category: 'Backend' },
+
+    // Mobile (3)
+    { id: 'react-native', name: 'React Native', category: 'Mobile' },
+    { id: 'flutter', name: 'Flutter', category: 'Mobile' },
+    { id: 'dart', name: 'Dart', category: 'Mobile' },
+
+    // Database (4)
+    { id: 'postgresql', name: 'PostgreSQL', category: 'Database' },
+    { id: 'mysql', name: 'MySQL', category: 'Database' },
+    { id: 'mongodb', name: 'MongoDB', category: 'Database' },
+    { id: 'prisma', name: 'Prisma', category: 'Database' },
+
+    // Tools (7)
+    { id: 'git', name: 'Git', category: 'Tools' },
+    { id: 'github', name: 'GitHub', category: 'Tools' },
+    { id: 'docker', name: 'Docker', category: 'Tools' },
+    { id: 'vscode', name: 'VS Code', category: 'Tools' },
+    { id: 'figma', name: 'Figma', category: 'Tools' },
+    { id: 'postman', name: 'Postman', category: 'Tools' },
+    { id: 'playwright', name: 'Playwright', category: 'Tools' },
+  ],
+
+  experience: [
+    {
+      id: 'exp-slot-intern',
+      role: 'Software Engineering Intern (Editable Slot)',
+      organization: 'Company or Engineering Team Name',
+      period: '2026 — Upcoming',
+      location: 'Digos City / Remote',
+      bullets: [
+        'Replace with your internship team scope, primary frontend or full-stack deliverables, and shipped impact.',
+        'Include measurable outcomes such as response time, accessibility checks, or test coverage.',
+      ],
+      isPlaceholder: true,
+    },
+    {
+      id: 'exp-slot-campus',
+      role: 'Student Developer / Organization Builder (Editable Slot)',
+      organization: 'UM Digos Student Computing Org',
+      period: '2025 — Present',
+      location: 'University of Mindanao Digos City',
+      bullets: [
+        'Document campus events, developer workshops, or student software initiatives you helped organize.',
+        'Highlight peer code reviews, UI architecture work, or community collaboration.',
+      ],
+      isPlaceholder: true,
+    },
+    {
+      id: 'exp-slot-freelance',
+      role: 'Independent Web Builder (Editable Slot)',
+      organization: 'Local Community & Client Projects',
+      period: '2025 — Present',
+      location: 'Digos City, PH',
+      bullets: [
+        'Summarize freelance or volunteer web builds delivered for local organizations or small teams.',
+        'Flip isPlaceholder to false in src/data/portfolio.ts once real details are filled in.',
+      ],
+      isPlaceholder: true,
+    },
+  ],
+
+  achievements: [
+    {
+      id: 'ach-slot-dean',
+      title: "Dean's List / Academic Distinction (Editable Slot)",
+      issuer: 'University of Mindanao Digos City',
+      year: '2026',
+      detail:
+        'Replace with your verified semester honor, GPA standing, or academic scholarship.',
+      isPlaceholder: true,
+    },
+    {
+      id: 'ach-slot-hackathon',
+      title: 'Hackathon / Coding Competition Finalist (Editable Slot)',
+      issuer: 'Regional Tech Event',
+      year: '2026',
+      detail:
+        'Add placement, team role, and prototype built during a campus or regional competition.',
+      isPlaceholder: true,
+    },
+    {
+      id: 'ach-slot-campus',
+      title: 'Campus Technical Recognition (Editable Slot)',
+      issuer: 'UM Digos Computing Department',
+      year: '2025',
+      detail:
+        'Document best capstone defense, lab project award, or student leadership recognition.',
+      isPlaceholder: true,
+    },
+  ],
+
+  certifications: [
+    {
+      id: 'cert-slot-react',
+      title: 'Frontend Engineering with React & TypeScript (Editable Slot)',
+      issuer: 'Course Platform / Issuing Org',
+      date: '2026',
+      credentialId: 'CERT-DRAFT-001',
+      summary:
+        'Placeholder credential slot for a verified React, TypeScript, or modern frontend engineering certificate. Replace with your real completion date, issuer, and public verification URL.',
+      skills: ['react', 'typescript', 'tailwind', 'vite'],
+      isPlaceholder: true,
+    },
+    {
+      id: 'cert-slot-fullstack',
+      title: 'Full-Stack Web & API Architecture (Editable Slot)',
+      issuer: 'Course Platform / Issuing Org',
+      date: '2026',
+      credentialId: 'CERT-DRAFT-002',
+      summary:
+        'Placeholder credential slot for backend APIs, relational databases, and authentication fundamentals. Update in src/data/portfolio.ts once issued.',
+      skills: ['nodejs', 'express', 'postgresql', 'prisma'],
+      isPlaceholder: true,
+    },
+    {
+      id: 'cert-slot-testing',
+      title: 'Automated Web Testing & Accessibility QA (Editable Slot)',
+      issuer: 'Course Platform / Issuing Org',
+      date: '2026',
+      credentialId: 'CERT-DRAFT-003',
+      summary:
+        'Placeholder credential slot for end-to-end Playwright testing, WCAG accessibility standards, and browser QA workflows.',
+      skills: ['playwright', 'html5', 'css3', 'git'],
+      isPlaceholder: true,
+    },
+    {
+      id: 'cert-slot-cloud',
+      title: 'Containerization & Developer Tooling (Editable Slot)',
+      issuer: 'Course Platform / Issuing Org',
+      date: '2026',
+      credentialId: 'CERT-DRAFT-004',
+      summary:
+        'Placeholder credential slot for Docker workflows, GitHub CI pipelines, or cloud deployment fundamentals.',
+      skills: ['docker', 'github', 'postman', 'python'],
+      isPlaceholder: true,
+    },
+  ],
+
+  contributions: [
+    {
+      id: 'contrib-slot-ui',
+      title: 'Accessible React Component Fixes (Editable Slot)',
+      target: 'open-source/ui-primitives',
+      category: 'Frontend',
+      year: '2026',
+      summary:
+        'Placeholder entry for pull requests improving keyboard focus management, ARIA roles, or responsive layout polish.',
+      isPlaceholder: true,
+    },
+    {
+      id: 'contrib-slot-tooling',
+      title: 'Developer CLI & Starter Template Improvements (Editable Slot)',
+      target: 'community/vite-ts-starter',
+      category: 'Tooling',
+      year: '2026',
+      summary:
+        'Placeholder entry for build tooling, TypeScript config refinements, or Playwright test helper contributions.',
+      isPlaceholder: true,
+    },
+    {
+      id: 'contrib-slot-docs',
+      title: 'Technical Guides & Starter Docs (Editable Slot)',
+      target: 'campus-dev/handbook',
+      category: 'Docs',
+      year: '2026',
+      summary:
+        'Placeholder entry for student setup guides, Git workflow notes, or API documentation clarifications.',
+      isPlaceholder: true,
+    },
+    {
+      id: 'contrib-slot-community',
+      title: 'UM Digos Peer Study & Code Review Sessions (Editable Slot)',
+      target: 'UM Digos Developer Community',
+      category: 'Community',
+      year: '2026',
+      summary:
+        'Placeholder entry for mentoring peers on React fundamentals, responsive CSS, and Git collaboration.',
+      isPlaceholder: true,
+    },
+  ],
+
   projects: [
     {
       id: 'rivalry',
       title: 'Rivalry',
-      tagline: 'Responsive tournament management platform for campus & community orgs',
+      tagline:
+        'Responsive tournament management platform for campus & community orgs',
       summary:
         'End-to-end tournament operations platform supporting campus/school and barangay/community events with shared React + TypeScript modules, 9 competition formats, live capacity/time-budget readouts, and an interactive MLBB bracket & fixture explorer.',
       category: 'Web Apps',
@@ -196,7 +577,8 @@ export const PORTFOLIO: PortfolioData = {
     {
       id: 'terrain-lab',
       title: 'Terrain Lab',
-      tagline: 'Browser-based procedural 3D terrain & height-expression workspace',
+      tagline:
+        'Browser-based procedural 3D terrain & height-expression workspace',
       summary:
         'Interactive 3D terrain laboratory built with React, TypeScript, Three.js, and Simplex Noise. Write custom mathematical height expressions, define reusable named functions with live parameters, inspect elevation/slope/mesh topology, and export/import JSON presets.',
       category: '3D & Graphics',
@@ -214,9 +596,36 @@ export const PORTFOLIO: PortfolioData = {
       isPlaceholder: false,
     },
     {
+      id: 'perf-diagnostics-monitor',
+      title: 'Performance Diagnostics Monitor',
+      tagline:
+        'Read-only Windows hardware diagnostics & HWiNFO OSD/FPS overlay',
+      summary:
+        'Focused Windows utility combining read-only hardware diagnostics, an HWiNFO shared-memory OSD/FPS overlay, lightweight --tray background mode, and manual power-preference controls verified on ASUS hardware.',
+      category: 'Systems',
+      tier: 'featured',
+      year: '2026',
+      role: 'Systems Developer',
+      stack: [
+        'Windows',
+        'HWiNFO Shared Memory',
+        'OSD / FPS Overlay',
+        'System Tray',
+      ],
+      highlights: [
+        'Reads live hardware telemetry safely from HWiNFO shared memory without invasive kernel drivers.',
+        'Supports low-overhead --tray mode alongside a clean on-screen FPS and sensor overlay.',
+        'Verified on ASUS hardware while strictly preserving native vendor cooling curves and Fn+F controls.',
+      ],
+      architectureNote:
+        'Enforces a read-only telemetry boundary over HWiNFO shared memory and isolates manual power-preference switching so OEM fan tables and Fn+F hotkeys remain untouched.',
+      isPlaceholder: false,
+    },
+    {
       id: 'sk-tourna',
       title: 'SK Tourna',
-      tagline: 'Public community tournament portal for SK Barangay Manga, Matanao',
+      tagline:
+        'Public community tournament portal for SK Barangay Manga, Matanao',
       summary:
         'Mobile-first community tournament portal prototype built for Sangguniang Kabataan, Barangay Manga, Matanao. Delivers fast public access to teams, player rosters, match schedules, and local tournament news.',
       category: 'Web Apps',
@@ -234,36 +643,17 @@ export const PORTFOLIO: PortfolioData = {
       isPlaceholder: false,
     },
     {
-      id: 'perf-diagnostics-monitor',
-      title: 'Performance Diagnostics Monitor',
-      tagline: 'Read-only Windows hardware diagnostics & HWiNFO OSD/FPS overlay',
-      summary:
-        'Focused Windows utility combining read-only hardware diagnostics, an HWiNFO shared-memory OSD/FPS overlay, lightweight --tray background mode, and manual power-preference controls verified on ASUS hardware.',
-      category: 'Systems',
-      tier: 'featured',
-      year: '2026',
-      role: 'Systems Developer',
-      stack: ['Windows', 'HWiNFO Shared Memory', 'OSD / FPS Overlay', 'System Tray'],
-      highlights: [
-        'Reads live hardware telemetry safely from HWiNFO shared memory without invasive kernel drivers.',
-        'Supports low-overhead --tray mode alongside a clean on-screen FPS and sensor overlay.',
-        'Verified on ASUS hardware while strictly preserving native vendor cooling curves and Fn+F controls.',
-      ],
-      architectureNote:
-        'Enforces a read-only telemetry boundary over HWiNFO shared memory and isolates manual power-preference switching so OEM fan tables and Fn+F hotkeys remain untouched.',
-      isPlaceholder: false,
-    },
-    {
       id: 'draft-capstone',
       title: 'Academic Capstone Project',
-      tagline: 'Editable template slot — replace with your UM Digos capstone build',
+      tagline:
+        'Editable template slot — replace with your UM Digos capstone build',
       summary:
         'Reserved slot for your upcoming University of Mindanao Digos City capstone project. Document the problem statement, architecture decisions, and measurable outcomes directly in src/data/portfolio.ts.',
       category: 'Drafts',
       tier: 'placeholder',
       year: '2026',
       role: 'Lead Developer (Draft)',
-      stack: ['TypeScript', 'React', 'API / DB'],
+      stack: ['TypeScript', 'React', 'PostgreSQL'],
       highlights: [
         'Replace with primary user problem solved and target campus or community audience.',
         'Add concrete technical metric (latency, reliability, test coverage, or active users).',
@@ -284,7 +674,7 @@ export const PORTFOLIO: PortfolioData = {
       tier: 'placeholder',
       year: '2026',
       role: 'Full-Stack Developer (Draft)',
-      stack: ['TypeScript', 'Node.js', 'SQL / Mobile'],
+      stack: ['TypeScript', 'Node.js', 'React Native'],
       highlights: [
         'Describe the workflow or real-world friction this project eliminates.',
         'Highlight authentication, persistence, or offline-first engineering details.',
@@ -297,90 +687,10 @@ export const PORTFOLIO: PortfolioData = {
     },
   ],
 
-  skills: [
-    {
-      category: 'Frontend & UI',
-      summary: 'Typed component architecture, accessible interaction design, and responsive systems.',
-      items: [
-        { name: 'TypeScript', level: 'Primary' },
-        { name: 'React', level: 'Primary' },
-        { name: 'Tailwind CSS', level: 'Primary' },
-        { name: 'Framer Motion', level: 'Production' },
-        { name: 'HTML5 / Semantic ARIA', level: 'Primary' },
-        { name: 'Vite', level: 'Primary' },
-      ],
-    },
-    {
-      category: '3D & Graphics',
-      summary: 'Procedural geometry, real-time mesh inspection, and interactive math tooling.',
-      items: [
-        { name: 'Three.js', level: 'Production' },
-        { name: 'Simplex Noise', level: 'Production' },
-        { name: 'Procedural Heightfields', level: 'Production' },
-        { name: 'WebGL / Shaders', level: 'Exploring' },
-      ],
-    },
-    {
-      category: 'Systems & Tooling',
-      summary: 'Desktop telemetry, read-only diagnostics, and hardware-safe Windows utilities.',
-      items: [
-        { name: 'Windows Diagnostics', level: 'Production' },
-        { name: 'HWiNFO Shared Memory', level: 'Production' },
-        { name: 'OSD / System Tray Tools', level: 'Production' },
-        { name: 'Node.js CLI & Scripts', level: 'Primary' },
-      ],
-    },
-    {
-      category: 'Workflow',
-      summary: 'Automated verification, clean version control, and disciplined iteration.',
-      items: [
-        { name: 'Git & Branch Hygiene', level: 'Primary' },
-        { name: 'Playwright E2E', level: 'Production' },
-        { name: 'Node Test Runner', level: 'Production' },
-        { name: 'Responsive QA', level: 'Primary' },
-      ],
-    },
-  ],
-
-  about: {
-    paragraphs: [
-      'I am Jhuvanie, a student developer at the University of Mindanao Digos City. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a tournament bracket platform for local organizers, a math-driven 3D terrain lab in the browser, or a hardware-safe Windows overlay.',
-      'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and barangay environments.',
-    ],
-    // EDIT: Replace with your exact degree program, year level, or notable coursework
-    courseworkNote:
-      'Add your exact degree track, year standing, or key UM Digos coursework in src/data/portfolio.ts.',
-    courseworkIsPlaceholder: true,
-    timeline: [
-      {
-        period: 'Present',
-        title: 'Student Developer — Computing & Software Engineering',
-        org: 'University of Mindanao Digos City',
-        detail:
-          'Building web applications, interactive 3D tools, and systems utilities while sharpening frontend architecture and automated testing practices.',
-      },
-      {
-        period: '2026',
-        title: 'Community Tournament Software Builds',
-        org: 'Rivalry & SK Barangay Manga, Matanao',
-        detail:
-          'Engineered modular tournament management workflows, mobile-first public team/schedule views, and automated Node + Playwright test coverage.',
-      },
-      {
-        period: '2026',
-        title: '3D Graphics & Windows Telemetry Projects',
-        org: 'Terrain Lab & Performance Diagnostics Monitor',
-        detail:
-          'Built a Three.js procedural terrain evaluator with error rollback and a read-only HWiNFO shared-memory OSD/tray utility verified on ASUS hardware.',
-      },
-      {
-        period: 'Next',
-        title: 'Internship / Capstone Milestone Slot',
-        org: 'Editable Timeline Entry',
-        detail:
-          'Update this entry in src/data/portfolio.ts with your upcoming internship, hackathon award, or UM Digos capstone defense.',
-        isPlaceholder: true,
-      },
-    ],
-  },
+  contactTopics: [
+    'Internship',
+    'Project Collab',
+    'Freelance',
+    'General Inquiry',
+  ] as const,
 };

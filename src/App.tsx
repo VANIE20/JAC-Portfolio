@@ -1,20 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PORTFOLIO, type ProjectItem } from './data/portfolio';
+import {
+  NAV_SECTIONS,
+  PORTFOLIO,
+  type CertificationItem,
+  type ProjectItem,
+} from './data/portfolio';
 import { useTheme } from './lib/useTheme';
+import { useActiveSection } from './lib/useActiveSection';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
-import { ProjectsSection } from './components/sections/ProjectsSection';
-import { SkillsSection } from './components/sections/SkillsSection';
 import { AboutSection } from './components/sections/AboutSection';
+import { ExperienceSection } from './components/sections/ExperienceSection';
+import { CertificationsSection } from './components/sections/CertificationsSection';
+import { ContributionsSection } from './components/sections/ContributionsSection';
+import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
+import { CertificationModal } from './components/ui/CertificationModal';
 import { CommandPalette } from './components/ui/CommandPalette';
+
+const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const activeSection = useActiveSection(NAV_SECTION_IDS);
   const [previewMode, setPreviewMode] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeCertification, setActiveCertification] =
+    useState<CertificationItem | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
     'idle',
@@ -24,6 +38,12 @@ export function App() {
   const paletteTriggerRef = useRef<HTMLElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
+  const restoreFocus = useCallback((trigger: HTMLElement | null) => {
+    if (trigger && trigger.isConnected) {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
+  }, []);
+
   const handleOpenProject = useCallback(
     (project: ProjectItem, trigger?: HTMLElement | null) => {
       modalTriggerRef.current =
@@ -32,6 +52,7 @@ export function App() {
           : document.activeElement instanceof HTMLElement
             ? document.activeElement
             : null;
+      setActiveCertification(null);
       setActiveProject(project);
     },
     [],
@@ -41,10 +62,29 @@ export function App() {
     setActiveProject(null);
     const trigger = modalTriggerRef.current;
     modalTriggerRef.current = null;
-    if (trigger && trigger.isConnected) {
-      window.requestAnimationFrame(() => trigger.focus());
-    }
-  }, []);
+    restoreFocus(trigger);
+  }, [restoreFocus]);
+
+  const handleOpenCertification = useCallback(
+    (cert: CertificationItem, trigger?: HTMLElement | null) => {
+      modalTriggerRef.current =
+        trigger !== undefined
+          ? trigger
+          : document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      setActiveProject(null);
+      setActiveCertification(cert);
+    },
+    [],
+  );
+
+  const handleCloseCertification = useCallback(() => {
+    setActiveCertification(null);
+    const trigger = modalTriggerRef.current;
+    modalTriggerRef.current = null;
+    restoreFocus(trigger);
+  }, [restoreFocus]);
 
   const handleOpenPalette = useCallback(() => {
     const inheritedTrigger = modalTriggerRef.current;
@@ -55,6 +95,7 @@ export function App() {
         ? document.activeElement
         : null);
     setActiveProject(null);
+    setActiveCertification(null);
     setPaletteOpen(true);
   }, []);
 
@@ -62,10 +103,8 @@ export function App() {
     setPaletteOpen(false);
     const trigger = paletteTriggerRef.current;
     paletteTriggerRef.current = null;
-    if (trigger && trigger.isConnected) {
-      window.requestAnimationFrame(() => trigger.focus());
-    }
-  }, []);
+    restoreFocus(trigger);
+  }, [restoreFocus]);
 
   const handleOpenProjectFromPalette = useCallback(
     (project: ProjectItem) => {
@@ -75,6 +114,16 @@ export function App() {
       handleOpenProject(project, trigger);
     },
     [handleOpenProject],
+  );
+
+  const handleOpenCertificationFromPalette = useCallback(
+    (cert: CertificationItem) => {
+      const trigger = paletteTriggerRef.current;
+      paletteTriggerRef.current = null;
+      setPaletteOpen(false);
+      handleOpenCertification(cert, trigger);
+    },
+    [handleOpenCertification],
   );
 
   const handleCopyEmail = useCallback(async () => {
@@ -141,6 +190,7 @@ export function App() {
       <Header
         theme={theme}
         previewMode={previewMode}
+        activeSection={activeSection}
         onToggleTheme={toggleTheme}
         onTogglePreview={() => setPreviewMode((prev) => !prev)}
         onOpenPalette={handleOpenPalette}
@@ -151,17 +201,23 @@ export function App() {
           previewMode={previewMode}
           copyStatus={copyStatus}
           onCopyEmail={handleCopyEmail}
-          onOpenPalette={handleOpenPalette}
         />
+
+        <AboutSection previewMode={previewMode} />
+
+        <ExperienceSection previewMode={previewMode} />
+
+        <CertificationsSection
+          previewMode={previewMode}
+          onSelectCertification={handleOpenCertification}
+        />
+
+        <ContributionsSection previewMode={previewMode} />
 
         <ProjectsSection
           previewMode={previewMode}
           onSelectProject={handleOpenProject}
         />
-
-        <SkillsSection />
-
-        <AboutSection previewMode={previewMode} />
 
         <ContactSection
           previewMode={previewMode}
@@ -178,10 +234,17 @@ export function App() {
         onClose={handleCloseProject}
       />
 
+      <CertificationModal
+        certification={activeCertification}
+        previewMode={previewMode}
+        onClose={handleCloseCertification}
+      />
+
       <CommandPalette
         open={paletteOpen}
         onClose={handleClosePalette}
         projects={PORTFOLIO.projects}
+        certifications={PORTFOLIO.certifications}
         theme={theme}
         previewMode={previewMode}
         onToggleTheme={toggleTheme}
@@ -189,6 +252,7 @@ export function App() {
         onCopyEmail={handleCopyEmail}
         onNavigateSection={handleNavigateSection}
         onOpenProject={handleOpenProjectFromPalette}
+        onOpenCertification={handleOpenCertificationFromPalette}
       />
     </div>
   );

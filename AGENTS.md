@@ -28,15 +28,17 @@ The helper saves recovery state before committing, verifies the commit hash, and
 - **Project:** Student developer portfolio for Jhuvanie (University of Mindanao Digos City).
 - **Stack:** Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React.
 - **Design Invariants:**
-  - Crisp black-and-white monochrome foundation with persisted Light and Dark themes (zero flash on initial load).
-  - Semantic bright accent colors reserved strictly for importance hierarchy (Flagship/Primary, Live/Available status, Featured/Highlight, Editable Placeholder indicator) with WCAG AA contrast in both themes.
-  - Snappy, non-sloppy GPU-accelerated Framer Motion animations respecting `prefers-reduced-motion`.
-  - All editable student details, projects, skills, education, and links live in `src/data/portfolio.ts` for easy future updates.
+  - Clean minimalist Soft Sky & Sage pastel foundation (`#F7FAFC` Light / `#0B1117` Dark) with persisted Light and Dark themes (zero flash on initial load via inline `<head>` script).
+  - Bright semantic accent colors reserved strictly for importance hierarchy (Vivid Cobalt Flagship/Primary/React/Active Nav, Emerald Live/Available/Success, Amber Featured/Honors/Editable Placeholder, Rose Validation Error) with WCAG AA/AAA contrast in both themes.
+  - Top-right 7-link scroll-spy navigation (`Home`, `About`, `Experience`, `Certifications`, `Contributions`, `Projects`, `Contacts`), editorial `4:5` Profile Portrait card with client-only preview upload + decode guard, and self-contained 27-icon inline SVG Tech Stack (React primary).
+  - Snappy, non-sloppy GPU-accelerated Framer Motion animations and `motion-safe:` hover states respecting `prefers-reduced-motion`.
+  - All editable student details, profile image, tech stack, experience, achievements, certifications, contributions, projects, and contact channels live in `src/data/portfolio.ts` (Preview Mode hides placeholders/hints cleanly).
   - Zero secrets, private notes, or unverified personal data committed to Git.
 
 ## Verification Gates
 
 - `npm run typecheck` (TypeScript `tsc --noEmit`)
+- `npm run test` (Node unit & regression suite in `tests/portfolio.test.ts`)
 - `npm run build` (production Vite bundle)
-- Browser verification of light/dark theme toggle, responsive layouts (desktop + mobile), interactive filters, project detail modal, command palette (`Ctrl+K`), keyboard focus, and zero console errors.
+- Browser verification of light/dark zero-FOUC theme toggle, responsive layouts (`1280px`, `768px`, `375px`), top-right scroll-spy & out-of-flow mobile drawer, ProfilePortrait decode/upload guard, 27 inline SVG tech icons, interactive filters, Preview Mode, Project & Certification modals, command palette (`Ctrl+K`) focus handoff, elevated Contacts (Asia/Manila clock + topic pills + validation), reduced motion, and zero console/page errors.
 

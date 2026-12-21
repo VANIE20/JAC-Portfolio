@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   PORTFOLIO,
   PROJECT_CATEGORIES,
@@ -7,7 +7,7 @@ import {
   type ProjectFilter,
   type ProjectItem,
 } from '../../data/portfolio';
-import { SPRING_TIGHT } from '../../lib/motion';
+import { sectionRevealVariants } from '../../lib/motion';
 import { ProjectCard } from '../ui/ProjectCard';
 
 interface ProjectsSectionProps {
@@ -20,6 +20,22 @@ export function ProjectsSection({
   onSelectProject,
 }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
+  const shouldReduceMotion = useReducedMotion();
+
+  // Auto-reset Drafts tab when Preview Mode turns ON.
+  useEffect(() => {
+    if (previewMode && activeFilter === 'Drafts') {
+      setActiveFilter('All');
+    }
+  }, [previewMode, activeFilter]);
+
+  const availableCategories = useMemo(
+    () =>
+      previewMode
+        ? PROJECT_CATEGORIES.filter((cat) => cat !== 'Drafts')
+        : PROJECT_CATEGORIES,
+    [previewMode],
+  );
 
   const visibleProjects = useMemo(
     () => filterProjects(PORTFOLIO.projects, activeFilter, previewMode),
@@ -31,109 +47,102 @@ export function ProjectsSection({
 
   const getBentoSpanClass = (project: ProjectItem): string => {
     if (!isBentoAll) return '';
-    if (project.id === 'rivalry') return 'md:col-span-2 lg:col-span-12';
-    if (project.id === 'terrain-lab') return 'lg:col-span-7';
-    if (project.id === 'sk-tourna') return 'lg:col-span-5';
-    if (project.id === 'perf-diagnostics-monitor') {
-      return previewMode
-        ? 'md:col-span-2 lg:col-span-12'
-        : 'md:col-span-2 lg:col-span-6';
-    }
-    return 'lg:col-span-3';
+    if (project.id === 'rivalry') return 'lg:col-span-7';
+    if (project.id === 'terrain-lab') return 'lg:col-span-5';
+    if (project.id === 'perf-diagnostics-monitor') return 'lg:col-span-5';
+    if (project.id === 'sk-tourna') return 'lg:col-span-7';
+    return 'lg:col-span-6';
   };
 
   return (
     <section
-      id="work"
-      aria-labelledby="work-heading"
-      className="border-b border-border-subtle py-16 md:py-24"
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <div className="flex items-baseline gap-3">
-              <h2
-                id="work-heading"
-                className="text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[1.875rem]"
-              >
-                Selected Work
-              </h2>
-              <span
-                aria-live="polite"
-                className="font-mono text-[13px] font-medium text-text-muted"
-              >
-                {countLabel}
-              </span>
-            </div>
-            <p className="max-w-[60ch] text-base text-text-secondary">
-              Shipped web platforms, procedural 3D tooling, and Windows systems
-              utilities—plus editable draft slots ready for upcoming builds.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="no-scrollbar -mx-1 flex items-center gap-1 overflow-x-auto px-1 py-1"
-          >
-            {PROJECT_CATEGORIES.map((category) => {
-              const isSelected = activeFilter === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveFilter(category)}
-                  className={`relative inline-flex min-h-[44px] shrink-0 items-center rounded-md px-3.5 text-sm font-medium transition-colors md:min-h-[36px] ${
-                    isSelected
-                      ? 'text-text-inverse'
-                      : 'text-text-secondary hover:text-text-primary'
-                  }`}
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+        <motion.div
+          variants={sectionRevealVariants}
+          initial={shouldReduceMotion ? 'visible' : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <div className="mb-10 flex flex-col gap-6 lg:mb-12 md:flex-row md:items-end md:justify-between">
+            <div className="space-y-2">
+              <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+                Selected Builds
+              </p>
+              <div className="flex items-baseline gap-3">
+                <h2
+                  id="projects-heading"
+                  className="text-[1.625rem] font-semibold leading-[1.18] tracking-[-0.025em] text-text-primary lg:text-[2.125rem]"
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="project-tab"
-                      transition={SPRING_TIGHT}
-                      className="absolute inset-0 rounded-md bg-text-primary"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{category}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  Projects
+                </h2>
+                <span
+                  aria-live="polite"
+                  className="font-mono text-[13px] font-medium text-text-muted"
+                >
+                  {countLabel}
+                </span>
+              </div>
+              <p className="max-w-[60ch] text-base text-text-secondary">
+                Shipped React web platforms, procedural 3D tooling, and
+                hardware-safe Windows utilities—plus editable draft slots.
+              </p>
+            </div>
 
-        <div className="mt-8">
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-1"
+            >
+              {availableCategories.map((category) => {
+                const isSelected = activeFilter === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveFilter(category)}
+                    className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
+                      isSelected
+                        ? 'border-tier-flagship-bg bg-tier-flagship-bg text-tier-flagship-ink'
+                        : 'border-border-subtle bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {visibleProjects.length === 0 ? (
-            <div className="flex flex-col items-start justify-between gap-4 rounded-lg border border-border-subtle bg-surface p-8 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-8 sm:flex-row sm:items-center">
               <div className="space-y-1">
                 <p className="font-display text-lg font-semibold text-text-primary">
-                  No projects match {activeFilter}
-                  {previewMode ? ' in Preview Mode' : ''}.
+                  No projects match {activeFilter}.
                 </p>
                 <p className="text-sm text-text-secondary">
-                  {previewMode
-                    ? 'Editable draft slots are hidden while Preview Mode is active.'
-                    : 'Try switching back to all categories to view every project.'}
+                  Switch back to all categories to view every shipped build.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveFilter('All')}
-                className="inline-flex min-h-[44px] shrink-0 items-center rounded-md bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
               >
-                Show All Projects
+                Reset Filter
               </button>
             </div>
           ) : (
             <div
               className={
                 isBentoAll
-                  ? 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12'
-                  : 'grid grid-cols-1 gap-5 md:grid-cols-2'
+                  ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12'
+                  : 'grid grid-cols-1 gap-6 md:grid-cols-2'
               }
             >
               <AnimatePresence mode="popLayout">
@@ -143,14 +152,13 @@ export function ProjectsSection({
                     project={project}
                     previewMode={previewMode}
                     onSelect={onSelectProject}
-                    featuredLayout={isBentoAll && project.id === 'rivalry'}
                     className={getBentoSpanClass(project)}
                   />
                 ))}
               </AnimatePresence>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -37,6 +37,18 @@ export const heroItemVariants: Variants = {
   },
 };
 
+export const sectionRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.28,
+      ease: EASE_CRISP,
+    },
+  },
+};
+
 export const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.98 },
   visible: {

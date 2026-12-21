@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, GitBranch, Lock, X } from 'lucide-react';
-import type { ProjectItem } from '../../data/portfolio';
+import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
 import { PlaceholderHint } from './PlaceholderHint';
+import { TechIcon } from './TechIcon';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -81,7 +82,7 @@ export function ProjectModal({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
             aria-hidden="true"
           />
 
@@ -110,7 +111,7 @@ export function ProjectModal({
               ease: EASE_CRISP,
             }}
             style={{ boxShadow: 'var(--shadow-modal)' }}
-            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border-subtle bg-surface p-6 sm:p-8"
+            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
               <div className="space-y-2">
@@ -136,7 +137,7 @@ export function ProjectModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close project case study"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-canvas text-text-primary transition-colors hover:border-border-strong"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-canvas text-text-primary transition-colors hover:border-border-hover"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -156,13 +157,13 @@ export function ProjectModal({
 
               <div className="space-y-3">
                 <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.04em] text-text-muted">
-                  Key Outcomes & Capabilities
+                  Key Outcomes &amp; Capabilities
                 </h3>
                 <ul className="space-y-2.5 text-[0.9375rem] text-text-primary">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex gap-3">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-text-primary"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-tier-flagship-bg"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -171,8 +172,8 @@ export function ProjectModal({
                 </ul>
               </div>
 
-              <div className="rounded-md border border-border-subtle bg-canvas p-4">
-                <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
+              <div className="rounded-xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-4">
+                <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-pastel-sky-ink">
                   Architecture Note
                 </h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-text-secondary">
@@ -182,17 +183,23 @@ export function ProjectModal({
 
               <div className="space-y-2.5">
                 <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.04em] text-text-muted">
-                  Stack & Environment
+                  Stack &amp; Environment
                 </h3>
                 <ul className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-md bg-subtle px-2.5 py-1 font-mono text-[13px] font-medium text-text-muted"
-                    >
-                      {tech}
-                    </li>
-                  ))}
+                  {project.stack.map((tech) => {
+                    const iconKey = resolveTechIconKey(tech);
+                    return (
+                      <li
+                        key={tech}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2.5 py-1 font-mono text-[13px] font-medium text-text-secondary"
+                      >
+                        {iconKey && (
+                          <TechIcon name={iconKey} className="h-3.5 w-3.5" />
+                        )}
+                        <span>{tech}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -207,7 +214,7 @@ export function ProjectModal({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-opacity hover:opacity-90"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
                     >
                       <span>Open Live Build</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -218,14 +225,14 @@ export function ProjectModal({
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border-subtle bg-canvas px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-strong"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-canvas px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
                     >
                       <GitBranch className="h-4 w-4" aria-hidden="true" />
                       <span>Source</span>
                     </a>
                   )}
                   {!project.liveUrl && !project.repoUrl && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-subtle px-3 py-2 font-mono text-[13px] text-text-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-subtle px-3 py-2 font-mono text-[13px] text-text-muted">
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Private / Local Build</span>
                     </span>
