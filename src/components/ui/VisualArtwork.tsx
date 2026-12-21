@@ -607,12 +607,14 @@ interface AchievementVisualBannerProps {
   id: string;
   title: string;
   imageUrl?: string;
+  imagePosition?: 'top' | 'center';
 }
 
 export function AchievementVisualBanner({
   id,
   title,
   imageUrl,
+  imagePosition = 'center',
 }: AchievementVisualBannerProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showPhoto = Boolean(imageUrl && !imgFailed);
@@ -629,7 +631,9 @@ export function AchievementVisualBanner({
           alt={`${title} visual`}
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+          className={`h-full w-full object-cover ${
+            imagePosition === 'top' ? 'object-top' : 'object-center'
+          } motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none`}
         />
       ) : (
         <div aria-hidden="true" className="relative flex h-full w-full items-center justify-center">

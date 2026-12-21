@@ -178,6 +178,19 @@ test('experience, achievements, and certifications include verified entries whil
     '/achievements/best-in-immersion-ict-css.jpg',
   );
 
+  const computerLiteracy = PORTFOLIO.achievements.find(
+    (item) => item.id === 'ach-computer-literacy-2024',
+  );
+  assert.ok(
+    computerLiteracy,
+    '18th Computer Literacy Training 4x Best in Category achievement must exist',
+  );
+  assert.equal(computerLiteracy.isPlaceholder, false);
+  assert.equal(computerLiteracy.date, 'June 29, 2024');
+  assert.equal(computerLiteracy.gallery?.length, 5);
+  assert.equal(computerLiteracy.awards?.length, 4);
+  assert.ok(computerLiteracy.awards?.includes('Best in Web Design'));
+
   const aiCert = PORTFOLIO.certifications.find(
     (item) => item.id === 'cert-ched-ai-literacy-2026',
   );

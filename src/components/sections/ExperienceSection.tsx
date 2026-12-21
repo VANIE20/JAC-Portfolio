@@ -364,6 +364,7 @@ export function ExperienceSection({
                                 id={achievement.id}
                                 title={achievement.title}
                                 imageUrl={achievement.imageUrl}
+                                imagePosition={achievement.imagePosition}
                               />
                             </button>
                           ) : (
@@ -371,6 +372,7 @@ export function ExperienceSection({
                               id={achievement.id}
                               title={achievement.title}
                               imageUrl={achievement.imageUrl}
+                              imagePosition={achievement.imagePosition}
                             />
                           )}
 
@@ -445,6 +447,22 @@ export function ExperienceSection({
                           <p className="mt-2.5 text-sm leading-[1.6] text-text-secondary">
                             {achievement.detail}
                           </p>
+
+                          {achievement.awards && achievement.awards.length > 0 && (
+                            <ul
+                              className="mt-3 flex flex-wrap gap-1.5"
+                              aria-label={`${achievement.title} individual awards`}
+                            >
+                              {achievement.awards.map((awardLabel) => (
+                                <li
+                                  key={awardLabel}
+                                  className="inline-flex items-center rounded-md border border-border-subtle bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-text-secondary"
+                                >
+                                  {awardLabel}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
 
                           {(achievement.team || achievement.coach) && (
                             <div className="mt-3 space-y-1 border-t border-border-subtle pt-3 text-xs text-text-muted">

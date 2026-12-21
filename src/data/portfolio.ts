@@ -114,8 +114,10 @@ export interface AchievementItem {
   venue?: string;
   badge?: string;
   detail: string;
+  awards?: string[];
   bullets?: string[];
   imageUrl?: string;
+  imagePosition?: 'top' | 'center';
   gallery?: AchievementPhoto[];
   team?: string[];
   coach?: string;
@@ -597,13 +599,52 @@ export const PORTFOLIO: PortfolioData = {
       isPlaceholder: false,
     },
     {
-      id: 'ach-slot-dean',
-      title: "Dean's List / Academic Distinction (Editable Slot)",
-      issuer: 'University of Mindanao Digos City',
-      year: '2026',
+      id: 'ach-computer-literacy-2024',
+      title: '4× Best in Category — Computer Literacy Training',
+      issuer: 'Course-Link IT Center (CITEC) × Cor Jesu College, Inc.',
+      year: '2024',
+      date: 'June 29, 2024',
+      venue: 'Cor Jesu College Gymnasium, Digos City',
+      badge: '4× Best in Category',
+      imageUrl: '/achievements/computer-literacy-2024/01-recognition-day.jpg',
+      imagePosition: 'top',
+      awards: [
+        'Best in Web Design',
+        'Best in Photoshop',
+        'Best in Computer Aided-Design',
+        'Best in Keyboarding',
+      ],
+      gallery: [
+        {
+          src: '/achievements/computer-literacy-2024/01-recognition-day.jpg',
+          alt: 'Jhuvanie Cagampang holding Certificates of Completion and Recognition at the 18th Computer Literacy Training Recognition Day',
+          caption:
+            '18th Computer Literacy Training Recognition Day — June 29, 2024 at Cor Jesu College Gymnasium',
+        },
+        {
+          src: '/achievements/computer-literacy-2024/02-best-in-web-design.jpg',
+          alt: 'Certificate of Recognition for Best in Web Design awarded to Jhuvanie A. Cagampang on June 29, 2024',
+          caption: 'Certificate of Recognition — Best in Web Design',
+        },
+        {
+          src: '/achievements/computer-literacy-2024/03-best-in-photoshop.jpg',
+          alt: 'Certificate of Recognition for Best in Photoshop awarded to Jhuvanie A. Cagampang on June 29, 2024',
+          caption: 'Certificate of Recognition — Best in Photoshop',
+        },
+        {
+          src: '/achievements/computer-literacy-2024/04-best-in-cad.jpg',
+          alt: 'Certificate of Recognition for Best in Computer Aided-Design awarded to Jhuvanie A. Cagampang on June 29, 2024',
+          caption: 'Certificate of Recognition — Best in Computer Aided-Design (CAD)',
+        },
+        {
+          src: '/achievements/computer-literacy-2024/05-best-in-keyboarding.jpg',
+          alt: 'Certificate of Recognition for Best in Keyboarding awarded to Jhuvanie A. Cagampang on June 29, 2024',
+          caption: 'Certificate of Recognition — Best in Keyboarding',
+        },
+      ],
       detail:
-        'Replace with your verified semester honor, GPA standing, or academic scholarship.',
-      isPlaceholder: true,
+        'Earned four individual Certificates of Recognition—Best in Web Design, Best in Photoshop, Best in Computer Aided-Design, and Best in Keyboarding—at the 18th Computer Literacy Training Recognition Day organized by Course-Link Information Technology Center (CITEC) in partnership with Cor Jesu College, Inc.',
+      isPlaceholder: false,
     },
   ],
 
