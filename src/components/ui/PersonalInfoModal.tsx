@@ -8,6 +8,7 @@ import {
   Globe,
   GraduationCap,
   MapPin,
+  MessageSquare,
   Phone,
   Send,
   X,
@@ -298,11 +299,25 @@ export function PersonalInfoModal({
                   <p className="mt-1 font-mono text-xs font-semibold text-text-primary">
                     {PORTFOLIO.profile.phone}
                   </p>
-                  <div className="mt-2.5 flex items-center gap-2">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                    <a
+                      href={PORTFOLIO.profile.smsHref}
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                    >
+                      <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                      <span>Text</span>
+                    </a>
+                    <a
+                      href={PORTFOLIO.profile.phoneHref}
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
+                    >
+                      <span>Call</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
                     <button
                       type="button"
                       onClick={handleCopyPhone}
-                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
                     >
                       {phoneCopied ? (
                         <>
@@ -316,13 +331,6 @@ export function PersonalInfoModal({
                         </>
                       )}
                     </button>
-                    <a
-                      href={PORTFOLIO.profile.phoneHref}
-                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
-                    >
-                      <span>Call</span>
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </a>
                   </div>
                 </div>
               </div>

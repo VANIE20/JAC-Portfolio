@@ -5,6 +5,7 @@ import {
   Check,
   Clock,
   Copy,
+  MessageSquare,
   Phone,
   Send,
 } from 'lucide-react';
@@ -65,9 +66,11 @@ export function ContactSection({
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [lastDraftText, setLastDraftText] = useState('');
+  const [lastGmailUrl, setLastGmailUrl] = useState('');
   const [draftCopied, setDraftCopied] = useState<'idle' | 'copied' | 'error'>(
     'idle',
   );
+  const [phoneCopied, setPhoneCopied] = useState(false);
   const [manilaTime, setManilaTime] = useState(() =>
     formatManilaTime(PORTFOLIO.profile.timezone),
   );
@@ -117,6 +120,9 @@ export function ContactSection({
     );
     const body = encodeURIComponent(summaryText);
     const mailtoHref = `mailto:${PORTFOLIO.profile.email}?subject=${subject}&body=${body}`;
+    setLastGmailUrl(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PORTFOLIO.profile.email)}&su=${subject}&body=${body}`,
+    );
 
     const link = document.createElement('a');
     link.href = mailtoHref;
@@ -124,6 +130,18 @@ export function ContactSection({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard?.writeText(
+        PORTFOLIO.profile.phone.replace(/\s+/g, ''),
+      );
+      setPhoneCopied(true);
+      window.setTimeout(() => setPhoneCopied(false), 2000);
+    } catch {
+      setPhoneCopied(false);
+    }
   };
 
   const handleCopyDraft = async () => {
@@ -145,6 +163,7 @@ export function ContactSection({
     setErrors({});
     setSubmitted(false);
     setLastDraftText('');
+    setLastGmailUrl('');
     setDraftCopied('idle');
   };
 
@@ -285,23 +304,49 @@ export function ContactSection({
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-canvas p-5">
+              <div className="rounded-2xl border border-border-subtle bg-canvas p-5">
                 <div className="min-w-0">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Mobile Number</span>
                   </span>
-                  <p className="mt-1 font-mono text-sm font-medium text-text-primary">
+                  <p className="mt-1.5 font-mono text-sm font-medium text-text-primary">
                     {PORTFOLIO.profile.phone}
                   </p>
                 </div>
-                <a
-                  href={PORTFOLIO.profile.phoneHref}
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
-                >
-                  <span>Call</span>
-                  <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                </a>
+                <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                  <a
+                    href={PORTFOLIO.profile.smsHref}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Text</span>
+                  </a>
+                  <a
+                    href={PORTFOLIO.profile.phoneHref}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
+                    <span>Call</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
+                  >
+                    {phoneCopied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-tier-live-dot" aria-hidden="true" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-2.5 pt-1">
@@ -400,10 +445,25 @@ export function ContactSection({
                     </>
                   )}
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    {!hidePlaceholderEmail && lastGmailUrl && (
+                      <a
+                        href={lastGmailUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                      >
+                        <span>Open in Gmail</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={handleCopyDraft}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                      className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                        !hidePlaceholderEmail && lastGmailUrl
+                          ? 'border border-border-subtle bg-surface text-text-primary hover:border-border-hover'
+                          : 'bg-tier-flagship-bg text-tier-flagship-ink hover:bg-tier-flagship-hover'
+                      }`}
                     >
                       {draftCopied === 'copied' ? (
                         <>
@@ -604,7 +664,7 @@ export function ContactSection({
                     <span className="font-mono text-[12px] text-text-muted">
                       {hidePlaceholderEmail
                         ? 'Prepares inquiry draft with Copy Message backup'
-                        : 'Opens mailto draft with Copy Message backup'}
+                        : 'Prepares Gmail / mailto draft with Copy Message backup'}
                     </span>
                     <button
                       type="submit"

@@ -74,6 +74,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   assert.equal(PORTFOLIO.profile.country, 'Philippines');
   assert.equal(PORTFOLIO.profile.city, 'Matanao, Davao del Sur');
   assert.equal(PORTFOLIO.profile.highSchool, 'Matanao National High School');
+  assert.equal(PORTFOLIO.profile.smsHref, 'sms:+639655297933');
   assert.equal(PORTFOLIO.profile.emailIsPlaceholder, false);
   assert.equal(PORTFOLIO.profile.socials.length, 6);
   assert.ok(PORTFOLIO.profile.socials.every((s) => !s.isPlaceholder));

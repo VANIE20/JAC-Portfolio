@@ -246,6 +246,7 @@ export interface PortfolioData {
     highSchool: string;
     phone: string;
     phoneHref: string;
+    smsHref: string;
     roleTag: string;
     heroEyebrow: string;
     heroLine1: string;
@@ -433,6 +434,7 @@ export const PORTFOLIO: PortfolioData = {
     highSchool: 'Matanao National High School',
     phone: '0965 529 7933',
     phoneHref: 'tel:+639655297933',
+    smsHref: 'sms:+639655297933',
     roleTag: 'Full-Stack',
     heroEyebrow: "HI, I'M JHUVANIE",
     heroLine1: "I'M A FULL STACK",
