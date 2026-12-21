@@ -125,10 +125,10 @@ export function CertificationsSection({
                     />
                   )}
 
-                  <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                  <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[13px] text-text-muted">
+                        <span className="font-mono text-[12px] text-text-muted">
                           {cert.date}
                         </span>
                         {cert.isPlaceholder ? (
@@ -145,7 +145,7 @@ export function CertificationsSection({
                       </div>
 
                       <div>
-                        <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                        <h3 className="text-[1.0625rem] font-semibold leading-[1.35] tracking-[-0.015em] text-text-primary">
                           {cert.title}
                         </h3>
                         <p className="mt-1 text-sm font-medium text-tier-flagship-text">
@@ -156,7 +156,7 @@ export function CertificationsSection({
                       {(cert.skills.length > 0 ||
                         (cert.topics && cert.topics.length > 0)) && (
                         <ul
-                          className="flex flex-wrap gap-1.5"
+                          className="flex flex-wrap gap-1.5 pt-0.5"
                           aria-label={`${cert.title} covered competencies`}
                         >
                           {cert.skills.map((skillKey) => (
@@ -190,10 +190,14 @@ export function CertificationsSection({
                         onClick={(event) =>
                           onSelectCertification(cert, event.currentTarget)
                         }
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
                       >
                         <span>
-                          {cert.certificateImage ? 'View Certificate' : 'View Details'}
+                          {cert.certificateImage
+                            ? 'View Certificate'
+                            : cert.referencePhotos?.length
+                              ? 'View Reference'
+                              : 'View Details'}
                         </span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </button>

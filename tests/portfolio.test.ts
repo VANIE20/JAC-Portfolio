@@ -176,9 +176,11 @@ test('achievements and certifications include verified credentials while placeho
   );
   assert.ok(tesdaCert, 'TESDA NC II CSS certification must exist');
   assert.equal(tesdaCert.isPlaceholder, false);
-  assert.match(tesdaCert.title, /NC II/i);
+  assert.match(tesdaCert.title, /National Certificate II/i);
   assert.match(tesdaCert.title, /Computer Systems Servicing/i);
   assert.match(tesdaCert.issuer, /TESDA/i);
+  assert.equal(tesdaCert.badgeImage, '/certifications/tesda-logo.svg');
+  assert.equal(tesdaCert.referencePhotos?.length, 2);
 
   assert.ok(PORTFOLIO.experience.every((item) => item.isPlaceholder));
   assert.ok(PORTFOLIO.contributions.every((item) => item.isPlaceholder));

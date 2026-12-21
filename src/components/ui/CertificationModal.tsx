@@ -1,6 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Award, ExternalLink, Lock, ShieldCheck, X } from 'lucide-react';
+import {
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Images,
+  Lock,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { PORTFOLIO, type CertificationItem } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { PlaceholderHint } from './PlaceholderHint';
@@ -23,6 +32,15 @@ export function CertificationModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const referencePhotos = certification?.referencePhotos ?? [];
+  const hasReferencePhotos = referencePhotos.length > 0;
+  const activePhoto = referencePhotos[photoIndex] ?? referencePhotos[0];
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [certification?.id]);
 
   useEffect(() => {
     if (!certification) return;
@@ -38,6 +56,20 @@ export function CertificationModal({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (referencePhotos.length > 1 && event.key === 'ArrowRight') {
+        event.preventDefault();
+        setPhotoIndex((prev) => (prev + 1) % referencePhotos.length);
+        return;
+      }
+
+      if (referencePhotos.length > 1 && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setPhotoIndex(
+          (prev) => (prev - 1 + referencePhotos.length) % referencePhotos.length,
+        );
         return;
       }
 
@@ -66,7 +98,7 @@ export function CertificationModal({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [certification, onClose]);
+  }, [certification, onClose, referencePhotos.length]);
 
   const techNameMap = new Map(
     PORTFOLIO.techStack.map((item) => [item.id, item.name]),
@@ -115,7 +147,9 @@ export function CertificationModal({
             }}
             style={{ boxShadow: 'var(--shadow-modal)' }}
             className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 ${
-              certification.certificateImage ? 'max-w-2xl' : 'max-w-xl'
+              certification.certificateImage || hasReferencePhotos
+                ? 'max-w-2xl'
+                : 'max-w-xl'
             }`}
           >
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
@@ -159,13 +193,111 @@ export function CertificationModal({
               )}
 
               {certification.certificateImage && (
-                <div className="overflow-hidden rounded-xl border border-border-subtle bg-canvas p-3">
+                <div className="overflow-hidden rounded-xl border border-border-subtle bg-white p-3">
                   <img
                     src={certification.certificateImage}
                     alt={`${certification.title} official certificate`}
                     decoding="async"
                     className="mx-auto max-h-[52vh] w-full rounded-md bg-white object-contain"
                   />
+                </div>
+              )}
+
+              {hasReferencePhotos && activePhoto && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                      <Images className="h-3.5 w-3.5 text-tier-flagship-text" aria-hidden="true" />
+                      <span>Assessment Reference Photos</span>
+                    </h3>
+                    <span className="font-mono text-[12px] text-text-muted">
+                      {photoIndex + 1} / {referencePhotos.length}
+                    </span>
+                  </div>
+
+                  <div className="overflow-hidden rounded-xl border border-border-subtle bg-canvas">
+                    <div className="relative flex aspect-[16/10] w-full items-center justify-center bg-black/40">
+                      <img
+                        src={activePhoto.src}
+                        alt={activePhoto.alt}
+                        decoding="async"
+                        className="h-full w-full object-contain"
+                      />
+
+                      {referencePhotos.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPhotoIndex(
+                                (prev) =>
+                                  (prev - 1 + referencePhotos.length) %
+                                  referencePhotos.length,
+                              )
+                            }
+                            aria-label="Previous reference photo"
+                            className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-surface/85 text-text-primary backdrop-blur-md transition-colors hover:border-border-hover hover:bg-surface"
+                          >
+                            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPhotoIndex(
+                                (prev) => (prev + 1) % referencePhotos.length,
+                              )
+                            }
+                            aria-label="Next reference photo"
+                            className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-surface/85 text-text-primary backdrop-blur-md transition-colors hover:border-border-hover hover:bg-surface"
+                          >
+                            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="border-t border-border-subtle px-4 py-2.5">
+                      <p className="text-xs text-text-secondary sm:text-sm">
+                        {activePhoto.caption}
+                      </p>
+                    </div>
+                  </div>
+
+                  {referencePhotos.length > 1 && (
+                    <div
+                      role="tablist"
+                      aria-label="Assessment reference photo thumbnails"
+                      className="grid grid-cols-2 gap-2.5"
+                    >
+                      {referencePhotos.map((photo, idx) => {
+                        const selected = idx === photoIndex;
+                        return (
+                          <button
+                            key={photo.src}
+                            type="button"
+                            role="tab"
+                            aria-selected={selected}
+                            aria-label={`View reference photo ${idx + 1}: ${photo.caption}`}
+                            onClick={() => setPhotoIndex(idx)}
+                            className={`overflow-hidden rounded-lg border bg-canvas transition-all ${
+                              selected
+                                ? 'border-tier-flagship-bg ring-2 ring-tier-flagship-bg/35'
+                                : 'border-border-subtle opacity-75 hover:opacity-100'
+                            }`}
+                          >
+                            <img
+                              src={photo.src}
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              decoding="async"
+                              className="aspect-[16/9] w-full object-cover"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
 

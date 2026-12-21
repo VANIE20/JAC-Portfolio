@@ -119,6 +119,12 @@ export interface AchievementItem {
   isPlaceholder: boolean;
 }
 
+export interface CertificationPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface CertificationItem {
   id: string;
   title: string;
@@ -131,6 +137,7 @@ export interface CertificationItem {
   topics?: string[];
   badgeImage?: string;
   certificateImage?: string;
+  referencePhotos?: CertificationPhoto[];
   verifyUrl?: string;
   isPlaceholder: boolean;
 }
@@ -576,21 +583,34 @@ export const PORTFOLIO: PortfolioData = {
     },
     {
       id: 'cert-tesda-css-ncii',
-      title: 'National Certificate II (NC II) — Computer Systems Servicing (CSS)',
-      issuer: 'TESDA — Technical Education and Skills Development Authority',
-      // EDIT: Replace with your exact NC II issue date, certificate number, and optional scanned image in public/certifications/.
+      title: 'National Certificate II — Computer Systems Servicing',
+      issuer: 'TESDA · Technical Education and Skills Development Authority',
+      // EDIT: Replace with your exact NC II issue date, certificate number, and optional scanned certificate image in public/certifications/.
       date: 'TESDA Certified',
       credentialId: 'NC II · CSS',
       category: 'National Certificate',
+      badgeImage: '/certifications/tesda-logo.svg',
+      referencePhotos: [
+        {
+          src: '/certifications/tesda-css-assessment-lab.jpg',
+          alt: 'TESDA Computer Systems Servicing NC II practical assessment lab with workstations, routers, switches, and network toolkits',
+          caption:
+            'CSS NC II practical assessment room — workstations, routers, switches, and networking toolkits',
+        },
+        {
+          src: '/certifications/tesda-css-assessment-venue.jpg',
+          alt: 'TESDA NC II assessment venue campus at night',
+          caption: 'Assessment center campus during CSS NC II practical evaluation',
+        },
+      ],
       summary:
         'Awarded the TESDA National Certificate II (NC II) in Computer Systems Servicing (CSS), validating hands-on competency in assembling and configuring computer hardware, installing operating systems, setting up local area networks and servers, and diagnosing and maintaining computer systems.',
       skills: [],
       topics: [
-        'PC Hardware & Assembly',
-        'OS Installation',
-        'LAN & Network Setup',
-        'Server Configuration',
-        'Diagnostics & Repair',
+        'PC Hardware',
+        'OS Setup',
+        'LAN & Servers',
+        'Diagnostics',
       ],
       isPlaceholder: false,
     },
