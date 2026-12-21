@@ -95,13 +95,13 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   }
 });
 
-test('techStack contains 37 items (including DB/Cloud & Orca/AI LLMs) with React primary first and all 5 categories populated', () => {
-  assert.equal(PORTFOLIO.techStack.length, 37);
+test('techStack contains 35 items (including DB/Cloud & Orca/AI LLMs, excluding Playwright/Postman) with React primary first', () => {
+  assert.equal(PORTFOLIO.techStack.length, 35);
   assert.equal(PORTFOLIO.techStack[0]?.id, 'react');
   assert.equal(PORTFOLIO.techStack[0]?.primary, true);
 
   const uniqueIds = new Set(PORTFOLIO.techStack.map((item) => item.id));
-  assert.equal(uniqueIds.size, 37, 'All 37 techStack IDs must be unique');
+  assert.equal(uniqueIds.size, 35, 'All 35 techStack IDs must be unique');
 
   const expectedCategories = [
     'All',
@@ -113,7 +113,7 @@ test('techStack contains 37 items (including DB/Cloud & Orca/AI LLMs) with React
   ];
   assert.deepEqual([...TECH_CATEGORIES], expectedCategories);
 
-  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 37);
+  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 35);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Frontend').length, 8);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Backend').length, 5);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Mobile').length, 3);
@@ -126,11 +126,17 @@ test('techStack contains 37 items (including DB/Cloud & Orca/AI LLMs) with React
     );
   }
   const tools = filterTechStack(PORTFOLIO.techStack, 'Tools');
-  assert.equal(tools.length, 12);
+  assert.equal(tools.length, 10);
   for (const id of ['orca', 'gemini', 'codex', 'claude', 'copilot']) {
     assert.ok(
       tools.some((item) => item.id === id),
       `Tools category must include ${id}`,
+    );
+  }
+  for (const removed of ['playwright', 'postman']) {
+    assert.ok(
+      !PORTFOLIO.techStack.some((item) => item.id === removed),
+      `techStack must not include removed tool ${removed}`,
     );
   }
 });

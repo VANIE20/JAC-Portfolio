@@ -424,14 +424,12 @@ export const PORTFOLIO: PortfolioData = {
     { id: 'mariadb', name: 'MariaDB', category: 'Database' },
     { id: 'xampp', name: 'XAMPP', category: 'Database' },
 
-    // Tools & AI Workflow (12)
+    // Tools & AI Workflow (10)
     { id: 'git', name: 'Git', category: 'Tools' },
     { id: 'github', name: 'GitHub', category: 'Tools' },
     { id: 'docker', name: 'Docker', category: 'Tools' },
     { id: 'vscode', name: 'VS Code', category: 'Tools' },
     { id: 'figma', name: 'Figma', category: 'Tools' },
-    { id: 'postman', name: 'Postman', category: 'Tools' },
-    { id: 'playwright', name: 'Playwright', category: 'Tools' },
     { id: 'orca', name: 'Orca', category: 'Tools' },
     { id: 'gemini', name: 'Gemini', category: 'Tools' },
     { id: 'codex', name: 'ChatGPT / Codex', category: 'Tools' },
