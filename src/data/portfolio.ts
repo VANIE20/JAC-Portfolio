@@ -153,7 +153,7 @@ export interface ContributionItem {
   id: string;
   title: string;
   target: string;
-  category: 'Frontend' | 'Tooling' | 'Docs' | 'Community';
+  category: 'Frontend' | 'Tooling' | 'Docs' | 'Community' | 'Game Dev';
   year: string;
   venue?: string;
   summary: string;
@@ -829,6 +829,56 @@ export const PORTFOLIO: PortfolioData = {
 
   contributions: [
     {
+      id: 'contrib-windhalos-weather',
+      title: 'Windhalos — Dynamic Weather System, Sky Shaders & Dev-Tool',
+      target: 'xFliozkies/Windhalos · Godot 4.8',
+      category: 'Game Dev',
+      year: '2026',
+      venue: 'Collaborative Open-World Exploration Game (GDScript & Shaders)',
+      summary:
+        'Engineered the dynamic weather system, custom sky/rain/water shaders, and host-only Sky & Weather dev-tool (F8) for Windhalos—delivering wind-driven rain, branching lightning with delayed thunder, tree-canopy rain shelter, moonlight cloud scattering, TAA-stable starfields, post-rain rainbows, and isolated Photo Mode previews backed by automated Godot tests.',
+      bullets: [
+        'Built custom atmospheric shaders (cloud.gdshader, rain.gdshader, water.gdshader) for wind-driven rain streaks, expanding lake ripples, sunlit/moonlit thin-cloud scattering, and dense-cloud star occlusion.',
+        'Implemented branching lightning strikes, delayed thunder audio, leafy tree-canopy shelter occlusion, and rare sky events including Shooting Stars, Meteor Showers, Aurora Veil, Firefly Drift, and post-rain Rainbows.',
+        'Created the host-only Sky & Weather Dev-Tool (F8) with temporary session-only multiplayer guest grants and separated local Photo Mode time/weather previewing from shared world climate.',
+        'Hardened terrain spawn ground-snapping, restored tree-felling audio, and authored over 1,000 lines of automated integration checks across tests/devtool_sky.gd, tests/photo.gd, and tests/lan.gd.',
+      ],
+      gallery: [
+        {
+          src: '/contributions/windhalos/01-weather-preview-shooting-star.png',
+          alt: 'Windhalos live Weather Preview panel showing Time, Rain, Mist, Cloud cover sliders and a shooting star crossing the night sky',
+          caption:
+            'Weather Preview controls & live Shooting Star event over the Sunken Highlands night sky',
+        },
+        {
+          src: '/contributions/windhalos/02-rain-storm-lake.png',
+          alt: 'Wind-driven rain streaks falling over dark storm clouds, mountains, and the Windhalos lake',
+          caption:
+            'Wind-driven rain streaks, storm clouds, and raindrop impacts over the valley lake',
+        },
+        {
+          src: '/contributions/windhalos/03-moonlight-cloud-scattering.png',
+          alt: 'Moonlight softly scattering through thin clouds while dense clouds obscure background stars',
+          caption:
+            'Custom cloud shader scattering moonlight through thin clouds with star occlusion',
+        },
+        {
+          src: '/contributions/windhalos/04-night-starfield-valley.png',
+          alt: 'Clear night starfield above glowing lakeside lanterns and the Windhalos bell archway',
+          caption:
+            'TAA-stable night starfield and atmospheric lighting across the lakeside bell shrine',
+        },
+        {
+          src: '/contributions/windhalos/05-daylight-cycle-garden.png',
+          alt: 'Daytime sunlight across the Windhalos lakeside garden, maple canopy, and bell archway',
+          caption:
+            'Dynamic day-to-night climate cycle — daytime lakeside garden and red maple canopy',
+        },
+      ],
+      href: 'https://github.com/xFliozkies/Windhalos',
+      isPlaceholder: false,
+    },
+    {
       id: 'contrib-mutya-ng-matanao-2023',
       title: 'Mutya ng Matanao 2023 — Live Judging & Tabulation System',
       target: '66th Araw ng Matanao · Municipality of Matanao',
@@ -872,16 +922,6 @@ export const PORTFOLIO: PortfolioData = {
       year: '2026',
       summary:
         'Placeholder entry for pull requests improving keyboard focus management, ARIA roles, or responsive layout polish.',
-      isPlaceholder: true,
-    },
-    {
-      id: 'contrib-slot-tooling',
-      title: 'Developer CLI & Starter Template Improvements (Editable Slot)',
-      target: 'community/vite-ts-starter',
-      category: 'Tooling',
-      year: '2026',
-      summary:
-        'Placeholder entry for build tooling, TypeScript config refinements, or Playwright test helper contributions.',
       isPlaceholder: true,
     },
     {

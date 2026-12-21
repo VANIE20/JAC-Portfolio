@@ -292,6 +292,16 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(tesdaCert.badgeImage, '/certifications/tesda-logo.svg');
   assert.equal(tesdaCert.referencePhotos?.length, 2);
 
+  const windhalos = PORTFOLIO.contributions.find(
+    (item) => item.id === 'contrib-windhalos-weather',
+  );
+  assert.ok(windhalos, 'Windhalos dynamic weather contribution must exist');
+  assert.equal(windhalos.isPlaceholder, false);
+  assert.equal(windhalos.category, 'Game Dev');
+  assert.equal(windhalos.year, '2026');
+  assert.equal(windhalos.gallery?.length, 5);
+  assert.equal(windhalos.href, 'https://github.com/xFliozkies/Windhalos');
+
   const matanao = PORTFOLIO.contributions.find(
     (item) => item.id === 'contrib-mutya-ng-matanao-2023',
   );

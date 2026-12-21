@@ -400,7 +400,21 @@ export function ContributionLogo({
       aria-hidden="true"
       className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-canvas"
     >
-      {id.includes('ui') ? (
+      {id.includes('windhalos') ? (
+        <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
+          <path
+            d="M8.5 18.5h11a3.8 3.8 0 0 0 .75-7.5A5.4 5.4 0 0 0 9.6 9.6a4.2 4.2 0 0 0-1.1 8.9Z"
+            stroke="var(--tier-flagship-text)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14.5 14.5 12 19h2.6l-1.1 4.2 3.8-5.4h-2.5l1-3.3Z"
+            fill="var(--tier-featured-tint-ink)"
+          />
+          <circle cx="21" cy="6.5" r="1.3" fill="var(--tier-live-dot)" />
+        </svg>
+      ) : id.includes('ui') ? (
         <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
           <rect x="4" y="5" width="20" height="6" rx="2" stroke="var(--tier-flagship-text)" strokeWidth="1.6" />
           <rect x="4" y="14" width="9" height="9" rx="2" stroke="var(--text-primary)" strokeWidth="1.5" />

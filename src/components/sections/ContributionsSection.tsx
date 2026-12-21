@@ -126,7 +126,13 @@ export function ContributionsSection({
                           </p>
 
                           {hasGallery && item.gallery && (
-                            <div className="mt-3 grid max-w-md grid-cols-3 gap-2 pt-1">
+                            <div
+                              className={`mt-3 grid gap-2 pt-1 ${
+                                item.gallery.length >= 4
+                                  ? 'max-w-xl grid-cols-2 sm:grid-cols-5'
+                                  : 'max-w-md grid-cols-3'
+                              }`}
+                            >
                               {item.gallery.map((photo, photoIdx) => (
                                 <button
                                   key={photo.src}
@@ -163,7 +169,7 @@ export function ContributionsSection({
                         <span className="font-mono text-[13px] text-text-muted">
                           {item.year}
                         </span>
-                        {hasGallery ? (
+                        {hasGallery && (
                           <button
                             type="button"
                             onClick={(event) =>
@@ -178,18 +184,20 @@ export function ContributionsSection({
                             <Images className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>View Photos ({item.gallery?.length})</span>
                           </button>
-                        ) : item.href && !item.isPlaceholder ? (
+                        )}
+                        {item.href && !item.isPlaceholder && (
                           <a
                             href={item.href}
                             target="_blank"
                             rel="noreferrer"
-                            aria-label={`View ${item.title}`}
+                            aria-label={`View ${item.title} repository`}
                             className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs font-semibold text-text-primary transition-colors hover:border-border-hover"
                           >
-                            <span>View</span>
+                            <span>Repo</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
-                        ) : (
+                        )}
+                        {!hasGallery && (!item.href || item.isPlaceholder) && (
                           <PlaceholderHint
                             text="Draft"
                             previewMode={previewMode}
