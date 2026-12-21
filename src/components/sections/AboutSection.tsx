@@ -43,26 +43,13 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
         <span className="truncate text-sm font-medium leading-tight text-text-primary">
           {tech.name}
         </span>
-        {tech.primary && (
-          <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-tier-flagship-tint-ink">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-tier-flagship-text"
-            />
-            <span>Primary</span>
-          </span>
-        )}
       </div>
     </>
   );
 
-  const getTileClass = (tech: TechStackItem, isLoopTile = false) =>
-    `flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
+  const getTileClass = (_tech: TechStackItem, isLoopTile = false) =>
+    `flex min-h-[54px] items-center gap-2.5 rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 transition-colors hover:border-border-hover ${
       isLoopTile ? 'shrink-0 min-w-[168px]' : ''
-    } ${
-      tech.primary
-        ? 'border-tier-flagship-border bg-tier-flagship-tint/40 hover:border-tier-flagship-bg/60'
-        : 'border-border-subtle bg-surface hover:border-border-hover'
     }`;
 
   return (
@@ -140,23 +127,11 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
               aria-label="Core engineering focus pillars"
               className="flex flex-wrap gap-2 lg:justify-end"
             >
-              {PORTFOLIO.about.focusPillars.map((pillar, idx) => (
+              {PORTFOLIO.about.focusPillars.map((pillar) => (
                 <li
                   key={pillar}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-border"
+                  className="inline-flex shrink-0 items-center rounded-xl border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-border"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      idx === 0
-                        ? 'bg-tier-flagship-text'
-                        : idx === 1
-                          ? 'bg-tier-live-dot'
-                          : idx === 2
-                            ? 'bg-tier-featured-tint-ink'
-                            : 'bg-text-muted'
-                    }`}
-                  />
                   <span>{pillar}</span>
                 </li>
               ))}

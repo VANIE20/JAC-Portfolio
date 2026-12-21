@@ -123,7 +123,7 @@ export function ProjectCard({
               <button
                 type="button"
                 onClick={(event) => onSelect(project, event.currentTarget)}
-                className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-tier-flagship-bg"
+                className="cursor-pointer text-left after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-tier-flagship-bg"
               >
                 {project.title}
               </button>
@@ -260,10 +260,17 @@ export function ProjectCard({
             <span className="min-w-0 truncate font-mono text-[12px] text-text-muted">
               {project.role}
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-tier-flagship-text motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onSelect(project, event.currentTarget);
+              }}
+              className="relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-1 py-0.5 text-sm font-semibold text-tier-flagship-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
               <span>Open Case Study</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
+            </button>
           </div>
         </div>
       </div>

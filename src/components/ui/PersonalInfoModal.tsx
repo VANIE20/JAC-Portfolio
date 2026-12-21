@@ -225,7 +225,7 @@ export function PersonalInfoModal({
                     <span>Hometown</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
-                    {PORTFOLIO.profile.city}
+                    {PORTFOLIO.profile.city}, {PORTFOLIO.profile.country}
                   </p>
                 </div>
 

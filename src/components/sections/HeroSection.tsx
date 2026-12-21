@@ -435,12 +435,12 @@ export function HeroSection({
             {visibleSocials.length > 0 && (
               <motion.div
                 variants={heroItemVariants}
-                className="flex flex-wrap items-center gap-2.5 pt-0.5"
+                className="space-y-2.5 pt-1"
               >
-                <span className="mr-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
                   Social &amp; Channels
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
+                </p>
+                <div className="grid max-w-[460px] grid-cols-2 gap-2 sm:grid-cols-3">
                   {visibleSocials.map((social) => {
                     const isExternal = social.href.startsWith('http');
                     return (
@@ -451,9 +451,10 @@ export function HeroSection({
                         rel={isExternal ? 'noreferrer' : undefined}
                         aria-label={`${social.label}: ${social.handle}`}
                         title={`${social.label} — ${social.handle}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-surface/85 text-text-secondary backdrop-blur-sm transition-colors hover:border-tier-flagship-border hover:bg-tier-flagship-tint hover:text-tier-flagship-tint-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                        className="group/soc inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-border-subtle bg-surface/90 px-3 py-1.5 text-xs font-medium text-text-primary shadow-card backdrop-blur-sm transition-colors hover:border-tier-flagship-border hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
                       >
-                        <SocialIcon id={social.id} className="h-4 w-4" />
+                        <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
+                        <span className="truncate">{social.label}</span>
                       </a>
                     );
                   })}

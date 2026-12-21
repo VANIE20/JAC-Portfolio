@@ -586,8 +586,13 @@ test('AboutSection Tech Stack tiles stack the Primary badge below the label and 
   );
   assert.match(
     normalizedAbout,
-    /className="[^"]*\bflex\b[^"]*\bmin-w-0\b[^"]*\bflex-col\b[^"]*"[\s\S]*?\{tech\.name\}[\s\S]*?\{tech\.primary &&[\s\S]*?<span>Primary<\/span>[\s\S]*?<\/div>/,
-    'Tech Stack tile must stack tech.name and Primary badge inside a flex min-w-0 flex-col container',
+    /className="[^"]*\bflex\b[^"]*\bmin-w-0\b[^"]*\bflex-col\b[^"]*"[\s\S]*?\{tech\.name\}[\s\S]*?<\/div>/,
+    'Tech Stack tile must wrap tech.name inside a flex min-w-0 flex-col container',
+  );
+  assert.doesNotMatch(
+    normalizedAbout,
+    /<span>Primary<\/span>/,
+    'Tech Stack tile must omit the Primary badge per owner preference',
   );
   assert.match(
     normalizedAbout,
@@ -664,6 +669,11 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
 
   // Bespoke visual artwork & logo marks integrated across Projects, Certifications & Achievements; ContributionLogo stays removed
   assert.match(projectCardSource, /<ProjectVisualCover/, 'ProjectCard must render ProjectVisualCover');
+  assert.match(
+    projectCardSource,
+    /<button[\s\S]*?onClick=\{\(event\)\s*=>\s*\{[\s\S]*?onSelect\(project,\s*event\.currentTarget\)[\s\S]*?<span>Open Case Study<\/span>/,
+    'ProjectCard Open Case Study must be an explicit clickable button above the card overlay',
+  );
   assert.doesNotMatch(contribSource, /<ContributionLogo/, 'ContributionsSection must keep ContributionLogo boxes removed');
   assert.match(certsSource, /<CertificationVisualHeader/, 'CertificationsSection must render CertificationVisualHeader');
   assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');

@@ -474,7 +474,7 @@ export const PORTFOLIO: PortfolioData = {
         id: 'gmail',
         label: 'Gmail',
         handle: 'cagampangjhuvanie@gmail.com',
-        href: 'mailto:cagampangjhuvanie@gmail.com',
+        href: 'https://mail.google.com/mail/?view=cm&fs=1&to=cagampangjhuvanie@gmail.com',
         isPlaceholder: false,
       },
       {
