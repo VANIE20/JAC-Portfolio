@@ -4,12 +4,12 @@ export const THEME_STORAGE_KEY = 'jhuvanie-theme';
 
 export function resolveInitialTheme(
   stored: string | null | undefined,
-  prefersDark: boolean,
+  _prefersDark = true,
 ): Theme {
   if (stored === 'light' || stored === 'dark') {
     return stored;
   }
-  return prefersDark ? 'dark' : 'light';
+  return 'dark';
 }
 
 export function readStoredTheme(): string | null {

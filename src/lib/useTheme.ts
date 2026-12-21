@@ -7,15 +7,12 @@ import {
 } from './theme';
 
 function getHydratedTheme(): Theme {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') return 'dark';
   const current = document.documentElement.dataset.theme;
   if (current === 'light' || current === 'dark') {
     return current;
   }
-  const prefersDark =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return resolveInitialTheme(readStoredTheme(), prefersDark);
+  return resolveInitialTheme(readStoredTheme(), true);
 }
 
 export function useTheme() {
@@ -24,21 +21,6 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = (event: MediaQueryListEvent) => {
-      const stored = readStoredTheme();
-      if (stored !== 'light' && stored !== 'dark') {
-        const next: Theme = event.matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = next;
-        setThemeState(next);
-      }
-    };
-
-    media.addEventListener('change', handleSystemChange);
-    return () => media.removeEventListener('change', handleSystemChange);
-  }, []);
 
   const setTheme = useCallback((next: Theme) => {
     document.documentElement.dataset.theme = next;

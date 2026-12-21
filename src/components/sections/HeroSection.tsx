@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, Check, Copy, Mail } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
   DURATIONS,
@@ -7,7 +7,6 @@ import {
   heroContainerVariants,
   heroItemVariants,
 } from '../../lib/motion';
-import { TierBadge } from '../ui/TierBadge';
 import { ProfilePortrait } from '../ui/ProfilePortrait';
 
 interface HeroSectionProps {
@@ -22,107 +21,119 @@ export function HeroSection({
   onCopyEmail,
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const hidePlaceholderEmail =
+    previewMode && PORTFOLIO.profile.emailIsPlaceholder;
 
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="scroll-mt-20 border-b border-border-subtle pt-12 pb-20 lg:pt-20 lg:pb-28"
+      className="scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-10 pb-0 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-end lg:pt-12"
     >
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={heroContainerVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           animate="visible"
-          className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12"
+          className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-8 lg:gap-12"
         >
-          <div className="space-y-6 md:col-span-7">
-            <motion.div
-              variants={heroItemVariants}
-              className="flex flex-wrap items-center gap-2.5"
-            >
-              {PORTFOLIO.profile.availability.active && (
-                <TierBadge
-                  tier="live"
-                  label={PORTFOLIO.profile.availability.label}
-                />
-              )}
-            </motion.div>
+          <div className="space-y-6 pb-4 md:col-span-7 md:pb-14 lg:pb-20">
+            {PORTFOLIO.profile.availability.active && (
+              <motion.div variants={heroItemVariants}>
+                <span className="inline-flex items-center gap-2 font-mono text-[12px] text-text-muted">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-tier-live-dot"
+                    aria-hidden="true"
+                  />
+                  <span>{PORTFOLIO.profile.availability.label}</span>
+                </span>
+              </motion.div>
+            )}
 
-            <motion.h1
-              id="hero-heading"
-              variants={heroItemVariants}
-              className="text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-[2.75rem] lg:text-[3.5rem]"
-            >
-              {PORTFOLIO.profile.headline}
-            </motion.h1>
+            <motion.div variants={heroItemVariants} className="space-y-3">
+              <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.22em] text-text-muted sm:text-[13px]">
+                {PORTFOLIO.profile.heroEyebrow}
+              </p>
+              <h1
+                id="hero-heading"
+                className="font-sans text-[2.625rem] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] text-text-primary sm:text-[3.5rem] md:text-[3.25rem] lg:text-[4.5rem]"
+              >
+                {PORTFOLIO.profile.heroLine1}
+                <br />
+                {PORTFOLIO.profile.heroLine2}
+                <span className="text-tier-flagship-text">.</span>
+              </h1>
+            </motion.div>
 
             <motion.p
               variants={heroItemVariants}
-              className="max-w-[56ch] text-base leading-[1.65] text-text-secondary lg:text-[1.0625rem]"
+              className="max-w-[54ch] text-[0.9375rem] leading-[1.7] text-text-secondary sm:text-base"
             >
               {PORTFOLIO.profile.subheadline}
             </motion.p>
 
             <motion.div
               variants={heroItemVariants}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="flex flex-wrap items-center gap-4 pt-2"
             >
               <a
                 href="#projects"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-tier-flagship-bg px-5 py-2.5 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-[1.5px] border-border-strong/85 px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-text-primary transition-colors hover:border-border-strong hover:bg-border-strong hover:text-text-inverse"
               >
-                <span>View Projects</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                VIEW MY PROJECTS
               </a>
 
               <a
                 href="#contacts"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
+                className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
               >
-                <Mail className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                <span>Get in Touch</span>
+                Get in Touch
               </a>
 
-              <button
-                type="button"
-                onClick={onCopyEmail}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  {copyStatus === 'copied' ? (
-                    <motion.span
-                      key="copied"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{
-                        duration: DURATIONS.micro,
-                        ease: EASE_CRISP,
-                      }}
-                      className="inline-flex items-center gap-2 text-tier-live-tint-ink"
-                    >
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      <span>Copied!</span>
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="copy"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{
-                        duration: DURATIONS.micro,
-                        ease: EASE_CRISP,
-                      }}
-                      className="inline-flex items-center gap-2"
-                    >
-                      <Copy className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                      <span>Copy Email</span>
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </button>
+              {!hidePlaceholderEmail && (
+                <button
+                  type="button"
+                  onClick={onCopyEmail}
+                  className="inline-flex min-h-[44px] items-center gap-2 px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copyStatus === 'copied' ? (
+                      <motion.span
+                        key="copied"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{
+                          duration: DURATIONS.micro,
+                          ease: EASE_CRISP,
+                        }}
+                        className="inline-flex items-center gap-1.5 text-tier-live-tint-ink"
+                      >
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>Copied!</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{
+                          duration: DURATIONS.micro,
+                          ease: EASE_CRISP,
+                        }}
+                        className="inline-flex items-center gap-1.5"
+                      >
+                        <Copy
+                          className="h-4 w-4 text-text-muted"
+                          aria-hidden="true"
+                        />
+                        <span>Copy Email</span>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </button>
+              )}
             </motion.div>
 
             <div className="sr-only" aria-live="polite">
@@ -133,7 +144,7 @@ export function HeroSection({
                   : ''}
             </div>
 
-            {copyStatus === 'error' && (
+            {!hidePlaceholderEmail && copyStatus === 'error' && (
               <p className="rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 font-mono text-[13px] text-tier-error-ink">
                 Clipboard blocked — copy manually: {PORTFOLIO.profile.email}
               </p>
@@ -141,14 +152,14 @@ export function HeroSection({
 
             <motion.dl
               variants={heroItemVariants}
-              className="mt-8 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6"
+              className="mt-10 grid grid-cols-3 gap-4 border-t border-border-subtle pt-5"
             >
               {PORTFOLIO.profile.factStrip.map((fact) => (
                 <div key={fact.label} className="space-y-1">
-                  <dt className="font-mono text-[12px] uppercase tracking-[0.04em] text-text-muted">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     {fact.label}
                   </dt>
-                  <dd className="text-sm font-semibold text-text-primary sm:text-[0.9375rem]">
+                  <dd className="text-sm font-semibold text-text-primary">
                     {fact.value}
                   </dd>
                 </div>
@@ -156,7 +167,10 @@ export function HeroSection({
             </motion.dl>
           </div>
 
-          <motion.div variants={heroItemVariants} className="md:col-span-5">
+          <motion.div
+            variants={heroItemVariants}
+            className="self-end md:col-span-5"
+          >
             <ProfilePortrait previewMode={previewMode} />
           </motion.div>
         </motion.div>

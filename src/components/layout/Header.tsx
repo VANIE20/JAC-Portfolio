@@ -52,23 +52,18 @@ export function Header({
         Skip to content
       </a>
 
-      <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-3 px-5 sm:px-8 lg:h-16 lg:px-10">
-        <div className="flex shrink-0 items-center gap-3">
-          <a
-            href="#home"
-            className="font-display text-lg font-bold tracking-[-0.03em] text-text-primary"
-          >
-            {PORTFOLIO.profile.name}
-            <span className="text-tier-flagship-text">.</span>
-          </a>
-          <span className="hidden rounded-lg border border-pastel-sky-border bg-pastel-sky-bg/60 px-2 py-0.5 font-mono text-[12px] font-medium text-pastel-sky-ink xl:inline-flex">
-            {PORTFOLIO.profile.shortInstitution}
-          </span>
-        </div>
+      <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-2 px-5 sm:px-8 lg:h-16 lg:px-10">
+        <a
+          href="#home"
+          className="shrink-0 font-display text-[1.0625rem] font-bold uppercase tracking-[0.08em] text-text-primary"
+        >
+          {PORTFOLIO.profile.name}
+          <span className="text-tier-flagship-text">.</span>
+        </a>
 
         <nav
           aria-label="Primary"
-          className="ml-auto mr-4 hidden items-center gap-5 lg:flex xl:gap-6"
+          className="ml-auto hidden items-center gap-5 lg:flex xl:gap-6"
         >
           {NAV_SECTIONS.map((section) => {
             const isActive = activeSection === section.id;
@@ -77,7 +72,7 @@ export function Header({
                 key={section.id}
                 href={`#${section.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 text-sm transition-colors ${
+                className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors ${
                   isActive
                     ? 'font-semibold text-text-primary'
                     : 'font-medium text-text-secondary hover:text-text-primary'
@@ -95,17 +90,20 @@ export function Header({
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <span
+          aria-hidden="true"
+          className="mx-3 hidden h-4 w-px bg-[var(--header-divider)] lg:inline-block"
+        />
+
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary lg:min-h-[36px] lg:min-w-0 lg:px-2.5"
+            title="Search & jump (Ctrl+K)"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0"
           >
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <kbd className="hidden rounded bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-text-muted xl:inline">
-              Ctrl K
-            </kbd>
           </button>
 
           <button
@@ -122,10 +120,10 @@ export function Header({
                 ? 'Preview Mode ON — placeholders hidden'
                 : 'Preview Mode OFF — click to hide editable placeholders'
             }
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-sm font-medium transition-colors lg:min-h-[36px] lg:min-w-0 lg:px-2.5 ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-colors lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0 ${
               previewMode
-                ? 'border-tier-flagship-bg bg-tier-flagship-tint text-tier-flagship-tint-ink'
-                : 'border-border-subtle bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary'
+                ? 'bg-tier-flagship-tint text-tier-flagship-tint-ink'
+                : 'text-text-secondary hover:bg-subtle hover:text-text-primary'
             }`}
           >
             {previewMode ? (
@@ -133,7 +131,6 @@ export function Header({
             ) : (
               <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
             )}
-            <span className="hidden xl:inline">Preview</span>
           </button>
 
           <button
@@ -145,7 +142,12 @@ export function Header({
                 ? 'Switch to light theme'
                 : 'Switch to dark theme'
             }
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary transition-colors hover:border-border-hover lg:min-h-[36px] lg:min-w-[36px]"
+            title={
+              theme === 'dark'
+                ? 'Switch to Light Studio'
+                : 'Switch to Dark Studio'
+            }
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -160,8 +162,12 @@ export function Header({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary transition-colors hover:border-border-hover lg:hidden"
+            aria-label={
+              mobileMenuOpen
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+            }
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-text-primary transition-colors hover:bg-subtle lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -183,7 +189,7 @@ export function Header({
               duration: shouldReduceMotion ? 0.1 : DURATIONS.micro,
               ease: EASE_CRISP,
             }}
-            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-t border-border-subtle bg-surface px-5 py-4 shadow-modal lg:hidden"
+            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-y border-border-subtle bg-surface px-5 py-4 shadow-modal lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_SECTIONS.map((section) => {
@@ -196,8 +202,8 @@ export function Header({
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-pastel-sky-bg text-pastel-sky-ink font-semibold'
-                        : 'text-text-primary hover:bg-subtle'
+                        ? 'bg-subtle font-semibold text-text-primary'
+                        : 'text-text-secondary hover:bg-subtle/70 hover:text-text-primary'
                     }`}
                   >
                     <span>{section.label}</span>
@@ -214,7 +220,7 @@ export function Header({
 
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-3 font-mono text-[12px] text-text-muted">
               <span>Preview Mode: {previewMode ? 'ON' : 'OFF'}</span>
-              <span>Theme: {theme === 'dark' ? 'Dark' : 'Light'}</span>
+              <span>Theme: {theme === 'dark' ? 'Dark Studio' : 'Light Studio'}</span>
             </div>
           </motion.div>
         )}

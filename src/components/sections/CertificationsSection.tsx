@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { PORTFOLIO, type CertificationItem } from '../../data/portfolio';
 import { sectionRevealVariants } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
+import { TechIcon } from '../ui/TechIcon';
 
 interface CertificationsSectionProps {
   previewMode: boolean;
@@ -36,7 +37,7 @@ export function CertificationsSection({
           viewport={{ once: true, amount: 0.15 }}
         >
           <div className="mb-10 lg:mb-12">
-            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Credentials
             </p>
             <h2
@@ -52,7 +53,7 @@ export function CertificationsSection({
           </div>
 
           {visibleCerts.length === 0 ? (
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-pastel-sage-border bg-pastel-sage-bg/40 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="space-y-1.5">
                 <p className="font-display text-lg font-semibold text-text-primary">
                   Verified certifications coming soon
@@ -83,7 +84,7 @@ export function CertificationsSection({
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-pastel-sky-border bg-pastel-sky-bg text-pastel-sky-ink">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                         <BadgeCheck className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
@@ -107,6 +108,21 @@ export function CertificationsSection({
                         {cert.issuer}
                       </p>
                     </div>
+
+                    <ul
+                      className="flex flex-wrap gap-1.5"
+                      aria-label={`${cert.title} covered skills`}
+                    >
+                      {cert.skills.map((skillKey) => (
+                        <li
+                          key={skillKey}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2 py-1 font-mono text-[11px] font-medium text-text-secondary"
+                        >
+                          <TechIcon name={skillKey} className="h-3.5 w-3.5" />
+                          <span>{skillKey}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
@@ -119,7 +135,7 @@ export function CertificationsSection({
                       onClick={(event) =>
                         onSelectCertification(cert, event.currentTarget)
                       }
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-pastel-sky-border bg-pastel-sky-bg/50 px-3.5 py-1.5 text-sm font-semibold text-pastel-sky-ink transition-colors hover:border-tier-flagship-bg"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
                     >
                       <span>View Details</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

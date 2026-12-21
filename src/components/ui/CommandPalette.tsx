@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   NAV_SECTIONS,
+  PORTFOLIO,
   type CertificationItem,
   type ProjectItem,
 } from '../../data/portfolio';
@@ -108,6 +109,9 @@ export function CommandPalette({
       onSelect: () => onOpenCertification(cert),
     }));
 
+    const hidePlaceholderEmail =
+      previewMode && PORTFOLIO.profile.emailIsPlaceholder;
+
     const actionCommands: CommandItem[] = [
       {
         id: 'action-theme',
@@ -128,14 +132,18 @@ export function CommandPalette({
         keywords: 'preview recruiter hide drafts placeholders hints',
         onSelect: onTogglePreview,
       },
-      {
-        id: 'action-copy-email',
-        group: 'Actions',
-        label: 'Copy Contact Email',
-        hint: 'Clipboard',
-        keywords: 'copy email contact clipboard',
-        onSelect: onCopyEmail,
-      },
+      ...(hidePlaceholderEmail
+        ? []
+        : [
+            {
+              id: 'action-copy-email',
+              group: 'Actions' as const,
+              label: 'Copy Contact Email',
+              hint: 'Clipboard',
+              keywords: 'copy email contact clipboard',
+              onSelect: onCopyEmail,
+            },
+          ]),
     ];
 
     return [
@@ -241,7 +249,7 @@ export function CommandPalette({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.14 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -303,7 +311,7 @@ export function CommandPalette({
               {filtered.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 px-4 py-10 text-center">
                   <p className="text-sm text-text-secondary">
-                    No matching sections or projects.
+                    No matching sections, projects, or actions.
                   </p>
                   <button
                     type="button"
@@ -338,7 +346,7 @@ export function CommandPalette({
                           onClick={() => executeItem(item)}
                           className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                             isActive
-                              ? 'bg-pastel-sky-bg text-pastel-sky-ink'
+                              ? 'bg-subtle text-text-primary'
                               : 'text-text-secondary hover:bg-subtle/70'
                           }`}
                         >

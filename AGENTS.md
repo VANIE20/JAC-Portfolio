@@ -28,11 +28,11 @@ The helper saves recovery state before committing, verifies the commit hash, and
 - **Project:** Student developer portfolio for Jhuvanie (University of Mindanao Digos City).
 - **Stack:** Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React.
 - **Design Invariants:**
-  - Clean minimalist Soft Sky & Sage pastel foundation (`#F7FAFC` Light / `#0B1117` Dark) with persisted Light and Dark themes (zero flash on initial load via inline `<head>` script).
-  - Bright semantic accent colors reserved strictly for importance hierarchy (Vivid Cobalt Flagship/Primary/React/Active Nav, Emerald Live/Available/Success, Amber Featured/Honors/Editable Placeholder, Rose Validation Error) with WCAG AA/AAA contrast in both themes.
-  - Top-right 7-link scroll-spy navigation (`Home`, `About`, `Experience`, `Certifications`, `Contributions`, `Projects`, `Contacts`), editorial `4:5` Profile Portrait card with client-only preview upload + decode guard, and self-contained 27-icon inline SVG Tech Stack (React primary).
+  - Studio-minimalist matte foundation with **Dark Studio (`#141414`) default** and persisted **Light Studio (`#F7F7F5`) toggle** (zero flash on initial load via inline `<head>` script using `localStorage['jhuvanie-theme']`).
+  - Restrained bright semantic accent colors reserved strictly for importance hierarchy (Vivid Sky/Cobalt Flagship/Primary/React/Active Nav, Emerald Live/Available/Success, Amber Featured/Honors/Editable Placeholder, Rose Validation Error) with WCAG AA/AAA contrast in both themes (zero legacy `pastel-*` tokens).
+  - Airy top-right 7-link scroll-spy navigation (`Home`, `About`, `Experience`, `Certifications`, `Contributions`, `Projects`, `Contacts`) with thin vertical hairline divider, borderless utility icons, and out-of-flow mobile drawer; full-stage editorial uppercase Hero with seamless bottom-anchored radial-spotlight Profile Portrait (client-only preview upload + decode guard); and self-contained 27-icon inline SVG Tech Stack (React primary).
   - Snappy, non-sloppy GPU-accelerated Framer Motion animations and `motion-safe:` hover states respecting `prefers-reduced-motion`.
-  - All editable student details, profile image, tech stack, experience, achievements, certifications, contributions, projects, and contact channels live in `src/data/portfolio.ts` (Preview Mode hides placeholders/hints cleanly).
+  - All editable student details, profile image, tech stack, experience, achievements, certifications, contributions, projects, and contact channels live in `src/data/portfolio.ts` (Recruiter Preview Mode cleanly hides all placeholders, dummy contact/social links, and draft slots).
   - Zero secrets, private notes, or unverified personal data committed to Git.
 
 ## Verification Gates
@@ -40,5 +40,5 @@ The helper saves recovery state before committing, verifies the commit hash, and
 - `npm run typecheck` (TypeScript `tsc --noEmit`)
 - `npm run test` (Node unit & regression suite in `tests/portfolio.test.ts`)
 - `npm run build` (production Vite bundle)
-- Browser verification of light/dark zero-FOUC theme toggle, responsive layouts (`1280px`, `768px`, `375px`), top-right scroll-spy & out-of-flow mobile drawer, ProfilePortrait decode/upload guard, 27 inline SVG tech icons, interactive filters, Preview Mode, Project & Certification modals, command palette (`Ctrl+K`) focus handoff, elevated Contacts (Asia/Manila clock + topic pills + validation), reduced motion, and zero console/page errors.
+- Browser verification of Dark Studio zero-FOUC default & Light Studio persistence, responsive layouts (`1280px`, `768px`, `375px`), airy top-right scroll-spy & out-of-flow mobile drawer (`QA-02`), seamless ProfilePortrait decode/upload guard (`QA-03`), 27 untruncated inline SVG tech icons (`QA-V3-02`), interactive filters, Recruiter Preview Mode (`QA-V3-01`), Project & Certification modals, command palette (`Ctrl+K`) focus handoff (`QA-01`), elevated Contacts (Asia/Manila clock + topic pills + validation), reduced-motion hover gating (`QA-04`), and zero console/page errors.
 

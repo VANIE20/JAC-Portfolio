@@ -19,11 +19,49 @@ test('resolveInitialTheme honors persisted valid light or dark preference', () =
   assert.equal(resolveInitialTheme('light', true), 'light');
 });
 
-test('resolveInitialTheme falls back to system preference for missing or invalid values', () => {
+test('resolveInitialTheme defaults to Dark Studio for missing or invalid values', () => {
   assert.equal(resolveInitialTheme(null, true), 'dark');
-  assert.equal(resolveInitialTheme(null, false), 'light');
+  assert.equal(resolveInitialTheme(null, false), 'dark');
   assert.equal(resolveInitialTheme('sepia', true), 'dark');
-  assert.equal(resolveInitialTheme('', false), 'light');
+  assert.equal(resolveInitialTheme('sepia', false), 'dark');
+  assert.equal(resolveInitialTheme('', false), 'dark');
+});
+
+test('v3 Studio-Minimalist stylesheets retire all legacy pastel-* tokens', () => {
+  const tokensCss = readFileSync(
+    new URL('../src/styles/tokens.css', import.meta.url),
+    'utf8',
+  );
+  const indexCss = readFileSync(
+    new URL('../src/styles/index.css', import.meta.url),
+    'utf8',
+  );
+
+  assert.doesNotMatch(
+    tokensCss,
+    /pastel-/,
+    'src/styles/tokens.css must not contain legacy pastel-* tokens',
+  );
+  assert.doesNotMatch(
+    indexCss,
+    /pastel-/,
+    'src/styles/index.css must not contain legacy pastel-* tokens',
+  );
+  assert.match(
+    tokensCss,
+    /:root,\s*\r?\n\[data-theme="dark"\]/,
+    'src/styles/tokens.css must define Dark Studio as :root default',
+  );
+  assert.match(
+    tokensCss,
+    /--bg-canvas:\s*#141414/i,
+    'Dark Studio canvas must be matte charcoal #141414',
+  );
+  assert.match(
+    tokensCss,
+    /--bg-canvas:\s*#F7F7F5/i,
+    'Light Studio canvas must be crisp matte paper #F7F7F5',
+  );
 });
 
 test('portfolio data preserves real projects, flagship uniqueness, and editable draft slots', () => {
@@ -281,4 +319,91 @@ test('ProjectCard and ContactSection gate hover translate utilities behind motio
       `${label} must include motion-reduce:transition-none on hover-translated affordances`,
     );
   }
+});
+
+test('Recruiter Preview Mode hides placeholder email, mailto, and social destinations across Contact, Hero, and CommandPalette (QA-V3-01)', () => {
+  const contactSource = readFileSync(
+    new URL('../src/components/sections/ContactSection.tsx', import.meta.url),
+    'utf8',
+  );
+  const heroSource = readFileSync(
+    new URL('../src/components/sections/HeroSection.tsx', import.meta.url),
+    'utf8',
+  );
+  const paletteSource = readFileSync(
+    new URL('../src/components/ui/CommandPalette.tsx', import.meta.url),
+    'utf8',
+  );
+
+  const contactNormalized = contactSource.replace(/\s+/g, ' ');
+
+  // ContactSection must gate placeholder email display, mailto submission, and placeholder socials in Preview Mode
+  assert.match(
+    contactNormalized,
+    /previewMode && PORTFOLIO\.profile\.emailIsPlaceholder/,
+    'ContactSection must check previewMode && PORTFOLIO.profile.emailIsPlaceholder',
+  );
+  assert.match(
+    contactNormalized,
+    /Direct email will be published once contact details are finalized\. Use the inquiry form to draft a message\./,
+    'ContactSection must render the recruiter-safe direct email notice in Preview Mode',
+  );
+  assert.match(
+    contactNormalized,
+    /Inquiry draft ready \(\{topic\}\) — direct email will be connected once published\./,
+    'ContactSection must render the recruiter-safe Emerald draft confirmation when email is placeholder in Preview Mode',
+  );
+  assert.match(
+    contactNormalized,
+    /PORTFOLIO\.profile\.socials\.filter\(\s*\([^)]*\)\s*=>\s*![a-zA-Z0-9_]+\.isPlaceholder\s*\)/,
+    'ContactSection must filter out placeholder socials when previewMode is active',
+  );
+  assert.match(
+    contactNormalized,
+    /Public social profiles and resume link are being finalized\./,
+    'ContactSection must render the recruiter-safe channels notice when no public socials are available',
+  );
+
+  // HeroSection must gate Copy Email behind !(previewMode && PORTFOLIO.profile.emailIsPlaceholder)
+  assert.match(
+    heroSource,
+    /previewMode\s*&&\s*PORTFOLIO\.profile\.emailIsPlaceholder/,
+    'HeroSection must hide Copy Email when previewMode && PORTFOLIO.profile.emailIsPlaceholder',
+  );
+
+  // CommandPalette must omit Copy Contact Email when previewMode && PORTFOLIO.profile.emailIsPlaceholder
+  assert.match(
+    paletteSource,
+    /previewMode\s*&&\s*PORTFOLIO\.profile\.emailIsPlaceholder/,
+    'CommandPalette must omit Copy Contact Email action when previewMode && PORTFOLIO.profile.emailIsPlaceholder',
+  );
+});
+
+test('AboutSection Tech Stack tiles stack the Primary badge below the label so React never truncates at narrow widths (QA-V3-02)', () => {
+  const aboutSource = readFileSync(
+    new URL('../src/components/sections/AboutSection.tsx', import.meta.url),
+    'utf8',
+  );
+
+  const tileMatch = aboutSource.match(
+    /visibleTech\.map\(\(tech\) => \([\s\S]*?<\/motion\.div>\s*\)\)/,
+  );
+  assert.ok(tileMatch, 'AboutSection should render visibleTech.map tiles');
+  const tileMarkup = tileMatch[0].replace(/\s+/g, ' ');
+
+  assert.doesNotMatch(
+    tileMarkup,
+    /\bjustify-between\b/,
+    'Tech Stack tile must not squeeze label and Primary badge horizontally with justify-between',
+  );
+  assert.match(
+    tileMarkup,
+    /<TechIcon name=\{tech\.id\} className="[^"]*h-\[22px\][^"]*w-\[22px\][^"]*"/,
+    'Tech Stack tile must keep the 22x22px TechIcon',
+  );
+  assert.match(
+    tileMarkup,
+    /className="[^"]*\bflex\b[^"]*\bmin-w-0\b[^"]*\bflex-col\b[^"]*"[\s\S]*?\{tech\.name\}[\s\S]*?\{tech\.primary &&[\s\S]*?<span>Primary<\/span>[\s\S]*?<\/div>/,
+    'Tech Stack tile must stack tech.name and Primary badge inside a flex min-w-0 flex-col container',
+  );
 });

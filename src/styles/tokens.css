@@ -1,125 +1,127 @@
 :root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Matte Charcoal Studio Foundation (Default) */
+  --bg-canvas: #141414;
+  --bg-surface: #1B1B1D;
+  --bg-subtle: #232326;
+  --border-subtle: #2B2B2F;
+  --border-hover: #3F3F46;
+  --border-strong: #E4E4E7;
+
+  /* Studio Editorial Ink */
+  --text-primary: #F5F5F4;
+  --text-secondary: #B8B8BE;
+  --text-muted: #8E8E96;
+  --text-inverse: #141414;
+  --link-visited: #93C5FD;
+
+  /* Portrait Radial Spotlight & Vignette */
+  --studio-spot-core: rgba(255, 255, 255, 0.14);
+  --studio-spot-mid: rgba(255, 255, 255, 0.055);
+  --studio-spot-edge: rgba(20, 20, 20, 0);
+  --studio-vignette-base: #141414;
+
+  /* Restrained Bright Semantic Tiers (Functional Signals Only) */
+  /* Tier 1: Vivid Sky / Cobalt — Flagship, React Primary, Active Nav, Focus */
+  --tier-flagship-bg: #38BDF8;
+  --tier-flagship-hover: #7DD3FC;
+  --tier-flagship-ink: #0B1117;
+  --tier-flagship-text: #60A5FA;
+  --tier-flagship-tint: #132233;
+  --tier-flagship-tint-ink: #93C5FD;
+  --tier-flagship-border: #254364;
+
+  /* Tier 2: Vivid Emerald — Live, Available, Verified, Success */
+  --tier-live-dot: #10B981;
+  --tier-live-tint: #0E261E;
+  --tier-live-tint-ink: #6EE7B7;
+  --tier-live-border: #1C4A3A;
+
+  /* Tier 3: Vivid Amber — Featured, Honors, Technical Highlight */
+  --tier-featured-tint: #2A1E0A;
+  --tier-featured-tint-ink: #FCD34D;
+  --tier-featured-border: #B45309;
+
+  /* Tier 4: Editable Placeholder / Draft Slot (Hidden in Preview Mode) */
+  --tier-placeholder-border: #D97706;
+  --tier-placeholder-tint: #231908;
+  --tier-placeholder-tint-ink: #FCD34D;
+
+  /* Tier 5: Vivid Rose — Validation Error */
+  --tier-error-tint: #2D1118;
+  --tier-error-ink: #FDA4AF;
+  --tier-error-border: #F43F5E;
+
+  /* Browser Surfaces & Elevation */
+  --focus-ring: #60A5FA;
+  --selection-bg: #38BDF8;
+  --selection-ink: #0B1117;
+  --header-bg: rgba(20, 20, 20, 0.86);
+  --header-divider: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 28px 64px -14px rgba(0, 0, 0, 0.78);
+}
+
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Soft Sky & Sage Editorial Foundation */
-  --bg-canvas: #F7FAFC;
+  /* Crisp Matte Paper Studio Foundation */
+  --bg-canvas: #F7F7F5;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EDF4FA;
-  --border-subtle: #DCE6F0;
-  --border-hover: #BDD0E2;
-  --border-strong: #0F172A;
+  --bg-subtle: #EFEFED;
+  --border-subtle: #E4E4E0;
+  --border-hover: #C8C8C2;
+  --border-strong: #141414;
 
-  /* Tinted Slate Typography (never flat gray) */
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --text-inverse: #F8FAFC;
-  --link-visited: #3B5B8C;
+  /* Matte Charcoal Ink */
+  --text-primary: #141414;
+  --text-secondary: #404045;
+  --text-muted: #5C5C63;
+  --text-inverse: #F7F7F5;
+  --link-visited: #1E40AF;
 
-  /* Soft Sky & Sage Pastel Surfaces */
-  --pastel-sky-bg: #EBF4FF;
-  --pastel-sky-border: #C7DFF7;
-  --pastel-sky-ink: #1D4ED8;
-  --pastel-sage-bg: #EBF7F1;
-  --pastel-sage-border: #C2E5D3;
-  --pastel-sage-ink: #065F46;
+  /* Portrait Radial Spotlight & Vignette (Soft Studio Shadow Halo) */
+  --studio-spot-core: rgba(20, 20, 20, 0.085);
+  --studio-spot-mid: rgba(20, 20, 20, 0.03);
+  --studio-spot-edge: rgba(247, 247, 245, 0);
+  --studio-vignette-base: #F7F7F5;
 
-  /* Bright Semantic Tiers (Functional Only) */
-  /* Tier 1: Vivid Cobalt — Flagship / Primary CTA / Focus Ring / Active Nav */
+  /* Restrained Bright Semantic Tiers (Light-Calibrated) */
   --tier-flagship-bg: #1D4ED8;
   --tier-flagship-hover: #1E40AF;
   --tier-flagship-ink: #FFFFFF;
   --tier-flagship-text: #1D4ED8;
-  --tier-flagship-tint: #E8F1FF;
-  --tier-flagship-tint-ink: #1E3A8A;
+  --tier-flagship-tint: #EFF6FF;
+  --tier-flagship-tint-ink: #1E40AF;
+  --tier-flagship-border: #BFDBFE;
 
-  /* Tier 2: Vivid Emerald — Live / Available / Verified */
   --tier-live-dot: #059669;
-  --tier-live-tint: #E6F9F0;
+  --tier-live-tint: #ECFDF5;
   --tier-live-tint-ink: #065F46;
+  --tier-live-border: #A7F3D0;
 
-  /* Tier 3: Vivid Amber — Featured / Technical Highlight */
-  --tier-featured-tint: #FEF3C7;
+  --tier-featured-tint: #FFFBEB;
   --tier-featured-tint-ink: #92400E;
   --tier-featured-border: #F59E0B;
 
-  /* Tier 4: Editable Placeholder / Draft Slot (Hidden in Preview Mode) */
   --tier-placeholder-border: #D97706;
   --tier-placeholder-tint: #FFFBEB;
   --tier-placeholder-tint-ink: #92400E;
 
-  /* Tier 5: Vivid Rose — Validation Error */
   --tier-error-tint: #FFF1F2;
   --tier-error-ink: #BE123C;
   --tier-error-border: #F43F5E;
 
-  /* Browser Surfaces & Elevation (Offset + Soft Blur, no halo) */
+  /* Browser Surfaces & Elevation */
   --focus-ring: #1D4ED8;
   --selection-bg: #1D4ED8;
   --selection-ink: #FFFFFF;
-  --header-bg: rgba(247, 250, 252, 0.86);
-  --shadow-card: 0 6px 20px -10px rgba(15, 23, 42, 0.08);
-  --shadow-modal: 0 24px 56px -14px rgba(15, 23, 42, 0.20);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Deep Slate-Sky Foundation */
-  --bg-canvas: #0B1117;
-  --bg-surface: #111923;
-  --bg-subtle: #182330;
-  --border-subtle: #233142;
-  --border-hover: #354A63;
-  --border-strong: #E2E8F0;
-
-  /* Crisp Cool-Light Typography */
-  --text-primary: #F1F5F9;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --text-inverse: #0B1117;
-  --link-visited: #93C5FD;
-
-  /* Dark-Calibrated Soft Sky & Sage Surfaces */
-  --pastel-sky-bg: #102238;
-  --pastel-sky-border: #1E3A5F;
-  --pastel-sky-ink: #93C5FD;
-  --pastel-sage-bg: #0F261F;
-  --pastel-sage-border: #1C4538;
-  --pastel-sage-ink: #6EE7B7;
-
-  /* Bright Semantic Tiers (Dark-Calibrated) */
-  --tier-flagship-bg: #60A5FA;
-  --tier-flagship-hover: #93C5FD;
-  --tier-flagship-ink: #0B1117;
-  --tier-flagship-text: #60A5FA;
-  --tier-flagship-tint: #10233F;
-  --tier-flagship-tint-ink: #93C5FD;
-
-  --tier-live-dot: #10B981;
-  --tier-live-tint: #0A2A20;
-  --tier-live-tint-ink: #6EE7B7;
-
-  --tier-featured-tint: #2D1F08;
-  --tier-featured-tint-ink: #FCD34D;
-  --tier-featured-border: #F59E0B;
-
-  --tier-placeholder-border: #F59E0B;
-  --tier-placeholder-tint: #261A06;
-  --tier-placeholder-tint-ink: #FCD34D;
-
-  --tier-error-tint: #2F1017;
-  --tier-error-ink: #FDA4AF;
-  --tier-error-border: #FB7185;
-
-  /* Browser Surfaces & Elevation */
-  --focus-ring: #60A5FA;
-  --selection-bg: #60A5FA;
-  --selection-ink: #0B1117;
-  --header-bg: rgba(11, 17, 23, 0.86);
-  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
-  --shadow-modal: 0 28px 64px -14px rgba(0, 0, 0, 0.72);
+  --header-bg: rgba(247, 247, 245, 0.88);
+  --header-divider: rgba(20, 20, 20, 0.16);
+  --shadow-card: 0 8px 24px -12px rgba(20, 20, 20, 0.08);
+  --shadow-modal: 0 24px 56px -14px rgba(20, 20, 20, 0.18);
 }
 
 /* Themed Browser Surfaces */

@@ -38,7 +38,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
           viewport={{ once: true, amount: 0.15 }}
         >
           <div className="mb-10 lg:mb-12">
-            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               About &amp; Technical Stack
             </p>
             <h2
@@ -60,17 +60,17 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
 
             <aside
               aria-label="Education and engineering focus"
-              className="space-y-5 rounded-2xl border border-pastel-sage-border bg-pastel-sage-bg/50 p-6 sm:p-7 lg:col-span-5"
+              className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7 lg:col-span-5"
             >
               <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-pastel-sage-border bg-surface text-pastel-sage-ink">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
                     {PORTFOLIO.profile.institution}
                   </h3>
-                  <p className="text-sm font-medium text-pastel-sage-ink">
+                  <p className="text-sm font-medium text-text-secondary">
                     Student Developer · {PORTFOLIO.profile.location}
                   </p>
                 </div>
@@ -84,7 +84,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                   {PORTFOLIO.about.focusPillars.map((pillar) => (
                     <li
                       key={pillar}
-                      className="rounded-lg border border-pastel-sage-border bg-surface px-3 py-1 text-sm font-medium text-text-primary"
+                      className="rounded-lg border border-border-subtle bg-subtle px-3 py-1 text-sm font-medium text-text-primary"
                     >
                       {pillar}
                     </li>
@@ -93,7 +93,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </div>
 
               {(!PORTFOLIO.about.courseworkIsPlaceholder || !previewMode) && (
-                <div className="space-y-2 rounded-xl border border-dashed border-tier-placeholder-border bg-surface/90 p-4">
+                <div className="space-y-2 rounded-xl border border-dashed border-tier-placeholder-border bg-canvas/80 p-4">
                   <PlaceholderHint
                     text="Editable coursework note"
                     previewMode={previewMode}
@@ -142,7 +142,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                       onClick={() => setActiveCategory(category)}
                       className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
                         isSelected
-                          ? 'border-tier-flagship-bg bg-tier-flagship-bg text-tier-flagship-ink'
+                          ? 'border-border-strong bg-border-strong text-text-inverse'
                           : 'border-border-subtle bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary'
                       }`}
                     >
@@ -163,23 +163,30 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    className={`flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-3.5 py-3 transition-colors ${
+                    className={`flex min-h-[50px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
                       tech.primary
-                        ? 'border-pastel-sky-border bg-pastel-sky-bg/45 hover:border-tier-flagship-bg/60'
+                        ? 'border-tier-flagship-border bg-tier-flagship-tint/40 hover:border-tier-flagship-bg/60'
                         : 'border-border-subtle bg-surface hover:border-border-hover'
                     }`}
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <TechIcon name={tech.id} className="h-[22px] w-[22px]" />
-                      <span className="truncate text-sm font-medium text-text-primary">
+                    <TechIcon
+                      name={tech.id}
+                      className="h-[22px] w-[22px] shrink-0"
+                    />
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-medium leading-tight text-text-primary">
                         {tech.name}
                       </span>
+                      {tech.primary && (
+                        <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-tier-flagship-tint-ink">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-tier-flagship-text"
+                          />
+                          <span>Primary</span>
+                        </span>
+                      )}
                     </div>
-                    {tech.primary && (
-                      <span className="shrink-0 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[11px] font-semibold text-tier-flagship-tint-ink">
-                        Primary
-                      </span>
-                    )}
                   </motion.div>
                 ))}
               </AnimatePresence>

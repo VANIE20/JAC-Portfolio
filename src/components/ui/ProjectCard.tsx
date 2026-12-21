@@ -33,7 +33,7 @@ export function ProjectCard({
         isPlaceholder
           ? 'border-dashed border-tier-placeholder-border'
           : isFlagship
-            ? 'border-pastel-sky-border hover:border-tier-flagship-bg/60'
+            ? 'border-tier-flagship-border/70 hover:border-tier-flagship-bg/60'
             : 'border-border-subtle hover:border-border-hover'
       } ${className}`}
     >
@@ -109,7 +109,7 @@ export function ProjectCard({
             <span className="font-mono text-[12px] text-text-muted">
               {project.role}
             </span>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-tier-flagship-text motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-tier-flagship-text motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none">
               <span>Open Case Study</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>

@@ -18,23 +18,18 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
 
-  --color-pastel-sky-bg: var(--pastel-sky-bg);
-  --color-pastel-sky-border: var(--pastel-sky-border);
-  --color-pastel-sky-ink: var(--pastel-sky-ink);
-  --color-pastel-sage-bg: var(--pastel-sage-bg);
-  --color-pastel-sage-border: var(--pastel-sage-border);
-  --color-pastel-sage-ink: var(--pastel-sage-ink);
-
   --color-tier-flagship-bg: var(--tier-flagship-bg);
   --color-tier-flagship-hover: var(--tier-flagship-hover);
   --color-tier-flagship-ink: var(--tier-flagship-ink);
   --color-tier-flagship-text: var(--tier-flagship-text);
   --color-tier-flagship-tint: var(--tier-flagship-tint);
   --color-tier-flagship-tint-ink: var(--tier-flagship-tint-ink);
+  --color-tier-flagship-border: var(--tier-flagship-border);
 
   --color-tier-live-dot: var(--tier-live-dot);
   --color-tier-live-tint: var(--tier-live-tint);
   --color-tier-live-tint-ink: var(--tier-live-tint-ink);
+  --color-tier-live-border: var(--tier-live-border);
 
   --color-tier-featured-tint: var(--tier-featured-tint);
   --color-tier-featured-tint-ink: var(--tier-featured-tint-ink);

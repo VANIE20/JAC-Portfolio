@@ -3,7 +3,7 @@ import { PORTFOLIO } from '../../data/portfolio';
 
 export function Footer() {
   return (
-    <footer className="border-t border-pastel-sky-border/70 bg-pastel-sky-bg/25">
+    <footer className="border-t border-border-subtle bg-canvas">
       <div className="mx-auto flex max-w-[1160px] flex-col gap-3 px-5 py-8 text-[13px] text-text-muted sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
         <p className="font-mono">
           © 2026 {PORTFOLIO.profile.name} · {PORTFOLIO.profile.shortInstitution}

@@ -13,7 +13,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-tier-flagship-bg"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-tier-flagship-text"
     />
   );
 }

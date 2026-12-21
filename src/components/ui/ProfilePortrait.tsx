@@ -101,63 +101,69 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
     localPreviewUrl ?? (staticAvatarFailed ? null : PORTFOLIO.profile.avatarUrl);
 
   return (
-    <figure className="mx-auto w-full max-w-[300px] rounded-[22px] border border-pastel-sky-border bg-surface p-3 shadow-card md:ml-auto md:mr-0 md:max-w-[280px] lg:max-w-[360px]">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-pastel-sky-bg">
+    <figure className="relative mx-auto flex w-full max-w-[300px] flex-col items-center justify-end md:ml-auto md:mr-0 md:max-w-[320px] lg:max-w-[430px]">
+      {/* Radial Studio Spotlight Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 44%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 38%, var(--studio-spot-edge) 72%)',
+        }}
+      />
+
+      {/* Seamless Borderless Portrait Stage */}
+      <div className="relative z-10 aspect-[4/5] w-full overflow-hidden">
         {activeSrc ? (
-          <img
-            src={activeSrc}
-            alt={PORTFOLIO.profile.avatarAlt}
-            decoding="async"
-            onError={handleImageError}
-            className="h-full w-full object-cover object-top"
-          />
-        ) : (
-          <div
-            className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center"
-            style={{
-              backgroundImage:
-                'linear-gradient(155deg, var(--pastel-sky-bg) 0%, var(--pastel-sage-bg) 100%)',
-            }}
-          >
-            {/* Subtle architectural hairlines strictly inside empty fallback */}
+          <>
+            <img
+              src={activeSrc}
+              alt={PORTFOLIO.profile.avatarAlt}
+              decoding="async"
+              onError={handleImageError}
+              className="h-full w-full object-cover object-top"
+            />
+            {/* Dual Vignette Blend so cutouts & rectangular photos melt into the studio canvas */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-45"
+              className="pointer-events-none absolute inset-0"
               style={{
-                backgroundImage:
-                  'linear-gradient(to right, var(--pastel-sky-border) 1px, transparent 1px), linear-gradient(to bottom, var(--pastel-sky-border) 1px, transparent 1px)',
-                backgroundSize: '32px 32px',
+                background:
+                  'linear-gradient(to top, var(--studio-vignette-base) 0%, transparent 28%), radial-gradient(ellipse 76% 82% at 50% 42%, transparent 56%, var(--studio-vignette-base) 100%)',
               }}
             />
-
-            <div className="relative z-10 flex flex-col items-center gap-3">
-              <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-pastel-sky-border bg-surface/90 shadow-card">
-                <span className="font-display text-4xl font-bold tracking-[-0.04em] text-text-primary">
-                  J<span className="text-tier-flagship-text">.</span>
-                </span>
-              </div>
-              {!previewMode && (
-                <p className="max-w-[22ch] rounded-lg border border-pastel-sky-border bg-surface/85 px-3 py-1.5 font-mono text-[12px] text-text-muted">
-                  Add photo in src/data/portfolio.ts
-                </p>
-              )}
-            </div>
+          </>
+        ) : (
+          <div className="relative flex h-full w-full items-end justify-center text-text-primary">
+            <svg
+              viewBox="0 0 320 400"
+              fill="none"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <path
+                d="M160 88c-33 0-58 26-58 60 0 35 24 66 58 66s58-31 58-66c0-34-25-60-58-60Zm0 144c-64 0-118 39-134 102l-10 66h288l-10-66c-16-63-70-102-134-102Z"
+                fill="currentColor"
+                className="opacity-[0.07]"
+              />
+              <path
+                d="M160 88.5c-32.7 0-57.5 25.8-57.5 59.5 0 34.7 23.8 65.5 57.5 65.5s57.5-30.8 57.5-65.5c0-33.7-24.8-59.5-57.5-59.5Zm0 144c-63.7 0-117.5 38.8-133.5 101.6L16.6 399.5h286.8l-9.9-65.4C277.5 271.3 223.7 232.5 160 232.5Z"
+                stroke="currentColor"
+                strokeWidth="1"
+                className="opacity-[0.16]"
+              />
+            </svg>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[22%] font-display text-3xl font-bold tracking-[-0.04em] text-text-muted/70"
+            >
+              J<span className="text-tier-flagship-text">.</span>
+            </span>
           </div>
         )}
-      </div>
-
-      <figcaption className="flex items-center justify-between gap-2 px-1 pt-3">
-        <div className="min-w-0">
-          <p className="truncate font-display text-sm font-semibold text-text-primary">
-            {PORTFOLIO.profile.name}
-          </p>
-          <p className="truncate font-mono text-[12px] text-text-muted">
-            {PORTFOLIO.profile.handle} · {PORTFOLIO.profile.roleTag}
-          </p>
-        </div>
 
         {!previewMode && (
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="absolute right-3 bottom-3 z-20 flex items-center gap-1.5">
             <input
               ref={fileInputRef}
               type="file"
@@ -171,28 +177,28 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
                 type="button"
                 onClick={handleReset}
                 aria-label="Reset portrait preview"
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-border-subtle bg-surface/85 px-3 text-[11px] font-medium text-text-secondary backdrop-blur-md transition-colors hover:border-border-hover hover:text-text-primary"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 <span>Reset</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-pastel-sky-border bg-pastel-sky-bg px-2.5 text-xs font-semibold text-pastel-sky-ink transition-colors hover:border-tier-flagship-bg"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface/85 px-3 text-[11px] font-medium text-text-secondary backdrop-blur-md transition-colors hover:border-border-hover hover:text-text-primary"
             >
-              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+              <Upload className="h-3 w-3" aria-hidden="true" />
               <span>Preview Photo</span>
             </button>
           </div>
         )}
-      </figcaption>
+      </div>
 
       {!previewMode && uploadError && (
         <p
           role="alert"
-          className="mt-2 rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 text-xs font-medium text-tier-error-ink"
+          className="relative z-20 mt-2 mb-3 w-full rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 text-xs font-medium text-tier-error-ink"
         >
           {uploadError}
         </p>

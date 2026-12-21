@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * JHUVANIE PORTFOLIO v2 — SINGLE SOURCE OF TRUTH
+ * JHUVANIE PORTFOLIO v3 — SINGLE SOURCE OF TRUTH
  * ============================================================================
  * Edit this file to update your profile, portrait URL, links, availability,
  * tech stack, experience, achievements, certifications, contributions,
@@ -157,6 +157,9 @@ export interface PortfolioData {
     name: string;
     handle: string;
     roleTag: string;
+    heroEyebrow: string;
+    heroLine1: string;
+    heroLine2: string;
     headline: string;
     subheadline: string;
     institution: string;
@@ -287,9 +290,12 @@ export const PORTFOLIO: PortfolioData = {
     name: 'Jhuvanie',
     handle: '@jhuvanie',
     roleTag: 'React & TS',
+    heroEyebrow: "HI, I'M JHUVANIE",
+    heroLine1: "I'M A REACT",
+    heroLine2: 'DEVELOPER',
     headline: 'Jhuvanie — React-first web apps, 3D tools & systems software.',
     subheadline:
-      'Student developer at University of Mindanao Digos City focused on typed React interfaces, procedural 3D tooling, and practical software for campus and community organizations.',
+      'Student developer at University of Mindanao Digos City building fast React interfaces, 3D web tools, and practical systems software.',
     institution: 'University of Mindanao Digos City',
     shortInstitution: 'UM Digos',
     location: 'Digos City, PH',
@@ -305,9 +311,9 @@ export const PORTFOLIO: PortfolioData = {
     email: 'jhuvanie.dev@example.com',
     emailIsPlaceholder: true,
     factStrip: [
-      { label: 'Campus', value: 'UM Digos' },
-      { label: 'Base', value: 'Digos City, PH' },
-      { label: 'Shipped', value: '4 Builds' },
+      { label: 'Institution', value: 'UM Digos' },
+      { label: 'Focus', value: 'React & Full-Stack' },
+      { label: 'Location', value: 'Digos City, PH' },
     ],
     // EDIT: Update hrefs with your live GitHub, LinkedIn, and hosted Resume PDF URL
     socials: [

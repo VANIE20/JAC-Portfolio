@@ -21,7 +21,7 @@ export function TierBadge({ tier, label }: TierBadgeProps) {
 
   if (tier === 'live') {
     return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-pastel-sage-border bg-tier-live-tint px-3 py-1 font-mono text-[13px] font-medium text-tier-live-tint-ink">
+      <span className="inline-flex items-center gap-2 rounded-full border border-tier-live-border bg-tier-live-tint px-3 py-1 font-mono text-[13px] font-medium text-tier-live-tint-ink">
         <span
           className="h-2 w-2 shrink-0 rounded-full bg-tier-live-dot"
           aria-hidden="true"
@@ -33,7 +33,7 @@ export function TierBadge({ tier, label }: TierBadgeProps) {
 
   const styles: Record<'flagship' | 'featured' | 'placeholder', string> = {
     flagship:
-      'bg-tier-flagship-tint text-tier-flagship-tint-ink border border-pastel-sky-border',
+      'bg-tier-flagship-tint text-tier-flagship-tint-ink border border-tier-flagship-border',
     featured:
       'bg-tier-featured-tint text-tier-featured-tint-ink border border-tier-featured-border/40',
     placeholder:

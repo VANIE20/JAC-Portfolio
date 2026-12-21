@@ -54,7 +54,7 @@ export function ContributionsSection({
           viewport={{ once: true, amount: 0.15 }}
         >
           <div className="mb-10 lg:mb-12">
-            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Open Source &amp; Community
             </p>
             <h2
@@ -82,10 +82,10 @@ export function ContributionsSection({
                 {visibleContributions.map((item) => (
                   <li
                     key={item.id}
-                    className="flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between"
+                    className="flex flex-col gap-4 p-6 transition-colors hover:bg-subtle/40 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-pastel-sage-border bg-pastel-sage-bg text-pastel-sage-ink">
+                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                         <ContributionIcon category={item.category} />
                       </span>
                       <div className="space-y-1">
@@ -104,7 +104,7 @@ export function ContributionsSection({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 pl-12 md:shrink-0 md:pl-0">
-                      <span className="rounded-lg border border-pastel-sky-border bg-pastel-sky-bg/50 px-2.5 py-0.5 font-mono text-[12px] font-medium text-pastel-sky-ink">
+                      <span className="rounded-lg border border-border-subtle bg-subtle px-2.5 py-0.5 font-mono text-[12px] font-medium text-text-secondary">
                         {item.category}
                       </span>
                       <span className="font-mono text-[13px] text-text-muted">

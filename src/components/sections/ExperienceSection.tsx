@@ -36,7 +36,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
           viewport={{ once: true, amount: 0.15 }}
         >
           <div className="mb-10 lg:mb-12">
-            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Experience &amp; Honors
             </p>
             <h2
@@ -53,7 +53,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
           </div>
 
           {allHidden ? (
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="space-y-1.5">
                 <p className="font-display text-lg font-semibold text-text-primary">
                   Updating for the current UM Digos term
@@ -76,14 +76,14 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <ol className="space-y-6 border-l border-border-subtle pl-4 sm:pl-6">
-                  {visibleExperience.map((item) => (
+                  {visibleExperience.map((item, index) => (
                     <li key={item.id} className="relative">
                       <span
                         aria-hidden="true"
                         className={`absolute -left-[21px] top-6 h-2.5 w-2.5 rounded-full border-2 border-canvas sm:-left-[29px] ${
-                          item.isPlaceholder
-                            ? 'bg-tier-placeholder-border'
-                            : 'bg-tier-flagship-bg'
+                          index === 0
+                            ? 'bg-tier-flagship-text'
+                            : 'bg-border-hover'
                         }`}
                       />
                       <article
@@ -105,7 +105,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                         <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-text-primary">
                           {item.role}
                         </h3>
-                        <p className="mt-0.5 text-sm font-medium text-pastel-sky-ink">
+                        <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
                           {item.organization}
                         </p>
 
@@ -137,10 +137,10 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
 
               <aside
                 aria-label="Achievements and honors"
-                className="rounded-2xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-6 lg:col-span-4"
+                className="rounded-2xl border border-border-subtle bg-surface p-6 lg:col-span-4"
               >
                 <div className="mb-5 flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-pastel-sky-border bg-surface text-pastel-sky-ink">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-tier-featured-border/40 bg-tier-featured-tint text-tier-featured-tint-ink">
                     <Trophy className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
@@ -152,15 +152,15 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                   {visibleAchievements.map((achievement) => (
                     <li
                       key={achievement.id}
-                      className={`rounded-xl border bg-surface p-4 ${
+                      className={`rounded-xl border bg-canvas p-4 ${
                         achievement.isPlaceholder
                           ? 'border-dashed border-tier-placeholder-border'
                           : 'border-border-subtle'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 text-pastel-sky-ink">
-                          <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <div className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2 py-0.5 text-tier-featured-tint-ink">
+                          <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span className="font-mono text-[12px] font-medium">
                             {achievement.year}
                           </span>

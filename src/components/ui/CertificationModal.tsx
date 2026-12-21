@@ -85,7 +85,7 @@ export function CertificationModal({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -119,7 +119,7 @@ export function CertificationModal({
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-pastel-sky-border bg-pastel-sky-bg text-pastel-sky-ink">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                     <Award className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="font-mono text-[13px] text-text-muted">

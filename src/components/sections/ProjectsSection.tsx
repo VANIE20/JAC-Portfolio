@@ -47,11 +47,8 @@ export function ProjectsSection({
 
   const getBentoSpanClass = (project: ProjectItem): string => {
     if (!isBentoAll) return '';
-    if (project.id === 'rivalry') return 'lg:col-span-7';
-    if (project.id === 'terrain-lab') return 'lg:col-span-5';
-    if (project.id === 'perf-diagnostics-monitor') return 'lg:col-span-5';
-    if (project.id === 'sk-tourna') return 'lg:col-span-7';
-    return 'lg:col-span-6';
+    if (project.tier === 'flagship') return 'lg:col-span-2';
+    return '';
   };
 
   return (
@@ -69,7 +66,7 @@ export function ProjectsSection({
         >
           <div className="mb-10 flex flex-col gap-6 lg:mb-12 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2">
-              <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+              <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
                 Selected Builds
               </p>
               <div className="flex items-baseline gap-3">
@@ -108,7 +105,7 @@ export function ProjectsSection({
                     onClick={() => setActiveFilter(category)}
                     className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
                       isSelected
-                        ? 'border-tier-flagship-bg bg-tier-flagship-bg text-tier-flagship-ink'
+                        ? 'border-border-strong bg-border-strong text-text-inverse'
                         : 'border-border-subtle bg-surface text-text-secondary hover:border-border-hover hover:text-text-primary'
                     }`}
                   >
@@ -132,19 +129,13 @@ export function ProjectsSection({
               <button
                 type="button"
                 onClick={() => setActiveFilter('All')}
-                className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg border border-border-strong bg-border-strong px-4 py-2 text-sm font-semibold text-text-inverse transition-colors hover:opacity-90"
               >
-                Reset Filter
+                Show All Projects
               </button>
             </div>
           ) : (
-            <div
-              className={
-                isBentoAll
-                  ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12'
-                  : 'grid grid-cols-1 gap-6 md:grid-cols-2'
-              }
-            >
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
               <AnimatePresence mode="popLayout">
                 {visibleProjects.map((project) => (
                   <ProjectCard

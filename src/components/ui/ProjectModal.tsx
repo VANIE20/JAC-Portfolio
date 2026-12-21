@@ -82,7 +82,7 @@ export function ProjectModal({
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -172,8 +172,8 @@ export function ProjectModal({
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-pastel-sky-border bg-pastel-sky-bg/35 p-4">
-                <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-pastel-sky-ink">
+              <div className="rounded-xl border border-tier-flagship-border bg-tier-flagship-tint/40 p-4">
+                <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-tier-flagship-tint-ink">
                   Architecture Note
                 </h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-text-secondary">

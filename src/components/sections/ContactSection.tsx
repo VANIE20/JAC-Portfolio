@@ -65,6 +65,11 @@ export function ContactSection({
   onCopyEmail,
 }: ContactSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const hidePlaceholderEmail =
+    previewMode && PORTFOLIO.profile.emailIsPlaceholder;
+  const visibleSocials = previewMode
+    ? PORTFOLIO.profile.socials.filter((social) => !social.isPlaceholder)
+    : PORTFOLIO.profile.socials;
   const [topic, setTopic] = useState<ContactTopic>(PORTFOLIO.contactTopics[0]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -111,6 +116,13 @@ export function ContactSection({
     setLastDraftText(summaryText);
     setDraftCopied('idle');
     setSubmitted(true);
+
+    if (hidePlaceholderEmail) {
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard.writeText(summaryText).catch(() => {});
+      }
+      return;
+    }
 
     const subject = encodeURIComponent(
       `[${topic}] Portfolio Inquiry from ${name.trim()}`,
@@ -162,7 +174,7 @@ export function ContactSection({
           viewport={{ once: true, amount: 0.1 }}
         >
           <div className="mb-10 lg:mb-12">
-            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-pastel-sky-ink">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Get in Touch
             </p>
             <h2
@@ -180,10 +192,10 @@ export function ContactSection({
           <div className="grid grid-cols-1 gap-10 rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-12 lg:p-10">
             {/* Left Column: Live PH Clock, Direct Email, Social Channels */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-pastel-sage-border bg-pastel-sage-bg/50 p-5">
+              <div className="rounded-2xl border border-border-subtle bg-canvas p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-pastel-sage-ink">
-                    <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary">
+                    <Clock className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
                     <span>{PORTFOLIO.profile.location} (UTC+8)</span>
                   </span>
                   <span className="font-mono text-sm font-semibold tabular-nums text-text-primary">
@@ -199,9 +211,9 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-pastel-sky-border bg-pastel-sky-bg/45 p-5">
+              <div className="rounded-2xl border border-border-subtle bg-canvas p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-pastel-sky-ink">
+                  <span className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
                     Direct Email
                   </span>
                   {PORTFOLIO.profile.emailIsPlaceholder && (
@@ -212,64 +224,73 @@ export function ContactSection({
                   )}
                 </div>
 
-                <p className="mt-2 break-all font-mono text-sm font-medium text-text-primary">
-                  {PORTFOLIO.profile.email}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={onCopyEmail}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {copyStatus === 'copied' ? (
-                        <motion.span
-                          key="copied"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{
-                            duration: DURATIONS.micro,
-                            ease: EASE_CRISP,
-                          }}
-                          className="inline-flex items-center gap-2"
-                        >
-                          <Check className="h-4 w-4" aria-hidden="true" />
-                          <span>Copied!</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="copy"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{
-                            duration: DURATIONS.micro,
-                            ease: EASE_CRISP,
-                          }}
-                          className="inline-flex items-center gap-2"
-                        >
-                          <Copy className="h-4 w-4" aria-hidden="true" />
-                          <span>Copy Email</span>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
-
-                  <a
-                    href={`mailto:${PORTFOLIO.profile.email}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-pastel-sky-border bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
-                  >
-                    <span>Open Mail</span>
-                    <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                  </a>
-                </div>
-
-                {copyStatus === 'error' && (
-                  <p className="mt-3 rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 font-mono text-[12px] text-tier-error-ink">
-                    Clipboard blocked — copy the email address above manually.
+                {hidePlaceholderEmail ? (
+                  <p className="mt-2 text-sm leading-[1.6] text-text-secondary">
+                    Direct email will be published once contact details are
+                    finalized. Use the inquiry form to draft a message.
                   </p>
+                ) : (
+                  <>
+                    <p className="mt-2 break-all font-mono text-sm font-medium text-text-primary">
+                      {PORTFOLIO.profile.email}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={onCopyEmail}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                      >
+                        <AnimatePresence mode="wait" initial={false}>
+                          {copyStatus === 'copied' ? (
+                            <motion.span
+                              key="copied"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{
+                                duration: DURATIONS.micro,
+                                ease: EASE_CRISP,
+                              }}
+                              className="inline-flex items-center gap-2"
+                            >
+                              <Check className="h-4 w-4" aria-hidden="true" />
+                              <span>Copied!</span>
+                            </motion.span>
+                          ) : (
+                            <motion.span
+                              key="copy"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{
+                                duration: DURATIONS.micro,
+                                ease: EASE_CRISP,
+                              }}
+                              className="inline-flex items-center gap-2"
+                            >
+                              <Copy className="h-4 w-4" aria-hidden="true" />
+                              <span>Copy Email</span>
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                      </button>
+
+                      <a
+                        href={`mailto:${PORTFOLIO.profile.email}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
+                      >
+                        <span>Open Mail</span>
+                        <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                      </a>
+                    </div>
+
+                    {copyStatus === 'error' && (
+                      <p className="mt-3 rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 font-mono text-[12px] text-tier-error-ink">
+                        Clipboard blocked — copy the email address above manually.
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
 
@@ -288,33 +309,39 @@ export function ContactSection({
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  {PORTFOLIO.profile.socials.map((social) => {
-                    const isExternal = social.href.startsWith('http');
-                    return (
-                      <a
-                        key={social.id}
-                        href={social.href}
-                        target={isExternal ? '_blank' : undefined}
-                        rel={isExternal ? 'noreferrer' : undefined}
-                        className="group flex min-h-[56px] items-center justify-between gap-2 rounded-xl border border-border-subtle bg-canvas/70 p-4 transition-colors hover:border-border-hover hover:bg-surface"
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary">
-                            <SocialIcon id={social.id} />
-                          </span>
-                          <span className="truncate text-sm font-medium text-text-primary">
-                            {social.label}
-                          </span>
-                        </div>
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-text-muted motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    );
-                  })}
-                </div>
+                {visibleSocials.length === 0 ? (
+                  <p className="rounded-xl border border-border-subtle bg-canvas/70 p-4 text-sm leading-[1.6] text-text-secondary">
+                    Public social profiles and resume link are being finalized.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3">
+                    {visibleSocials.map((social) => {
+                      const isExternal = social.href.startsWith('http');
+                      return (
+                        <a
+                          key={social.id}
+                          href={social.href}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noreferrer' : undefined}
+                          className="group flex min-h-[56px] items-center justify-between gap-2 rounded-xl border border-border-subtle bg-canvas/70 p-4 transition-colors hover:border-border-hover hover:bg-surface"
+                        >
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary">
+                              <SocialIcon id={social.id} />
+                            </span>
+                            <span className="truncate text-sm font-medium text-text-primary">
+                              {social.label}
+                            </span>
+                          </div>
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0 text-text-muted motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -324,20 +351,38 @@ export function ContactSection({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="space-y-4 rounded-2xl border border-pastel-sage-border bg-tier-live-tint p-6 text-tier-live-tint-ink"
+                  className="space-y-4 rounded-2xl border border-tier-live-border bg-tier-live-tint p-6 text-tier-live-tint-ink"
                 >
-                  <div className="flex items-center gap-2 font-display text-lg font-semibold">
-                    <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    <span>Mail draft prepared ({topic})</span>
-                  </div>
-                  <p className="text-sm leading-[1.6]">
-                    Your default mail client was opened with your message to{' '}
-                    <span className="font-mono font-medium">
-                      {PORTFOLIO.profile.email}
-                    </span>
-                    . No desktop mail app configured? Copy the message text
-                    below instead.
-                  </p>
+                  {hidePlaceholderEmail ? (
+                    <>
+                      <div className="flex items-center gap-2 font-display text-lg font-semibold">
+                        <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        <span>
+                          Inquiry draft ready ({topic}) — direct email will be
+                          connected once published.
+                        </span>
+                      </div>
+                      <p className="text-sm leading-[1.6]">
+                        Your inquiry draft is ready. Use the button below to
+                        copy the message text anytime.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 font-display text-lg font-semibold">
+                        <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        <span>Mail draft prepared ({topic})</span>
+                      </div>
+                      <p className="text-sm leading-[1.6]">
+                        Your default mail client was opened with your message to{' '}
+                        <span className="font-mono font-medium">
+                          {PORTFOLIO.profile.email}
+                        </span>
+                        . No desktop mail app configured? Copy the message text
+                        below instead.
+                      </p>
+                    </>
+                  )}
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <button
                       type="button"
@@ -396,7 +441,7 @@ export function ContactSection({
                             onClick={() => setTopic(item)}
                             className={`inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
                               isSelected
-                                ? 'border-tier-flagship-bg bg-tier-flagship-tint text-tier-flagship-tint-ink'
+                                ? 'border-border-strong bg-border-strong text-text-inverse'
                                 : 'border-border-subtle bg-canvas text-text-secondary hover:border-border-hover hover:text-text-primary'
                             }`}
                           >
@@ -433,7 +478,7 @@ export function ContactSection({
                         aria-describedby={
                           errors.name ? 'contact-name-error' : undefined
                         }
-                        className={`min-h-[44px] w-full rounded-lg border bg-canvas px-3.5 py-2 text-base text-text-primary transition-colors focus:border-tier-flagship-bg ${
+                        className={`min-h-[44px] w-full rounded-lg border bg-canvas px-3.5 py-2 text-base text-text-primary transition-colors focus:border-tier-flagship-text ${
                           errors.name
                             ? 'border-tier-error-border'
                             : 'border-border-subtle hover:border-border-hover'
@@ -477,7 +522,7 @@ export function ContactSection({
                         aria-describedby={
                           errors.email ? 'contact-email-error' : undefined
                         }
-                        className={`min-h-[44px] w-full rounded-lg border bg-canvas px-3.5 py-2 text-base text-text-primary transition-colors focus:border-tier-flagship-bg ${
+                        className={`min-h-[44px] w-full rounded-lg border bg-canvas px-3.5 py-2 text-base text-text-primary transition-colors focus:border-tier-flagship-text ${
                           errors.email
                             ? 'border-tier-error-border'
                             : 'border-border-subtle hover:border-border-hover'
@@ -522,7 +567,7 @@ export function ContactSection({
                       aria-describedby={
                         errors.message ? 'contact-message-error' : undefined
                       }
-                      className={`w-full rounded-lg border bg-canvas px-3.5 py-2.5 text-base text-text-primary transition-colors focus:border-tier-flagship-bg ${
+                      className={`w-full rounded-lg border bg-canvas px-3.5 py-2.5 text-base text-text-primary transition-colors focus:border-tier-flagship-text ${
                         errors.message
                           ? 'border-tier-error-border'
                           : 'border-border-subtle hover:border-border-hover'
@@ -541,7 +586,9 @@ export function ContactSection({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <span className="font-mono text-[12px] text-text-muted">
-                      Opens mailto draft with Copy Message backup
+                      {hidePlaceholderEmail
+                        ? 'Prepares inquiry draft with Copy Message backup'
+                        : 'Opens mailto draft with Copy Message backup'}
                     </span>
                     <button
                       type="submit"
