@@ -1,16 +1,27 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
   AnimatePresence,
   motion,
+  useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'framer-motion';
-import { Check, Copy } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Sparkles,
+} from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
   DURATIONS,
   EASE_CRISP,
+  SPRING_TIGHT,
   heroContainerVariants,
   heroItemVariants,
 } from '../../lib/motion';
@@ -22,6 +33,15 @@ interface HeroSectionProps {
   onCopyEmail: () => void;
 }
 
+const SPECIALTY_ROTATION = [
+  { label: 'React & TypeScript', dotClass: 'bg-tier-flagship-bg' },
+  { label: 'Full-Stack Web Systems', dotClass: 'bg-tier-flagship-text' },
+  { label: 'SIGLA · Live Deployed', dotClass: 'bg-tier-live-dot' },
+  { label: 'IT Olympiad 2026 Champion', dotClass: 'bg-tier-featured-tint-ink' },
+] as const;
+
+const FACT_TARGETS = ['#about', '#about', '#contacts'] as const;
+
 export function HeroSection({
   previewMode,
   copyStatus,
@@ -29,23 +49,116 @@ export function HeroSection({
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
+
+  const [specialtyIdx, setSpecialtyIdx] = useState(0);
+  const [specialtyPaused, setSpecialtyPaused] = useState(false);
+
+  // Scroll parallax
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
   const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 32]);
   const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 16]);
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
+
+  // Interactive cursor-tracking studio spotlight & depth parallax (zero re-renders)
+  const pointerPxX = useMotionValue(-600);
+  const pointerPxY = useMotionValue(-600);
+  const glowX = useSpring(pointerPxX, { stiffness: 180, damping: 28 });
+  const glowY = useSpring(pointerPxY, { stiffness: 180, damping: 28 });
+  const gridSpotlightMask = useMotionTemplate`radial-gradient(280px circle at ${glowX}px ${glowY}px, black 0%, transparent 100%)`;
+
+  const normCursorX = useMotionValue(0);
+  const normCursorY = useMotionValue(0);
+
+  // Magnetic CTA pull
+  const ctaXRaw = useMotionValue(0);
+  const ctaYRaw = useMotionValue(0);
+  const ctaX = useSpring(ctaXRaw, { stiffness: 320, damping: 22 });
+  const ctaY = useSpring(ctaYRaw, { stiffness: 320, damping: 22 });
+
+  useEffect(() => {
+    if (shouldReduceMotion || specialtyPaused) return;
+    const id = window.setInterval(() => {
+      setSpecialtyIdx((prev) => (prev + 1) % SPECIALTY_ROTATION.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [shouldReduceMotion, specialtyPaused]);
+
+  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    pointerPxX.set(x);
+    pointerPxY.set(y);
+    normCursorX.set((x / rect.width) * 2 - 1);
+    normCursorY.set((y / rect.height) * 2 - 1);
+  };
+
+  const handleHeroMouseLeave = () => {
+    normCursorX.set(0);
+    normCursorY.set(0);
+    pointerPxX.set(-600);
+    pointerPxY.set(-600);
+  };
+
+  const handleCtaMouseMove = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (shouldReduceMotion || !ctaRef.current) return;
+    const rect = ctaRef.current.getBoundingClientRect();
+    const relX = event.clientX - (rect.left + rect.width / 2);
+    const relY = event.clientY - (rect.top + rect.height / 2);
+    ctaXRaw.set(Math.max(-6, Math.min(6, relX * 0.14)));
+    ctaYRaw.set(Math.max(-4, Math.min(4, relY * 0.18)));
+  };
+
+  const handleCtaMouseLeave = () => {
+    ctaXRaw.set(0);
+    ctaYRaw.set(0);
+  };
+
   const hidePlaceholderEmail =
     previewMode && PORTFOLIO.profile.emailIsPlaceholder;
+
+  const currentSpecialty =
+    SPECIALTY_ROTATION[specialtyIdx] ?? SPECIALTY_ROTATION[0];
 
   return (
     <section
       ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-8 pb-0 md:pt-10 lg:flex lg:min-h-[clamp(520px,calc(100svh-4rem),640px)] lg:items-stretch lg:pt-6"
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={handleHeroMouseLeave}
+      className="relative scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-8 pb-0 md:pt-10 lg:flex lg:min-h-[clamp(520px,calc(100svh-4rem),640px)] lg:items-stretch lg:pt-6"
     >
-      <div className="mx-auto flex w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      {/* Subtle architectural dot grid + interactive cursor-illuminated glow grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 1px 1px, var(--border-hover) 1px, transparent 0)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-75"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 1.25px 1.25px, var(--tier-flagship-text) 1.25px, transparent 0)',
+            backgroundSize: '28px 28px',
+            WebkitMaskImage: gridSpotlightMask,
+            maskImage: gridSpotlightMask,
+          }}
+        />
+      )}
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={heroContainerVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
@@ -68,20 +181,112 @@ export function HeroSection({
               </motion.div>
             )}
 
-            <motion.div variants={heroItemVariants} className="space-y-3">
-              <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.22em] text-text-muted sm:text-[13px]">
-                {PORTFOLIO.profile.heroEyebrow}
-              </p>
+            <motion.div variants={heroItemVariants} className="space-y-3.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.22em] text-text-muted sm:text-[13px]">
+                  {PORTFOLIO.profile.heroEyebrow}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-3 w-px bg-border-subtle sm:inline-block"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSpecialtyIdx(
+                      (prev) => (prev + 1) % SPECIALTY_ROTATION.length,
+                    )
+                  }
+                  onMouseEnter={() => setSpecialtyPaused(true)}
+                  onMouseLeave={() => setSpecialtyPaused(false)}
+                  aria-label="Cycle featured specialty highlight"
+                  className="group/pill inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface/80 px-3 py-1 font-mono text-[11px] font-medium text-text-secondary backdrop-blur-sm transition-colors hover:border-tier-flagship-bg/60 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                >
+                  <Sparkles
+                    className="h-3 w-3 shrink-0 text-tier-flagship-text transition-transform duration-300 motion-safe:group-hover/pill:rotate-12"
+                    aria-hidden="true"
+                  />
+                  <span className="relative inline-flex h-4 min-w-[155px] items-center overflow-hidden text-left">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={currentSpecialty.label}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 10 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: -10 }
+                        }
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.24,
+                          ease: EASE_CRISP,
+                        }}
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${currentSpecialty.dotClass}`}
+                        />
+                        <span>{currentSpecialty.label}</span>
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </button>
+              </div>
+
               <h1
                 id="hero-heading"
                 className="font-sans text-[2.125rem] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-text-primary sm:text-[3.125rem] md:text-[2.75rem] lg:text-[3.875rem]"
               >
-                <span className="whitespace-nowrap">
-                  {PORTFOLIO.profile.heroLine1}
+                <span className="block overflow-hidden pb-0.5">
+                  <motion.span
+                    initial={
+                      shouldReduceMotion ? { y: 0 } : { y: '105%', opacity: 0 }
+                    }
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.56,
+                      ease: EASE_CRISP,
+                    }}
+                    className="inline-block whitespace-nowrap"
+                  >
+                    {PORTFOLIO.profile.heroLine1}
+                  </motion.span>
                 </span>
-                <br />
-                {PORTFOLIO.profile.heroLine2}
-                <span className="text-tier-flagship-text">.</span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={
+                      shouldReduceMotion ? { y: 0 } : { y: '105%', opacity: 0 }
+                    }
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.56,
+                      delay: shouldReduceMotion ? 0 : 0.09,
+                      ease: EASE_CRISP,
+                    }}
+                    className="inline-block"
+                  >
+                    {PORTFOLIO.profile.heroLine2}
+                    <motion.span
+                      initial={
+                        shouldReduceMotion ? { scale: 1 } : { scale: 0 }
+                      }
+                      animate={{ scale: 1 }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { ...SPRING_TIGHT, delay: 0.36 }
+                      }
+                      className="inline-block text-tier-flagship-text"
+                    >
+                      .
+                    </motion.span>
+                  </motion.span>
+                </span>
               </h1>
             </motion.div>
 
@@ -96,18 +301,31 @@ export function HeroSection({
               variants={heroItemVariants}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <a
+              <motion.a
+                ref={ctaRef}
                 href="#projects"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-[1.5px] border-border-strong/85 px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-text-primary transition-colors hover:border-border-strong hover:bg-border-strong hover:text-text-inverse"
+                onMouseMove={handleCtaMouseMove}
+                onMouseLeave={handleCtaMouseLeave}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                style={shouldReduceMotion ? undefined : { x: ctaX, y: ctaY }}
+                className="group/cta relative inline-flex min-h-[46px] items-center justify-center gap-2.5 overflow-hidden rounded-lg border-[1.5px] border-border-strong/85 px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-text-primary transition-colors hover:border-border-strong hover:bg-border-strong hover:text-text-inverse"
               >
-                VIEW MY PROJECTS
-              </a>
+                <span className="relative z-10">VIEW MY PROJECTS</span>
+                <ArrowRight
+                  className="relative z-10 h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/cta:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </motion.a>
 
               <a
                 href="#contacts"
-                className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+                className="group/link inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
               >
-                Get in Touch
+                <span>Get in Touch</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 opacity-60 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5 group-hover/link:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </a>
 
               {!hidePlaceholderEmail && (
@@ -172,15 +390,27 @@ export function HeroSection({
 
             <motion.dl
               variants={heroItemVariants}
-              className="mt-10 grid grid-cols-3 gap-4 border-t border-border-subtle pt-5"
+              className="mt-10 grid grid-cols-3 gap-3 border-t border-border-subtle pt-5 sm:gap-4"
             >
-              {PORTFOLIO.profile.factStrip.map((fact) => (
-                <div key={fact.label} className="space-y-1">
+              {PORTFOLIO.profile.factStrip.map((fact, idx) => (
+                <div
+                  key={fact.label}
+                  className="group/fact relative -mx-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface/70"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 right-2 left-2 h-[1.5px] origin-left scale-x-0 bg-tier-flagship-bg transition-transform duration-200 group-hover/fact:scale-x-100 motion-reduce:transition-none"
+                  />
                   <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     {fact.label}
                   </dt>
-                  <dd className="text-sm font-semibold text-text-primary">
-                    {fact.value}
+                  <dd className="mt-1 text-sm font-semibold text-text-primary transition-colors group-hover/fact:text-tier-flagship-text">
+                    <a
+                      href={FACT_TARGETS[idx] ?? '#about'}
+                      className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-tier-flagship-bg"
+                    >
+                      {fact.value}
+                    </a>
                   </dd>
                 </div>
               ))}
@@ -192,10 +422,33 @@ export function HeroSection({
             style={shouldReduceMotion ? undefined : { y: portraitParallaxY }}
             className="self-end md:col-span-5"
           >
-            <ProfilePortrait previewMode={previewMode} />
+            <ProfilePortrait
+              previewMode={previewMode}
+              cursorX={normCursorX}
+              cursorY={normCursorY}
+            />
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Subtle scroll-down hint that fades out immediately as you scroll */}
+      {!shouldReduceMotion && (
+        <motion.a
+          href="#about"
+          aria-label="Scroll to About section"
+          style={{ opacity: scrollCueOpacity }}
+          className="pointer-events-auto absolute bottom-3 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-border-subtle/80 bg-surface/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-text-muted backdrop-blur-md transition-colors hover:border-border-hover hover:text-text-primary lg:inline-flex"
+        >
+          <span>Scroll</span>
+          <motion.span
+            animate={{ y: [0, 2.5, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="inline-flex"
+          >
+            <ArrowDown className="h-3 w-3" aria-hidden="true" />
+          </motion.span>
+        </motion.a>
+      )}
     </section>
   );
 }

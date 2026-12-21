@@ -1,9 +1,21 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { RotateCcw, Upload } from 'lucide-react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
+import { RotateCcw, Trophy, Upload } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
+import { EASE_CRISP } from '../../lib/motion';
+import { TechIcon } from './TechIcon';
 
 interface ProfilePortraitProps {
   previewMode: boolean;
+  cursorX?: MotionValue<number>;
+  cursorY?: MotionValue<number>;
 }
 
 const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
@@ -11,13 +23,36 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 const DECODE_ERROR_MESSAGE =
   'Could not decode that image file. Please choose a valid PNG, JPEG, or WebP.';
 
-export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
+export function ProfilePortrait({
+  previewMode,
+  cursorX,
+  cursorY,
+}: ProfilePortraitProps) {
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [staticAvatarFailed, setStaticAvatarFailed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const decodeRequestIdRef = useRef(0);
   const isMountedRef = useRef(true);
+  const shouldReduceMotion = useReducedMotion();
+
+  const fallbackX = useMotionValue(0);
+  const fallbackY = useMotionValue(0);
+  const rawX = cursorX ?? fallbackX;
+  const rawY = cursorY ?? fallbackY;
+
+  const smoothX = useSpring(rawX, { stiffness: 140, damping: 24, mass: 0.6 });
+  const smoothY = useSpring(rawY, { stiffness: 140, damping: 24, mass: 0.6 });
+
+  // Counter-moving studio key light + subtle portrait & floating chip depth layers
+  const spotX = useTransform(smoothX, [-1, 1], [22, -22]);
+  const spotY = useTransform(smoothY, [-1, 1], [14, -14]);
+  const portraitX = useTransform(smoothX, [-1, 1], [-8, 8]);
+  const portraitY = useTransform(smoothY, [-1, 1], [-4, 4]);
+  const chipFastX = useTransform(smoothX, [-1, 1], [-16, 16]);
+  const chipFastY = useTransform(smoothY, [-1, 1], [-10, 10]);
+  const chipMidX = useTransform(smoothX, [-1, 1], [14, -14]);
+  const chipMidY = useTransform(smoothY, [-1, 1], [8, -8]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -102,28 +137,171 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
 
   return (
     <figure className="group relative mx-auto flex w-full max-w-[360px] flex-col items-center justify-end md:ml-auto md:mr-0 md:w-[112%] md:max-w-none lg:-ml-12 lg:w-[540px]">
-      {/* Radial Studio Spotlight Backdrop — closest-side avoids any hard rectangular box edges */}
-      <div
+      {/* Interactive Radial Studio Spotlight Backdrop — closest-side avoids any hard rectangular box edges */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-20 -top-16 bottom-0"
+        className="pointer-events-none absolute -inset-x-20 -top-16 bottom-0 will-change-transform"
         style={{
+          x: shouldReduceMotion ? 0 : spotX,
+          y: shouldReduceMotion ? 0 : spotY,
           background:
             'radial-gradient(closest-side at 50% 48%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 52%, transparent 100%)',
         }}
       />
 
+      {/* Interactive Floating Proof Chips (Desktop & Tablet, positioned cleanly outside face/collar) */}
+      <motion.a
+        href="#experience"
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
+        animate={
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, y: [0, -5, 0], scale: 1 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0.1 }
+            : {
+                opacity: { duration: 0.45, delay: 0.35, ease: EASE_CRISP },
+                scale: { duration: 0.45, delay: 0.35, ease: EASE_CRISP },
+                y: {
+                  duration: 4.8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 0.8,
+                },
+              }
+        }
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+        style={shouldReduceMotion ? undefined : { x: chipMidX, y: chipMidY }}
+        className="absolute top-[15%] right-1 z-20 hidden items-center gap-2 rounded-xl border border-tier-featured-border/45 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-featured-border lg:inline-flex"
+      >
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-featured-tint text-tier-featured-tint-ink">
+          <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-featured-tint-ink">
+            IT Olympiad &apos;26
+          </span>
+          <span className="text-xs font-semibold text-text-primary">
+            Champion
+          </span>
+        </span>
+      </motion.a>
+
+      <motion.a
+        href="#projects"
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
+        animate={
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, y: [0, 5, 0], scale: 1 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0.1 }
+            : {
+                opacity: { duration: 0.45, delay: 0.48, ease: EASE_CRISP },
+                scale: { duration: 0.45, delay: 0.48, ease: EASE_CRISP },
+                y: {
+                  duration: 5.4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 1.1,
+                },
+              }
+        }
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+        style={shouldReduceMotion ? undefined : { x: chipFastX, y: chipFastY }}
+        className="absolute bottom-[28%] -left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-live-border/45 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-live-border lg:inline-flex"
+      >
+        <span className="relative flex h-2.5 w-2.5 shrink-0">
+          {!shouldReduceMotion && (
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tier-live-dot opacity-60" />
+          )}
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-tier-live-dot" />
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-live-tint-ink">
+            Deployed Live
+          </span>
+          <span className="text-xs font-semibold text-text-primary">
+            SIGLA · MMA Gym
+          </span>
+        </span>
+      </motion.a>
+
+      <motion.a
+        href="#about"
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
+        animate={
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, y: [0, -4, 0], scale: 1 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0.1 }
+            : {
+                opacity: { duration: 0.45, delay: 0.6, ease: EASE_CRISP },
+                scale: { duration: 0.45, delay: 0.6, ease: EASE_CRISP },
+                y: {
+                  duration: 5.0,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 1.5,
+                },
+              }
+        }
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+        style={shouldReduceMotion ? undefined : { x: chipMidX, y: chipFastY }}
+        className="absolute bottom-[9%] left-3 z-20 hidden items-center gap-2 rounded-xl border border-tier-flagship-border/50 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg lg:inline-flex"
+      >
+        <TechIcon name="react" className="h-4 w-4 shrink-0" />
+        <span className="flex flex-col leading-tight">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-flagship-text">
+            Core Stack
+          </span>
+          <span className="text-xs font-semibold text-text-primary">
+            React · {PORTFOLIO.techStack.length} Tools
+          </span>
+        </span>
+      </motion.a>
+
       {/* Seamless Borderless Portrait Stage */}
       <div className="relative z-10 aspect-[24/25] w-full overflow-hidden">
         {activeSrc ? (
           <>
-            <img
-              src={activeSrc}
-              alt={PORTFOLIO.profile.avatarAlt}
-              decoding="async"
-              onError={handleImageError}
-              className="h-full w-full object-cover object-top drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
-            />
-            {/* Subtle bottom-edge floor melt so the cropped suit blends smoothly into the hero divider */}
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: 24, scale: 0.985 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: shouldReduceMotion ? 0.1 : 0.62,
+                ease: EASE_CRISP,
+              }}
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { x: portraitX, y: portraitY }
+              }
+              className="h-full w-full will-change-transform"
+            >
+              <img
+                src={activeSrc}
+                alt={PORTFOLIO.profile.avatarAlt}
+                decoding="async"
+                onError={handleImageError}
+                className="h-full w-full object-cover object-top drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
+              />
+            </motion.div>
+            {/* Subtle bottom-edge floor melt so the portrait blends smoothly into the hero divider */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
