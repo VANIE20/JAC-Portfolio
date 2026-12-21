@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { PORTFOLIO, type CertificationItem } from '../../data/portfolio';
 import {
   SCROLL_VIEWPORT,
@@ -29,6 +29,10 @@ export function CertificationsSection({
     ? PORTFOLIO.certifications.filter((cert) => !cert.isPlaceholder)
     : PORTFOLIO.certifications;
 
+  const techNameMap = new Map(
+    PORTFOLIO.techStack.map((item) => [item.id, item.name]),
+  );
+
   return (
     <section
       id="certifications"
@@ -49,7 +53,7 @@ export function CertificationsSection({
             </h2>
             <p className="mt-2.5 max-w-[60ch] text-base text-text-secondary">
               Technical courses and verified credentials—select any card to
-              inspect covered skills and credential details.
+              inspect the certificate, competencies, and credential details.
             </p>
           </div>
 
@@ -84,17 +88,42 @@ export function CertificationsSection({
                 <ScrollCardReveal key={cert.id} index={index} className="h-full">
                   <motion.article
                     variants={scrollStaggerItemVariants}
-                    className={`flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors ${
+                    className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors ${
                       cert.isPlaceholder
                         ? 'border-dashed border-tier-placeholder-border'
                         : 'border-border-subtle hover:border-border-hover'
                     }`}
                   >
-                  <CertificationVisualHeader
-                    id={cert.id}
-                    issuer={cert.issuer}
-                    badgeImage={cert.badgeImage}
-                  />
+                  {!cert.isPlaceholder ? (
+                    <button
+                      type="button"
+                      onClick={(event) =>
+                        onSelectCertification(cert, event.currentTarget)
+                      }
+                      aria-label={`Inspect ${cert.title} certificate`}
+                      className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tier-flagship-bg"
+                    >
+                      <CertificationVisualHeader
+                        id={cert.id}
+                        issuer={cert.issuer}
+                        title={cert.title}
+                        category={cert.category}
+                        badgeImage={cert.badgeImage}
+                        certificateImage={cert.certificateImage}
+                        isPlaceholder={cert.isPlaceholder}
+                      />
+                    </button>
+                  ) : (
+                    <CertificationVisualHeader
+                      id={cert.id}
+                      issuer={cert.issuer}
+                      title={cert.title}
+                      category={cert.category}
+                      badgeImage={cert.badgeImage}
+                      certificateImage={cert.certificateImage}
+                      isPlaceholder={cert.isPlaceholder}
+                    />
+                  )}
 
                   <div className="flex flex-1 flex-col justify-between gap-5 p-6">
                     <div className="space-y-3">
@@ -102,11 +131,16 @@ export function CertificationsSection({
                         <span className="font-mono text-[13px] text-text-muted">
                           {cert.date}
                         </span>
-                        {cert.isPlaceholder && (
+                        {cert.isPlaceholder ? (
                           <PlaceholderHint
                             text="Editable Slot"
                             previewMode={previewMode}
                           />
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2 py-0.5 font-mono text-[11px] font-semibold text-tier-live-tint-ink">
+                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{cert.category ?? 'Verified'}</span>
+                          </span>
                         )}
                       </div>
 
@@ -114,25 +148,36 @@ export function CertificationsSection({
                         <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
                           {cert.title}
                         </h3>
-                        <p className="mt-1 text-sm font-medium text-text-secondary">
+                        <p className="mt-1 text-sm font-medium text-tier-flagship-text">
                           {cert.issuer}
                         </p>
                       </div>
 
-                      <ul
-                        className="flex flex-wrap gap-1.5"
-                        aria-label={`${cert.title} covered skills`}
-                      >
-                        {cert.skills.map((skillKey) => (
-                          <li
-                            key={skillKey}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2 py-1 font-mono text-[11px] font-medium text-text-secondary"
-                          >
-                            <TechIcon name={skillKey} className="h-3.5 w-3.5" />
-                            <span>{skillKey}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {(cert.skills.length > 0 ||
+                        (cert.topics && cert.topics.length > 0)) && (
+                        <ul
+                          className="flex flex-wrap gap-1.5"
+                          aria-label={`${cert.title} covered competencies`}
+                        >
+                          {cert.skills.map((skillKey) => (
+                            <li
+                              key={skillKey}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2 py-1 font-mono text-[11px] font-medium text-text-secondary"
+                            >
+                              <TechIcon name={skillKey} className="h-3.5 w-3.5" />
+                              <span>{techNameMap.get(skillKey) ?? skillKey}</span>
+                            </li>
+                          ))}
+                          {cert.topics?.map((topic) => (
+                            <li
+                              key={topic}
+                              className="inline-flex items-center rounded-lg border border-border-subtle bg-canvas px-2.5 py-1 font-mono text-[11px] font-medium text-text-secondary"
+                            >
+                              {topic}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
@@ -147,7 +192,9 @@ export function CertificationsSection({
                         }
                         className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
                       >
-                        <span>View Details</span>
+                        <span>
+                          {cert.certificateImage ? 'View Certificate' : 'View Details'}
+                        </span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>

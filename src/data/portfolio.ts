@@ -125,9 +125,12 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   credentialId: string;
+  category?: string;
   summary: string;
   skills: TechIconKey[];
+  topics?: string[];
   badgeImage?: string;
+  certificateImage?: string;
   verifyUrl?: string;
   isPlaceholder: boolean;
 }
@@ -553,6 +556,45 @@ export const PORTFOLIO: PortfolioData = {
 
   certifications: [
     {
+      id: 'cert-ched-ai-literacy-2026',
+      title: 'Introduction to AI Literacy and Responsible Use',
+      issuer: 'CHED ACHIEVE · Mapúa University × Arizona State University',
+      date: 'September 14, 2026',
+      credentialId: '730NVAZK0NGGL',
+      category: 'Micro-Credential',
+      certificateImage: '/certifications/ched-achieve-ai-literacy-2026.jpg',
+      summary:
+        'Completed the CHED ACHIEVE micro-credentials course offered by Mapúa University in collaboration with Arizona State University, covering foundational AI literacy, critical evaluation of generative AI outputs, and ethical, responsible use of AI in academic and engineering workflows.',
+      skills: [],
+      topics: [
+        'AI Literacy',
+        'Responsible AI',
+        'Generative AI',
+        'Ethical AI Use',
+      ],
+      isPlaceholder: false,
+    },
+    {
+      id: 'cert-tesda-css-ncii',
+      title: 'National Certificate II (NC II) — Computer Systems Servicing (CSS)',
+      issuer: 'TESDA — Technical Education and Skills Development Authority',
+      // EDIT: Replace with your exact NC II issue date, certificate number, and optional scanned image in public/certifications/.
+      date: 'TESDA Certified',
+      credentialId: 'NC II · CSS',
+      category: 'National Certificate',
+      summary:
+        'Awarded the TESDA National Certificate II (NC II) in Computer Systems Servicing (CSS), validating hands-on competency in assembling and configuring computer hardware, installing operating systems, setting up local area networks and servers, and diagnosing and maintaining computer systems.',
+      skills: [],
+      topics: [
+        'PC Hardware & Assembly',
+        'OS Installation',
+        'LAN & Network Setup',
+        'Server Configuration',
+        'Diagnostics & Repair',
+      ],
+      isPlaceholder: false,
+    },
+    {
       id: 'cert-slot-react',
       title: 'Frontend Engineering with React & TypeScript (Editable Slot)',
       issuer: 'Course Platform / Issuing Org',
@@ -572,28 +614,6 @@ export const PORTFOLIO: PortfolioData = {
       summary:
         'Placeholder credential slot for backend APIs, relational databases, and authentication fundamentals. Update in src/data/portfolio.ts once issued.',
       skills: ['nodejs', 'express', 'postgresql', 'prisma'],
-      isPlaceholder: true,
-    },
-    {
-      id: 'cert-slot-testing',
-      title: 'Automated Web Testing & Accessibility QA (Editable Slot)',
-      issuer: 'Course Platform / Issuing Org',
-      date: '2026',
-      credentialId: 'CERT-DRAFT-003',
-      summary:
-        'Placeholder credential slot for end-to-end Playwright testing, WCAG accessibility standards, and browser QA workflows.',
-      skills: ['playwright', 'html5', 'css3', 'git'],
-      isPlaceholder: true,
-    },
-    {
-      id: 'cert-slot-cloud',
-      title: 'Containerization & Developer Tooling (Editable Slot)',
-      issuer: 'Course Platform / Issuing Org',
-      date: '2026',
-      credentialId: 'CERT-DRAFT-004',
-      summary:
-        'Placeholder credential slot for Docker workflows, GitHub CI pipelines, or cloud deployment fundamentals.',
-      skills: ['docker', 'github', 'postman', 'python'],
       isPlaceholder: true,
     },
   ],

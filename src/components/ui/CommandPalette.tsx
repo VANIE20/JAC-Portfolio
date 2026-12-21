@@ -105,7 +105,7 @@ export function CommandPalette({
       group: 'Certifications',
       label: cert.title,
       hint: cert.date,
-      keywords: `${cert.title} ${cert.issuer} ${cert.credentialId} ${cert.skills.join(' ')}`,
+      keywords: `${cert.title} ${cert.issuer} ${cert.credentialId} ${cert.category ?? ''} ${cert.skills.join(' ')} ${(cert.topics ?? []).join(' ')}`,
       onSelect: () => onOpenCertification(cert),
     }));
 

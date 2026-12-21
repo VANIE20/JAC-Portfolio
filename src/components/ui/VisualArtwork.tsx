@@ -491,15 +491,112 @@ export function ContributionLogo({
 interface CertificationVisualHeaderProps {
   id: string;
   issuer: string;
+  title?: string;
+  category?: string;
   badgeImage?: string;
+  certificateImage?: string;
+  isPlaceholder?: boolean;
 }
 
 export function CertificationVisualHeader({
   id,
   issuer,
+  title,
+  category,
   badgeImage,
+  certificateImage,
+  isPlaceholder = false,
 }: CertificationVisualHeaderProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [certImgFailed, setCertImgFailed] = useState(false);
+
+  if (certificateImage && !certImgFailed) {
+    return (
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-b border-border-subtle bg-canvas p-4 sm:h-52">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.28]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <img
+          src={certificateImage}
+          alt={`${title ?? issuer} certificate`}
+          decoding="async"
+          onError={() => setCertImgFailed(true)}
+          className="relative z-10 max-h-full max-w-full rounded-md border border-border-subtle bg-white object-contain shadow-md motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+        />
+      </div>
+    );
+  }
+
+  if (!isPlaceholder && id.includes('tesda')) {
+    return (
+      <div className="relative flex h-48 w-full flex-col items-center justify-center overflow-hidden border-b border-border-subtle bg-canvas px-6 py-5 sm:h-52">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.3]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 42%, var(--tier-flagship-tint) 0%, transparent 68%)',
+          }}
+        />
+        <div className="relative z-10 flex flex-col items-center text-center">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-tier-flagship-border/60 bg-surface shadow-card"
+          >
+            <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none">
+              <path
+                d="M18 4 7 8.5v8.2c0 6.8 4.6 12.1 11 14.3 6.4-2.2 11-7.5 11-14.3V8.5L18 4Z"
+                fill="var(--tier-flagship-tint)"
+                stroke="var(--tier-flagship-bg)"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <rect
+                x="13"
+                y="12.5"
+                width="10"
+                height="8.5"
+                rx="1.6"
+                stroke="var(--text-primary)"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M15.5 23.5h5M18 21v2.5"
+                stroke="var(--tier-live-dot)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <circle cx="18" cy="16.75" r="1.4" fill="var(--tier-flagship-bg)" />
+            </svg>
+          </span>
+          <span className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-tier-flagship-text">
+            TESDA · Philippines
+          </span>
+          <span className="mt-1 font-display text-lg font-bold tracking-[-0.02em] text-text-primary">
+            NATIONAL CERTIFICATE II
+          </span>
+          <span className="mt-0.5 font-mono text-[11px] text-text-muted">
+            Computer Systems Servicing (CSS)
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex h-20 w-full items-center justify-between overflow-hidden border-b border-border-subtle bg-canvas px-6">
@@ -555,7 +652,7 @@ export function CertificationVisualHeader({
           </span>
         )}
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
-          Credential Badge
+          {category ?? 'Credential Badge'}
         </span>
       </div>
       <span

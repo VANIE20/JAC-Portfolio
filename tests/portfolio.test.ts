@@ -141,7 +141,7 @@ test('techStack contains 35 items (including DB/Cloud & Orca/AI LLMs, excluding 
   }
 });
 
-test('achievements include verified IT Olympiad 2026 Champion with 5 gallery photos while placeholder sections remain clean (zero SEFMAS)', () => {
+test('achievements and certifications include verified credentials while placeholder sections remain clean (zero SEFMAS)', () => {
   assert.ok(PORTFOLIO.experience.length >= 3);
   assert.ok(PORTFOLIO.achievements.length >= 3);
   assert.ok(PORTFOLIO.certifications.length >= 4);
@@ -159,8 +159,28 @@ test('achievements include verified IT Olympiad 2026 Champion with 5 gallery pho
   assert.ok(olympiad.team?.includes('Jireh Bernales'));
   assert.equal(olympiad.coach, 'John Raven Manulat');
 
+  const aiCert = PORTFOLIO.certifications.find(
+    (item) => item.id === 'cert-ched-ai-literacy-2026',
+  );
+  assert.ok(aiCert, 'CHED ACHIEVE AI Literacy certification must exist');
+  assert.equal(aiCert.isPlaceholder, false);
+  assert.equal(aiCert.credentialId, '730NVAZK0NGGL');
+  assert.equal(aiCert.date, 'September 14, 2026');
+  assert.equal(
+    aiCert.certificateImage,
+    '/certifications/ched-achieve-ai-literacy-2026.jpg',
+  );
+
+  const tesdaCert = PORTFOLIO.certifications.find(
+    (item) => item.id === 'cert-tesda-css-ncii',
+  );
+  assert.ok(tesdaCert, 'TESDA NC II CSS certification must exist');
+  assert.equal(tesdaCert.isPlaceholder, false);
+  assert.match(tesdaCert.title, /NC II/i);
+  assert.match(tesdaCert.title, /Computer Systems Servicing/i);
+  assert.match(tesdaCert.issuer, /TESDA/i);
+
   assert.ok(PORTFOLIO.experience.every((item) => item.isPlaceholder));
-  assert.ok(PORTFOLIO.certifications.every((item) => item.isPlaceholder));
   assert.ok(PORTFOLIO.contributions.every((item) => item.isPlaceholder));
 
   const serialized = JSON.stringify({

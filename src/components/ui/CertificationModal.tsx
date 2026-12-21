@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Award, ExternalLink, Lock, X } from 'lucide-react';
+import { Award, ExternalLink, Lock, ShieldCheck, X } from 'lucide-react';
 import { PORTFOLIO, type CertificationItem } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { PlaceholderHint } from './PlaceholderHint';
@@ -114,11 +114,13 @@ export function CertificationModal({
               ease: EASE_CRISP,
             }}
             style={{ boxShadow: 'var(--shadow-modal)' }}
-            className="relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8"
+            className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 ${
+              certification.certificateImage ? 'max-w-2xl' : 'max-w-xl'
+            }`}
           >
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
               <div className="space-y-2">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                     <Award className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -132,7 +134,7 @@ export function CertificationModal({
                 >
                   {certification.title}
                 </h2>
-                <p className="text-sm font-medium text-text-secondary">
+                <p className="text-sm font-medium text-tier-flagship-text">
                   {certification.issuer}
                 </p>
               </div>
@@ -156,26 +158,50 @@ export function CertificationModal({
                 />
               )}
 
+              {certification.certificateImage && (
+                <div className="overflow-hidden rounded-xl border border-border-subtle bg-canvas p-3">
+                  <img
+                    src={certification.certificateImage}
+                    alt={`${certification.title} official certificate`}
+                    decoding="async"
+                    className="mx-auto max-h-[52vh] w-full rounded-md bg-white object-contain"
+                  />
+                </div>
+              )}
+
               <p className="text-base leading-[1.65] text-text-secondary">
                 {certification.summary}
               </p>
 
-              <div className="space-y-2.5">
-                <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.04em] text-text-muted">
-                  Skills Covered
-                </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {certification.skills.map((skillKey) => (
-                    <li
-                      key={skillKey}
-                      className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-canvas px-3 py-1.5 text-sm font-medium text-text-primary"
-                    >
-                      <TechIcon name={skillKey} className="h-4 w-4" />
-                      <span>{techNameMap.get(skillKey) ?? skillKey}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {(certification.skills.length > 0 ||
+                (certification.topics && certification.topics.length > 0)) && (
+                <div className="space-y-2.5">
+                  <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.04em] text-text-muted">
+                    {certification.skills.length > 0
+                      ? 'Skills Covered'
+                      : 'Core Competencies'}
+                  </h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {certification.skills.map((skillKey) => (
+                      <li
+                        key={skillKey}
+                        className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-canvas px-3 py-1.5 text-sm font-medium text-text-primary"
+                      >
+                        <TechIcon name={skillKey} className="h-4 w-4" />
+                        <span>{techNameMap.get(skillKey) ?? skillKey}</span>
+                      </li>
+                    ))}
+                    {certification.topics?.map((topic) => (
+                      <li
+                        key={topic}
+                        className="inline-flex items-center rounded-lg border border-border-subtle bg-canvas px-3 py-1.5 text-sm font-medium text-text-primary"
+                      >
+                        {topic}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5">
                 <span className="font-mono text-[13px] text-text-muted">
@@ -192,6 +218,11 @@ export function CertificationModal({
                     <span>Verify Credential</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
+                ) : !certification.isPlaceholder ? (
+                  <span className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-tier-live-border/40 bg-tier-live-tint px-3 py-2 font-mono text-[13px] font-medium text-tier-live-tint-ink">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <span>{certification.category ?? 'Verified Credential'}</span>
+                  </span>
                 ) : (
                   <span className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-subtle px-3 py-2 font-mono text-[13px] text-text-muted">
                     <Lock className="h-3.5 w-3.5" aria-hidden="true" />
