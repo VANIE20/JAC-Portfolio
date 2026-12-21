@@ -67,7 +67,12 @@ export type TechIconKey =
   | 'vscode'
   | 'figma'
   | 'postman'
-  | 'playwright';
+  | 'playwright'
+  | 'orca'
+  | 'gemini'
+  | 'codex'
+  | 'claude'
+  | 'copilot';
 
 export interface TechStackItem {
   id: TechIconKey;
@@ -287,6 +292,14 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
     figma: 'figma',
     postman: 'postman',
     playwright: 'playwright',
+    orca: 'orca',
+    gemini: 'gemini',
+    codex: 'codex',
+    chatgpt: 'codex',
+    'chatgpt / codex': 'codex',
+    claude: 'claude',
+    copilot: 'copilot',
+    'github copilot': 'copilot',
   };
   return map[normalized] ?? null;
 }
@@ -395,7 +408,7 @@ export const PORTFOLIO: PortfolioData = {
     { id: 'mongodb', name: 'MongoDB', category: 'Database' },
     { id: 'prisma', name: 'Prisma', category: 'Database' },
 
-    // Tools (7)
+    // Tools & AI Workflow (12)
     { id: 'git', name: 'Git', category: 'Tools' },
     { id: 'github', name: 'GitHub', category: 'Tools' },
     { id: 'docker', name: 'Docker', category: 'Tools' },
@@ -403,6 +416,11 @@ export const PORTFOLIO: PortfolioData = {
     { id: 'figma', name: 'Figma', category: 'Tools' },
     { id: 'postman', name: 'Postman', category: 'Tools' },
     { id: 'playwright', name: 'Playwright', category: 'Tools' },
+    { id: 'orca', name: 'Orca', category: 'Tools' },
+    { id: 'gemini', name: 'Gemini', category: 'Tools' },
+    { id: 'codex', name: 'ChatGPT / Codex', category: 'Tools' },
+    { id: 'claude', name: 'Claude', category: 'Tools' },
+    { id: 'copilot', name: 'GitHub Copilot', category: 'Tools' },
   ],
 
   experience: [

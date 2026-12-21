@@ -139,7 +139,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                 </div>
                 <p className="text-sm text-text-secondary">
                   React-first frontend ecosystem backed by full-stack, mobile,
-                  database, and QA tooling.
+                  database, AI workflow, and QA tooling.
                 </p>
               </div>
 

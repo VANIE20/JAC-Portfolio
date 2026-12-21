@@ -95,13 +95,13 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   }
 });
 
-test('techStack contains 27 items with React primary first and all 5 categories populated', () => {
-  assert.equal(PORTFOLIO.techStack.length, 27);
+test('techStack contains 32 items (including Orca & AI LLMs) with React primary first and all 5 categories populated', () => {
+  assert.equal(PORTFOLIO.techStack.length, 32);
   assert.equal(PORTFOLIO.techStack[0]?.id, 'react');
   assert.equal(PORTFOLIO.techStack[0]?.primary, true);
 
   const uniqueIds = new Set(PORTFOLIO.techStack.map((item) => item.id));
-  assert.equal(uniqueIds.size, 27, 'All 27 techStack IDs must be unique');
+  assert.equal(uniqueIds.size, 32, 'All 32 techStack IDs must be unique');
 
   const expectedCategories = [
     'All',
@@ -113,12 +113,19 @@ test('techStack contains 27 items with React primary first and all 5 categories 
   ];
   assert.deepEqual([...TECH_CATEGORIES], expectedCategories);
 
-  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 27);
+  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 32);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Frontend').length, 8);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Backend').length, 5);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Mobile').length, 3);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Database').length, 4);
-  assert.equal(filterTechStack(PORTFOLIO.techStack, 'Tools').length, 7);
+  const tools = filterTechStack(PORTFOLIO.techStack, 'Tools');
+  assert.equal(tools.length, 12);
+  for (const id of ['orca', 'gemini', 'codex', 'claude', 'copilot']) {
+    assert.ok(
+      tools.some((item) => item.id === id),
+      `Tools category must include ${id}`,
+    );
+  }
 });
 
 test('placeholder sections use strictly clean dummy entries with zero SEFMAS references', () => {

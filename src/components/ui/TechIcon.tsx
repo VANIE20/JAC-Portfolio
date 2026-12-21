@@ -437,5 +437,73 @@ export function TechIcon({ name, className = 'h-[22px] w-[22px]' }: TechIconProp
           <circle cx="18.1" cy="9.1" r="0.8" fill="#FFFFFF" />
         </svg>
       );
+
+    case 'orca':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="10" className="fill-text-primary" />
+          <path
+            d="M5.5 14.5c1.2-4.2 5-7 9.4-7 1.4 0 2.6.4 3.5 1.1-.8 1.5-1.3 2.8-1.3 4.4 0 1.4.4 2.5 1 3.3-1.8.8-3.9 1.2-6.1 1.2-2.6 0-4.9-.9-6.5-3Z"
+            className="fill-text-inverse"
+          />
+          <ellipse cx="14.3" cy="11.4" rx="2.1" ry="1.25" fill="#38BDF8" transform="rotate(-12 14.3 11.4)" />
+        </svg>
+      );
+
+    case 'gemini':
+      return (
+        <svg {...shared}>
+          <path
+            d="M12 2.2c1.2 4.8 5 8.6 9.8 9.8-4.8 1.2-8.6 5-9.8 9.8-1.2-4.8-5-8.6-9.8-9.8 4.8-1.2 8.6-5 9.8-9.8Z"
+            fill="#38BDF8"
+          />
+          <path
+            d="M12 5.4c.8 3.2 3.4 5.8 6.6 6.6-3.2.8-5.8 3.4-6.6 6.6-.8-3.2-3.4-5.8-6.6-6.6 3.2-.8 5.8-3.4 6.6-6.6Z"
+            fill="#1D4ED8"
+            fillOpacity="0.45"
+          />
+        </svg>
+      );
+
+    case 'codex':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="10" fill="#10A37F" />
+          <path
+            d="M12 6.8a3 3 0 0 1 2.7 1.7l2.1 1.2a3 3 0 0 1 0 5.2l-2.1 1.2a3 3 0 0 1-5.4 0l-2.1-1.2a3 3 0 0 1 0-5.2l2.1-1.2A3 3 0 0 1 12 6.8Z"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="12" r="2" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case 'claude':
+      return (
+        <svg {...shared}>
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#D97757" />
+          <path
+            d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2"
+            stroke="#FFFFFF"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'copilot':
+      return (
+        <svg {...shared}>
+          <path
+            d="M6.5 9.5a5.5 5.5 0 0 1 11 0v1.3c1.2.4 2 1.5 2 2.9v1.5c0 1.4-1.1 2.5-2.5 2.8-1.5.4-3.2.6-5 .6s-3.5-.2-5-.6c-1.4-.3-2.5-1.4-2.5-2.8v-1.5c0-1.4.8-2.5 2-2.9V9.5Z"
+            className="stroke-text-primary"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <rect x="7.5" y="10.2" width="3.8" height="3.8" rx="1.2" fill="#38BDF8" />
+          <rect x="12.7" y="10.2" width="3.8" height="3.8" rx="1.2" fill="#38BDF8" />
+        </svg>
+      );
   }
 }
