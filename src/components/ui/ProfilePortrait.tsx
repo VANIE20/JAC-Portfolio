@@ -101,19 +101,19 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
     localPreviewUrl ?? (staticAvatarFailed ? null : PORTFOLIO.profile.avatarUrl);
 
   return (
-    <figure className="group relative mx-auto flex w-full max-w-[300px] flex-col items-center justify-end md:ml-auto md:mr-0 md:max-w-[340px] lg:max-w-[440px]">
+    <figure className="group relative mx-auto flex w-full max-w-[360px] flex-col items-center justify-end md:ml-auto md:mr-0 md:w-[112%] md:max-w-none lg:-ml-12 lg:w-[540px]">
       {/* Radial Studio Spotlight Backdrop — closest-side avoids any hard rectangular box edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-20 -top-20 bottom-0"
+        className="pointer-events-none absolute -inset-x-20 -top-16 bottom-0"
         style={{
           background:
-            'radial-gradient(closest-side at 50% 48%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 50%, transparent 100%)',
+            'radial-gradient(closest-side at 50% 48%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 52%, transparent 100%)',
         }}
       />
 
       {/* Seamless Borderless Portrait Stage */}
-      <div className="relative z-10 aspect-[15/16] w-full overflow-hidden">
+      <div className="relative z-10 aspect-[24/25] w-full overflow-hidden">
         {activeSrc ? (
           <>
             <img
@@ -121,7 +121,7 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
               alt={PORTFOLIO.profile.avatarAlt}
               decoding="async"
               onError={handleImageError}
-              className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
+              className="h-full w-full object-cover object-top drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
             />
             {/* Subtle bottom-edge floor melt so the cropped suit blends smoothly into the hero divider */}
             <div
