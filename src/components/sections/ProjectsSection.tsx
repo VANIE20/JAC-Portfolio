@@ -78,8 +78,8 @@ export function ProjectsSection({
                 </span>
               </div>
               <p className="text-base text-text-secondary">
-                Shipped React web platforms, procedural 3D tooling, and
-                hardware-safe Windows utilities—plus editable draft slots.
+                Shipped full-stack React web platforms and hardware-safe Windows
+                utilities—plus editable draft slots.
               </p>
             </div>
 

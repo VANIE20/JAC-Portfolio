@@ -186,8 +186,8 @@ export function ContactSection({
               Let&apos;s build something practical.
             </h2>
             <p className="mt-2.5 max-w-[60ch] text-base text-text-secondary">
-              Reach out for internships, React or 3D project collaborations, or
-              campus and community software work.
+              Reach out for full-stack web apps, React projects, or campus and
+              community software work.
             </p>
           </div>
 
@@ -210,13 +210,15 @@ export function ContactSection({
                     {manilaTime}
                   </span>
                 </div>
-                <div className="mt-3 flex items-center gap-2 text-sm font-medium text-tier-live-tint-ink">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full bg-tier-live-dot"
-                    aria-hidden="true"
-                  />
-                  <span>{PORTFOLIO.profile.availability.label}</span>
-                </div>
+                {PORTFOLIO.profile.availability.active && (
+                  <div className="mt-3 flex items-center gap-2 text-sm font-medium text-tier-live-tint-ink">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full bg-tier-live-dot"
+                      aria-hidden="true"
+                    />
+                    <span>{PORTFOLIO.profile.availability.label}</span>
+                  </div>
+                )}
               </div>
 
               <div className="rounded-2xl border border-border-subtle bg-canvas p-5">

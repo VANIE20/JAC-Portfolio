@@ -40,21 +40,6 @@ export function ProjectLogoMark({
           />
           <circle cx="19" cy="6" r="2" fill="var(--tier-live-dot)" />
         </svg>
-      ) : projectId === 'terrain-lab' ? (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-          <path
-            d="M3 18 9.2 8.2l3.8 5.2 2.9-3.6L21 18H3Z"
-            stroke="var(--tier-flagship-text)"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M6.5 18 11 11.5l3.5 6.5"
-            stroke="var(--tier-featured-tint-ink)"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-        </svg>
       ) : projectId === 'perf-diagnostics-monitor' ? (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
           <rect
@@ -236,64 +221,6 @@ export function ProjectVisualCover({
               <rect x="478" y="116" width="46" height="6" rx="3" fill="var(--tier-flagship-text)" />
               <rect x="478" y="130" width="88" height="10" rx="5" fill="var(--text-primary)" fillOpacity="0.9" />
               <rect x="478" y="146" width="56" height="6" rx="3" fill="var(--tier-live-dot)" />
-            </svg>
-          ) : projectId === 'terrain-lab' ? (
-            <svg
-              viewBox="0 0 480 270"
-              className="relative h-full w-full"
-              fill="none"
-              preserveAspectRatio="xMidYMid slice"
-            >
-              <defs>
-                <radialGradient id="terrGlow" cx="50%" cy="48%" r="52%">
-                  <stop offset="0%" stopColor="var(--tier-flagship-bg)" stopOpacity="0.2" />
-                  <stop offset="100%" stopColor="var(--bg-canvas)" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="480" height="270" fill="url(#terrGlow)" />
-              {/* Isometric procedural terrain wireframe */}
-              <path
-                d="M70 185 150 135 230 165 310 105 410 160"
-                stroke="var(--tier-flagship-text)"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M90 155 168 96 245 128 326 76 392 128"
-                stroke="var(--tier-featured-tint-ink)"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M112 212 186 168 258 192 342 142 420 186"
-                stroke="var(--border-hover)"
-                strokeWidth="1.3"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M150 135 168 96 186 168M230 165 245 128 258 192M310 105 326 76 342 142"
-                stroke="var(--border-hover)"
-                strokeWidth="1.1"
-                strokeDasharray="3 3"
-              />
-              {/* Elevation block base */}
-              <path
-                d="M70 185v26l188 32 162-57v-26"
-                stroke="var(--border-subtle)"
-                strokeWidth="1.4"
-              />
-              {/* Floating formula chip */}
-              <rect x="292" y="24" width="154" height="30" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-              <circle cx="308" cy="39" r="3.5" fill="var(--tier-live-dot)" />
-              <text
-                x="320"
-                y="43"
-                fill="var(--text-secondary)"
-                fontSize="11"
-                fontFamily="monospace"
-              >
-                y = sin(x) * noise
-              </text>
             </svg>
           ) : projectId === 'perf-diagnostics-monitor' ? (
             <svg

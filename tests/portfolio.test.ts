@@ -66,6 +66,9 @@ test('v3 Studio-Minimalist stylesheets retire all legacy pastel-* tokens', () =>
 
 test('portfolio data preserves real projects, flagship uniqueness, and editable draft slots', () => {
   assert.equal(PORTFOLIO.profile.name, 'Jhuvanie');
+  assert.equal(PORTFOLIO.profile.heroLine1, 'FULL STACK');
+  assert.equal(PORTFOLIO.profile.heroLine2, 'DEVELOPER');
+  assert.equal(PORTFOLIO.profile.availability.active, false);
   assert.equal(
     PORTFOLIO.profile.institution,
     'University of Mindanao Digos City',
@@ -75,8 +78,18 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const shipped = PORTFOLIO.projects.filter((project) => !project.isPlaceholder);
   const placeholders = PORTFOLIO.projects.filter((project) => project.isPlaceholder);
 
-  assert.equal(shipped.length, 4);
+  assert.equal(shipped.length, 3);
   assert.equal(placeholders.length, 2);
+
+  const indexHtml = readFileSync(
+    new URL('../index.html', import.meta.url),
+    'utf8',
+  );
+  assert.doesNotMatch(
+    JSON.stringify(PORTFOLIO) + indexHtml,
+    /\b3D\b|terrain-lab|Terrain Lab/i,
+    'Portfolio data and index.html must not contain 3D tools or Terrain Lab copy',
+  );
 
   const flagships = PORTFOLIO.projects.filter(
     (project) => project.tier === 'flagship',
@@ -251,8 +264,8 @@ test('filterProjects hides placeholders in Preview Mode and yields empty state o
   const allDefault = filterProjects(PORTFOLIO.projects, 'All', false);
   const allPreview = filterProjects(PORTFOLIO.projects, 'All', true);
 
-  assert.equal(allDefault.length, 6);
-  assert.equal(allPreview.length, 4);
+  assert.equal(allDefault.length, 5);
+  assert.equal(allPreview.length, 3);
   assert.ok(allPreview.every((project) => !project.isPlaceholder));
 
   const draftsDefault = filterProjects(PORTFOLIO.projects, 'Drafts', false);
@@ -261,10 +274,10 @@ test('filterProjects hides placeholders in Preview Mode and yields empty state o
   assert.equal(draftsDefault.length, 2);
   assert.equal(draftsPreview.length, 0);
 
-  const graphics = filterProjects(PORTFOLIO.projects, '3D & Graphics', true);
+  const systems = filterProjects(PORTFOLIO.projects, 'Systems', true);
   assert.deepEqual(
-    graphics.map((project) => project.id),
-    ['terrain-lab'],
+    systems.map((project) => project.id),
+    ['perf-diagnostics-monitor'],
   );
 });
 

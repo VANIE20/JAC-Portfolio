@@ -23,11 +23,7 @@ export type ImportanceTier =
   | 'placeholder'
   | 'standard';
 
-export type ProjectCategory =
-  | 'Web Apps'
-  | '3D & Graphics'
-  | 'Systems'
-  | 'Drafts';
+export type ProjectCategory = 'Web Apps' | 'Systems' | 'Drafts';
 
 export type ProjectFilter = 'All' | ProjectCategory;
 
@@ -251,7 +247,6 @@ export const NAV_SECTIONS = [
 export const PROJECT_CATEGORIES: readonly ProjectFilter[] = [
   'All',
   'Web Apps',
-  '3D & Graphics',
   'Systems',
   'Drafts',
 ] as const;
@@ -349,13 +344,13 @@ export const PORTFOLIO: PortfolioData = {
   profile: {
     name: 'Jhuvanie',
     handle: '@jhuvanie',
-    roleTag: 'React & TS',
+    roleTag: 'Full-Stack',
     heroEyebrow: "HI, I'M JHUVANIE",
-    heroLine1: "I'M A REACT",
+    heroLine1: 'FULL STACK',
     heroLine2: 'DEVELOPER',
-    headline: 'Jhuvanie — React-first web apps, 3D tools & systems software.',
+    headline: 'Jhuvanie — Full-stack web apps & practical systems software.',
     subheadline:
-      'Student developer at University of Mindanao Digos City building fast React interfaces, 3D web tools, and practical systems software.',
+      'Student developer at University of Mindanao Digos City building fast full-stack web apps, clean React interfaces, and practical systems software.',
     institution: 'University of Mindanao Digos City',
     shortInstitution: 'UM Digos',
     location: 'Digos City, PH',
@@ -364,7 +359,7 @@ export const PORTFOLIO: PortfolioData = {
     avatarUrl: '/jhuvanie-portrait.png',
     avatarAlt: 'Studio portrait of Jhuvanie Cagampang',
     availability: {
-      active: true,
+      active: false,
       label: 'Open to internships & project collabs',
     },
     // EDIT: Replace with your real public contact email and set emailIsPlaceholder: false
@@ -372,7 +367,7 @@ export const PORTFOLIO: PortfolioData = {
     emailIsPlaceholder: true,
     factStrip: [
       { label: 'Institution', value: 'UM Digos' },
-      { label: 'Focus', value: 'React & Full-Stack' },
+      { label: 'Focus', value: 'Full-Stack & React' },
       { label: 'Location', value: 'Digos City, PH' },
     ],
     // EDIT: Update hrefs with your live GitHub, LinkedIn, and hosted Resume PDF URL
@@ -410,10 +405,10 @@ export const PORTFOLIO: PortfolioData = {
 
   about: {
     paragraphs: [
-      'I am Jhuvanie, a student developer at the University of Mindanao Digos City. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a tournament bracket platform for local organizers, a math-driven 3D terrain lab in the browser, or a hardware-safe Windows overlay.',
+      'I am Jhuvanie, a full-stack student developer at the University of Mindanao Digos City. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a tournament bracket platform for local organizers, a community sports portal for barangay spectators, or a hardware-safe Windows utility.',
       'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and barangay environments.',
     ],
-    focusPillars: ['React & TypeScript', 'Procedural 3D', 'Windows Systems'],
+    focusPillars: ['Full-Stack Web', 'React & TypeScript', 'Windows Systems'],
     // EDIT: Replace with your exact degree program, year level, or notable coursework
     courseworkNote:
       'Add your exact degree track, year standing, or key UM Digos coursework in src/data/portfolio.ts.',
@@ -823,27 +818,6 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Shared typed domain modules separate format rules, bracket seeding math, and versioned local persistence from presentation components so public and organizer views stay in sync.',
-      isPlaceholder: false,
-    },
-    {
-      id: 'terrain-lab',
-      title: 'Terrain Lab',
-      tagline:
-        'Browser-based procedural 3D terrain & height-expression workspace',
-      summary:
-        'Interactive 3D terrain laboratory built with React, TypeScript, Three.js, and Simplex Noise. Write custom mathematical height expressions, define reusable named functions with live parameters, inspect elevation/slope/mesh topology, and export/import JSON presets.',
-      category: '3D & Graphics',
-      tier: 'featured',
-      year: '2026',
-      role: 'Solo Developer',
-      stack: ['React', 'TypeScript', 'Three.js', 'Simplex Noise', 'Vite'],
-      highlights: [
-        'Evaluates custom mathematical height expressions with reusable named functions and live parameter sliders.',
-        'Provides smooth orbit/pan/zoom inspection across elevation shading, slope analysis, and wireframe mesh topology.',
-        'Includes resilient error rollback on invalid formulas plus portable JSON workspace export and import.',
-      ],
-      architectureNote:
-        'Separates expression parsing and parameter state from the Three.js geometry buffer pipeline, rolling back to the last valid heightfield whenever an edit fails validation.',
       isPlaceholder: false,
     },
     {
