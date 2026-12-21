@@ -22,3 +22,21 @@ Commit each coherent completed unit locally through that checkpoint command. Rev
 
 The helper saves recovery state before committing, verifies the commit hash, and then writes the record and short branch-specific handoff. If a note write fails, report the pending update. On the next work run inspect `start`, then use `recover` to finish a verified journal entry before making another commit. If the commit itself never happened, inspect the pending unit and use the installed skill's retry instructions. Before finishing, make sure the last handoff says what was completed, what was verified, what is uncommitted or blocked, and what the next chat should do first. Save checkpoints during longer tasks.
 <!-- obsidian-project-memory:end -->
+
+## Project Scope & Architecture
+
+- **Project:** Student developer portfolio for Jhuvanie (University of Mindanao Digos City).
+- **Stack:** Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React.
+- **Design Invariants:**
+  - Crisp black-and-white monochrome foundation with persisted Light and Dark themes (zero flash on initial load).
+  - Semantic bright accent colors reserved strictly for importance hierarchy (Flagship/Primary, Live/Available status, Featured/Highlight, Editable Placeholder indicator) with WCAG AA contrast in both themes.
+  - Snappy, non-sloppy GPU-accelerated Framer Motion animations respecting `prefers-reduced-motion`.
+  - All editable student details, projects, skills, education, and links live in `src/data/portfolio.ts` for easy future updates.
+  - Zero secrets, private notes, or unverified personal data committed to Git.
+
+## Verification Gates
+
+- `npm run typecheck` (TypeScript `tsc --noEmit`)
+- `npm run build` (production Vite bundle)
+- Browser verification of light/dark theme toggle, responsive layouts (desktop + mobile), interactive filters, project detail modal, command palette (`Ctrl+K`), keyboard focus, and zero console errors.
+

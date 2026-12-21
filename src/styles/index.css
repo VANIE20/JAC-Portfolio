@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+
+  --color-tier-flagship-bg: var(--tier-flagship-bg);
+  --color-tier-flagship-ink: var(--tier-flagship-ink);
+  --color-tier-flagship-text: var(--tier-flagship-text);
+  --color-tier-flagship-tint: var(--tier-flagship-tint);
+  --color-tier-flagship-tint-ink: var(--tier-flagship-tint-ink);
+
+  --color-tier-live-dot: var(--tier-live-dot);
+  --color-tier-live-tint: var(--tier-live-tint);
+  --color-tier-live-tint-ink: var(--tier-live-tint-ink);
+
+  --color-tier-featured-tint: var(--tier-featured-tint);
+  --color-tier-featured-tint-ink: var(--tier-featured-tint-ink);
+
+  --color-tier-placeholder-border: var(--tier-placeholder-border);
+  --color-tier-placeholder-tint: var(--tier-placeholder-tint);
+  --color-tier-placeholder-tint-ink: var(--tier-placeholder-tint-ink);
+
+  --color-tier-error-tint: var(--tier-error-tint);
+  --color-tier-error-ink: var(--tier-error-ink);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

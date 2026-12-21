@@ -1,0 +1,182 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Monochrome Foundation */
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F2F2;
+  --border-subtle: #E4E4E7;
+  --border-strong: #18181B;
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #5E5E66;
+  --text-inverse: #FAFAFA;
+  --link-visited: #3F3F46;
+
+  /* Semantic Bright Importance Tiers (STRICTLY functional, never decorative) */
+  /* Tier 1: Flagship Project / Primary CTA / Focus Ring */
+  --tier-flagship-bg: #1D4ED8;
+  --tier-flagship-ink: #FFFFFF;
+  --tier-flagship-text: #1D4ED8;
+  --tier-flagship-tint: #EFF6FF;
+  --tier-flagship-tint-ink: #1E40AF;
+
+  /* Tier 2: Live / Available / Open to Opportunities */
+  --tier-live-dot: #059669;
+  --tier-live-tint: #ECFDF5;
+  --tier-live-tint-ink: #047857;
+
+  /* Tier 3: Featured / Technical Highlight (Signal Vermilion) */
+  --tier-featured-tint: #FFF7ED;
+  --tier-featured-tint-ink: #B43C0A;
+
+  /* Tier 4: Editable Placeholder / Draft Slot (Hidden in Preview Mode) */
+  --tier-placeholder-border: #D97706;
+  --tier-placeholder-tint: #FFFBEB;
+  --tier-placeholder-tint-ink: #92400E;
+
+  /* Validation / Error */
+  --tier-error-tint: #FEF2F2;
+  --tier-error-ink: #B91C1C;
+
+  /* Interactive & Browser Surface Tokens */
+  --focus-ring: #1D4ED8;
+  --spotlight-rgb: 24, 24, 27;
+  --spotlight-alpha: 0.05;
+  --selection-bg: #1D4ED8;
+  --selection-ink: #FFFFFF;
+  --shadow-modal: 0 20px 50px -12px rgba(9, 9, 11, 0.18);
+  --header-bg: rgba(250, 250, 250, 0.85);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Monochrome Foundation */
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-subtle: #1B1B1F;
+  --border-subtle: #27272A;
+  --border-strong: #FAFAFA;
+
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #909099;
+  --text-inverse: #09090B;
+  --link-visited: #D4D4D8;
+
+  /* Tier 1: Flagship Project / Primary CTA / Focus Ring */
+  --tier-flagship-bg: #60A5FA;
+  --tier-flagship-ink: #09090B;
+  --tier-flagship-text: #60A5FA;
+  --tier-flagship-tint: #0F1F3D;
+  --tier-flagship-tint-ink: #93C5FD;
+
+  /* Tier 2: Live / Available / Open to Opportunities */
+  --tier-live-dot: #10B981;
+  --tier-live-tint: #052E1F;
+  --tier-live-tint-ink: #34D399;
+
+  /* Tier 3: Featured / Technical Highlight */
+  --tier-featured-tint: #2C1608;
+  --tier-featured-tint-ink: #FB923C;
+
+  /* Tier 4: Editable Placeholder / Draft Slot */
+  --tier-placeholder-border: #D97706;
+  --tier-placeholder-tint: #291D06;
+  --tier-placeholder-tint-ink: #FBBF24;
+
+  /* Validation / Error */
+  --tier-error-tint: #2A0E0E;
+  --tier-error-ink: #F87171;
+
+  /* Interactive & Browser Surface Tokens */
+  --focus-ring: #60A5FA;
+  --spotlight-rgb: 250, 250, 250;
+  --spotlight-alpha: 0.06;
+  --selection-bg: #60A5FA;
+  --selection-ink: #09090B;
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.72);
+  --header-bg: rgba(9, 9, 11, 0.85);
+}
+
+/* Themed Browser Surfaces */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--border-subtle) transparent;
+  scrollbar-width: thin;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  caret-color: var(--tier-flagship-text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a.editorial-link:visited {
+  color: var(--link-visited);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Pure CSS Pointer-Fine Hover Spotlight */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--spotlight-rgb), var(--spotlight-alpha)),
+    transparent 70%
+  );
+  transition: opacity 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+/* Horizontal mobile tabs helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
