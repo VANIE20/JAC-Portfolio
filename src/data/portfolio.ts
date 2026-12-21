@@ -122,6 +122,7 @@ export interface AchievementItem {
   detail: string;
   awards?: string[];
   bullets?: string[];
+  languages?: ProjectLanguageStat[];
   imageUrl?: string;
   imagePosition?: 'top' | 'center';
   gallery?: AchievementPhoto[];
@@ -162,6 +163,7 @@ export interface ContributionItem {
   venue?: string;
   summary: string;
   bullets?: string[];
+  languages?: ProjectLanguageStat[];
   logoUrl?: string;
   gallery?: AchievementPhoto[];
   href?: string;
@@ -854,12 +856,21 @@ export const PORTFOLIO: PortfolioData = {
     {
       id: 'contrib-windhalos',
       title: 'Windhalos — Procedural Villages, Dynamic Weather & Sky Dev-Tool',
-      target: 'xFliozkies/Windhalos · Godot 4.8',
+      target: 'Windhalos · Godot 4.8',
       category: 'Game Dev',
       year: '2026',
       venue: 'Collaborative Open-World Exploration Game (GDScript & Shaders)',
       summary:
         'Core contributor to Windhalos across two major systems—the highlands-2 procedural Highland Villages & Settlements generator and the dynamic weather, custom sky/rain/water shaders, and host-only Sky & Weather dev-tool (F8). Click to inspect all 10 screenshots and engineering details.',
+      languages: [
+        { name: 'GDScript', percentage: 80.8, color: '#355570' },
+        { name: 'Shell', percentage: 5.1, color: '#89E051' },
+        { name: 'Python', percentage: 4.6, color: '#3572A5' },
+        { name: 'GDShader', percentage: 4.6, color: '#478CBF' },
+        { name: 'JavaScript', percentage: 4.1, color: '#F1E05A' },
+        { name: 'PowerShell', percentage: 0.4, color: '#1E56A0' },
+        { name: 'Other', percentage: 0.4, color: '#A1A1AA' },
+      ],
       bullets: [
         'Procedural Highland Villages (highlands-2): Built deterministic settlement generation (settlements.gd, villages.gd) on a 576 m macro-grid with O(1) C1-continuous pad grading, road painting, and vegetation clearing across 48 m chunk boundaries.',
         'Modular Village Kit & Local Roles: Authored game/villages/kit.gd and village.gdshader for awakenable Bell Pavilions, walkable porches, hilltop lookouts, timber footbridges over water and ravines, dusk-fading lanterns, farmer cottages beside slope-bounded wheat fields (with fences, tied sheaves & scarecrows), shoreline fishing docks, and market stalls.',
@@ -930,7 +941,6 @@ export const PORTFOLIO: PortfolioData = {
             'Dynamic Day-Night Cycle — daytime lakeside garden and red maple canopy',
         },
       ],
-      href: 'https://github.com/xFliozkies/Windhalos',
       isPlaceholder: false,
     },
     {

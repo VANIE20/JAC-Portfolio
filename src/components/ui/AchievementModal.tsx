@@ -314,6 +314,56 @@ export function AchievementModal({
                 </div>
               )}
 
+              {achievement.languages && achievement.languages.length > 0 && (
+                <div className="space-y-2.5 rounded-xl border border-border-subtle bg-canvas p-4">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                    Languages
+                  </span>
+                  <div
+                    className="flex h-2.5 w-full overflow-hidden rounded-full bg-subtle"
+                    role="img"
+                    aria-label={achievement.languages
+                      .map((lang) => `${lang.name} ${lang.percentage}%`)
+                      .join(', ')}
+                  >
+                    {achievement.languages.map((lang, langIdx) => (
+                      <span
+                        key={lang.name}
+                        title={`${lang.name} ${lang.percentage}%`}
+                        style={{
+                          width: `${lang.percentage}%`,
+                          minWidth: lang.percentage > 0 ? '5px' : undefined,
+                          backgroundColor: lang.color,
+                        }}
+                        className={
+                          langIdx > 0 ? 'border-l border-canvas' : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                  <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {achievement.languages.map((lang) => (
+                      <li
+                        key={lang.name}
+                        className="inline-flex items-center gap-1.5 text-sm"
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{ backgroundColor: lang.color }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        />
+                        <span className="font-semibold text-text-primary">
+                          {lang.name}
+                        </span>
+                        <span className="font-mono text-xs tabular-nums text-text-muted">
+                          {lang.percentage}%
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {achievement.bullets && achievement.bullets.length > 0 && (
                 <ul className="space-y-2 text-justify text-[0.9375rem] leading-[1.65] hyphens-auto text-text-secondary">
                   {achievement.bullets.map((bullet) => (

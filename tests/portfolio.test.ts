@@ -319,7 +319,19 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(windhalos.year, '2026');
   assert.equal(windhalos.gallery?.length, 10);
   assert.ok((windhalos.bullets?.length ?? 0) >= 6);
-  assert.equal(windhalos.href, 'https://github.com/xFliozkies/Windhalos');
+  assert.equal(windhalos.href, undefined, 'Windhalos repo link removed per owner preference');
+  assert.deepEqual(
+    windhalos.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['GDScript', 80.8],
+      ['Shell', 5.1],
+      ['Python', 4.6],
+      ['GDShader', 4.6],
+      ['JavaScript', 4.1],
+      ['PowerShell', 0.4],
+      ['Other', 0.4],
+    ],
+  );
 
   const matanao = PORTFOLIO.contributions.find(
     (item) => item.id === 'contrib-mutya-ng-matanao-2023',

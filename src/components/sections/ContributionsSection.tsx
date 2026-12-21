@@ -33,6 +33,7 @@ function toGalleryShowcase(item: ContributionItem): AchievementItem {
     badge: `${item.category} · ${item.year}`,
     detail: item.summary,
     bullets: item.bullets,
+    languages: item.languages,
     gallery: item.gallery,
     isPlaceholder: item.isPlaceholder,
   };
@@ -177,6 +178,59 @@ export function ContributionsSection({
                                 </button>
                               );
                             })}
+                          </div>
+                        )}
+
+                        {item.languages && item.languages.length > 0 && (
+                          <div
+                            className="max-w-xl space-y-2 pt-2.5"
+                            aria-label={`${item.title} languages breakdown`}
+                          >
+                            <div
+                              className="flex h-2 w-full overflow-hidden rounded-full bg-subtle"
+                              role="img"
+                              aria-label={item.languages
+                                .map((lang) => `${lang.name} ${lang.percentage}%`)
+                                .join(', ')}
+                            >
+                              {item.languages.map((lang, langIdx) => (
+                                <span
+                                  key={lang.name}
+                                  title={`${lang.name} ${lang.percentage}%`}
+                                  style={{
+                                    width: `${lang.percentage}%`,
+                                    minWidth:
+                                      lang.percentage > 0 ? '4px' : undefined,
+                                    backgroundColor: lang.color,
+                                  }}
+                                  className={
+                                    langIdx > 0
+                                      ? 'border-l border-surface'
+                                      : undefined
+                                  }
+                                />
+                              ))}
+                            </div>
+                            <ul className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                              {item.languages.map((lang) => (
+                                <li
+                                  key={lang.name}
+                                  className="inline-flex items-center gap-1.5 text-[12px]"
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    style={{ backgroundColor: lang.color }}
+                                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                  />
+                                  <span className="font-medium text-text-primary">
+                                    {lang.name}
+                                  </span>
+                                  <span className="font-mono tabular-nums text-text-muted">
+                                    {lang.percentage}%
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         )}
                       </div>
