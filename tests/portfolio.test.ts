@@ -652,6 +652,16 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
     'ProfilePortrait radial spotlight should use closest-side for seamless falloff',
   );
 
+  const personalInfoSource = readFileSync(
+    new URL('../src/components/ui/PersonalInfoModal.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.doesNotMatch(
+    personalInfoSource,
+    /birthdate\.label|Age &amp; Birthday/,
+    'PersonalInfoModal must display age without exposing the exact birthday date',
+  );
+
   // Bespoke visual artwork & logo marks integrated across Projects, Certifications & Achievements; ContributionLogo stays removed
   assert.match(projectCardSource, /<ProjectVisualCover/, 'ProjectCard must render ProjectVisualCover');
   assert.doesNotMatch(contribSource, /<ContributionLogo/, 'ContributionsSection must keep ContributionLogo boxes removed');

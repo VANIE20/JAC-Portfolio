@@ -168,10 +168,20 @@ export function ContactSection({
                 {!hidePlaceholderEmail && (
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={gmailComposeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                      >
+                        <span>Open Gmail</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+
                       <button
                         type="button"
                         onClick={onCopyEmail}
-                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
                       >
                         <AnimatePresence mode="wait" initial={false}>
                           {copyStatus === 'copied' ? (
@@ -184,7 +194,7 @@ export function ContactSection({
                                 duration: DURATIONS.micro,
                                 ease: EASE_CRISP,
                               }}
-                              className="inline-flex items-center gap-2"
+                              className="inline-flex items-center gap-2 text-tier-live-tint-ink"
                             >
                               <Check className="h-4 w-4" aria-hidden="true" />
                               <span>Copied!</span>
@@ -201,30 +211,12 @@ export function ContactSection({
                               }}
                               className="inline-flex items-center gap-2"
                             >
-                              <Copy className="h-4 w-4" aria-hidden="true" />
+                              <Copy className="h-4 w-4 text-text-muted" aria-hidden="true" />
                               <span>Copy Email</span>
                             </motion.span>
                           )}
                         </AnimatePresence>
                       </button>
-
-                      <a
-                        href={gmailComposeUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
-                      >
-                        <span>Open Gmail</span>
-                        <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
-                      </a>
-
-                      <a
-                        href={`mailto:${PORTFOLIO.profile.email}`}
-                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
-                      >
-                        <span>Mail App</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
-                      </a>
                     </div>
 
                     {copyStatus === 'error' && (

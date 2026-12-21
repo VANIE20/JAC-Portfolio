@@ -27,6 +27,7 @@ import {
   heroItemVariants,
 } from '../../lib/motion';
 import { ProfilePortrait } from '../ui/ProfilePortrait';
+import { SocialIcon } from '../ui/SocialIcon';
 
 interface HeroSectionProps {
   previewMode: boolean;
@@ -124,6 +125,9 @@ export function HeroSection({
 
   const hidePlaceholderEmail =
     previewMode && PORTFOLIO.profile.emailIsPlaceholder;
+  const visibleSocials = previewMode
+    ? PORTFOLIO.profile.socials.filter((social) => !social.isPlaceholder)
+    : PORTFOLIO.profile.socials;
 
   const currentSpecialty =
     SPECIALTY_ROTATION[specialtyIdx] ?? SPECIALTY_ROTATION[0];
@@ -170,7 +174,7 @@ export function HeroSection({
         >
           <motion.div
             style={shouldReduceMotion ? undefined : { y: copyParallaxY }}
-            className="space-y-6 pb-2 md:col-span-7 md:py-8 lg:py-10"
+            className="space-y-5 pb-2 md:col-span-7 md:py-7 lg:py-9"
           >
             {PORTFOLIO.profile.availability.active && (
               <motion.div variants={heroItemVariants}>
@@ -402,7 +406,7 @@ export function HeroSection({
 
             <motion.dl
               variants={heroItemVariants}
-              className="mt-10 grid grid-cols-3 gap-3 border-t border-border-subtle pt-5 sm:gap-4"
+              className="mt-7 grid grid-cols-3 gap-3 border-t border-border-subtle pt-4 sm:gap-4"
             >
               {PORTFOLIO.profile.factStrip.map((fact, idx) => (
                 <div
@@ -427,6 +431,35 @@ export function HeroSection({
                 </div>
               ))}
             </motion.dl>
+
+            {visibleSocials.length > 0 && (
+              <motion.div
+                variants={heroItemVariants}
+                className="flex flex-wrap items-center gap-2.5 pt-0.5"
+              >
+                <span className="mr-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-text-muted">
+                  Social &amp; Channels
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {visibleSocials.map((social) => {
+                    const isExternal = social.href.startsWith('http');
+                    return (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noreferrer' : undefined}
+                        aria-label={`${social.label}: ${social.handle}`}
+                        title={`${social.label} — ${social.handle}`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-surface/85 text-text-secondary backdrop-blur-sm transition-colors hover:border-tier-flagship-border hover:bg-tier-flagship-tint hover:text-tier-flagship-tint-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                      >
+                        <SocialIcon id={social.id} className="h-4 w-4" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
           </motion.div>
 
           <motion.div

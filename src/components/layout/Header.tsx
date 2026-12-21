@@ -67,6 +67,25 @@ export function Header({
         >
           {NAV_SECTIONS.map((section) => {
             const isActive = activeSection === section.id;
+            const isContacts = section.id === 'contacts';
+
+            if (isContacts) {
+              return (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.01em] transition-colors ${
+                    isActive
+                      ? 'border-tier-flagship-bg bg-tier-flagship-bg text-tier-flagship-ink shadow-card'
+                      : 'border-tier-flagship-border bg-tier-flagship-tint text-tier-flagship-tint-ink hover:border-tier-flagship-bg hover:bg-tier-flagship-bg hover:text-tier-flagship-ink'
+                  }`}
+                >
+                  <span>{section.label}</span>
+                </a>
+              );
+            }
+
             return (
               <a
                 key={section.id}
@@ -196,6 +215,7 @@ export function Header({
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_SECTIONS.map((section) => {
                 const isActive = activeSection === section.id;
+                const isContacts = section.id === 'contacts';
                 return (
                   <a
                     key={section.id}
@@ -203,13 +223,17 @@ export function Header({
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-base font-medium transition-colors ${
-                      isActive
-                        ? 'bg-subtle font-semibold text-text-primary'
-                        : 'text-text-secondary hover:bg-subtle/70 hover:text-text-primary'
+                      isContacts
+                        ? isActive
+                          ? 'bg-tier-flagship-bg font-semibold text-tier-flagship-ink'
+                          : 'border border-tier-flagship-border/60 bg-tier-flagship-tint font-semibold text-tier-flagship-tint-ink'
+                        : isActive
+                          ? 'bg-subtle font-semibold text-text-primary'
+                          : 'text-text-secondary hover:bg-subtle/70 hover:text-text-primary'
                     }`}
                   >
                     <span>{section.label}</span>
-                    {isActive && (
+                    {isActive && !isContacts && (
                       <span
                         aria-hidden="true"
                         className="h-2 w-2 rounded-full bg-tier-flagship-text"
