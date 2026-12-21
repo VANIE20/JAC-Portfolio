@@ -199,6 +199,18 @@ export function ExperienceSection({
                             <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
                               {item.organization}
                             </p>
+
+                            {item.badge && (
+                              <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2.5 py-0.5 text-tier-featured-tint-ink">
+                                <Award
+                                  className="h-3.5 w-3.5 shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span className="font-mono text-[11px] font-semibold">
+                                  {item.badge}
+                                </span>
+                              </div>
+                            )}
                           </div>
                         </div>
 
@@ -213,6 +225,76 @@ export function ExperienceSection({
                             </li>
                           ))}
                         </ul>
+
+                        {item.gallery && item.gallery.length > 0 && (
+                          <div className="mt-5 space-y-3 border-t border-border-subtle pt-4">
+                            <div className="grid grid-cols-5 gap-2">
+                              {item.gallery.map((photo, photoIdx) => (
+                                <button
+                                  key={photo.src}
+                                  type="button"
+                                  onClick={(event) =>
+                                    onSelectAchievement?.(
+                                      {
+                                        id: item.id,
+                                        title: item.role,
+                                        issuer: item.organization,
+                                        year: item.period,
+                                        date: item.period,
+                                        venue: item.location,
+                                        badge: item.badge ?? item.period,
+                                        detail: '',
+                                        bullets: item.bullets,
+                                        gallery: item.gallery,
+                                        isPlaceholder: item.isPlaceholder,
+                                      },
+                                      photoIdx,
+                                      event.currentTarget,
+                                    )
+                                  }
+                                  aria-label={`Inspect ${item.role} photo ${photoIdx + 1}: ${photo.caption}`}
+                                  className="aspect-[4/3] overflow-hidden rounded-lg border border-border-subtle bg-canvas transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                                >
+                                  <img
+                                    src={photo.src}
+                                    alt=""
+                                    aria-hidden="true"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover object-center"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={(event) =>
+                                onSelectAchievement?.(
+                                  {
+                                    id: item.id,
+                                    title: item.role,
+                                    issuer: item.organization,
+                                    year: item.period,
+                                    date: item.period,
+                                    venue: item.location,
+                                    badge: item.badge ?? item.period,
+                                    detail: '',
+                                    bullets: item.bullets,
+                                    gallery: item.gallery,
+                                    isPlaceholder: item.isPlaceholder,
+                                  },
+                                  0,
+                                  event.currentTarget,
+                                )
+                              }
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                            >
+                              <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>View OJT Photos ({item.gallery.length})</span>
+                            </button>
+                          </div>
+                        )}
 
                         {item.isPlaceholder && (
                           <div className="mt-4">
@@ -292,7 +374,9 @@ export function ExperienceSection({
                             />
                           )}
 
-                          {hasGallery && achievement.gallery && (
+                          {hasGallery &&
+                            achievement.gallery &&
+                            achievement.gallery.length > 1 && (
                             <div className="mb-3 grid grid-cols-5 gap-1.5">
                               {achievement.gallery.map((photo, photoIdx) => (
                                 <button
@@ -396,7 +480,11 @@ export function ExperienceSection({
                               className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
                             >
                               <Images className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Open Photo Gallery ({achievement.gallery?.length})</span>
+                              <span>
+                                {(achievement.gallery?.length ?? 0) > 1
+                                  ? `Open Photo Gallery (${achievement.gallery?.length})`
+                                  : 'Inspect Full Photo'}
+                              </span>
                             </button>
                           )}
                         </motion.li>

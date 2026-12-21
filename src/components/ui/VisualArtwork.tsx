@@ -692,6 +692,30 @@ export function OrganizationLogo({
     );
   }
 
+  if (id.includes('dasureco')) {
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tier-featured-border/50 bg-tier-featured-tint text-tier-featured-tint-ink"
+      >
+        <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
+          <circle
+            cx="14"
+            cy="14"
+            r="9"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeDasharray="3.2 2.2"
+          />
+          <path
+            d="M15.4 6.8 9.8 14.7h4l-1.2 6.5 5.6-7.9h-4l1.2-6.5Z"
+            fill="currentColor"
+          />
+        </svg>
+      </span>
+    );
+  }
+
   const initials = organization
     .split(/\s+/)
     .filter((w) => /^[A-Za-z]/.test(w))

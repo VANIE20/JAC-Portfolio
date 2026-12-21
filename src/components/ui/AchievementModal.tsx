@@ -281,9 +281,25 @@ export function AchievementModal({
 
             {/* Story & Credits */}
             <div className="mt-5 space-y-4">
-              <p className="text-[0.9375rem] leading-[1.7] text-text-secondary">
-                {achievement.detail}
-              </p>
+              {achievement.detail && (
+                <p className="text-[0.9375rem] leading-[1.7] text-text-secondary">
+                  {achievement.detail}
+                </p>
+              )}
+
+              {achievement.bullets && achievement.bullets.length > 0 && (
+                <ul className="space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
+                  {achievement.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-tier-flagship-bg"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {(achievement.team || achievement.coach) && (
                 <div className="grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-canvas p-4 sm:grid-cols-2">

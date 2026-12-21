@@ -141,11 +141,20 @@ test('techStack contains 35 items (including DB/Cloud & Orca/AI LLMs, excluding 
   }
 });
 
-test('achievements and certifications include verified credentials while placeholder sections remain clean (zero SEFMAS)', () => {
+test('experience, achievements, and certifications include verified entries while placeholder sections remain clean (zero SEFMAS)', () => {
   assert.ok(PORTFOLIO.experience.length >= 3);
   assert.ok(PORTFOLIO.achievements.length >= 3);
   assert.ok(PORTFOLIO.certifications.length >= 4);
   assert.ok(PORTFOLIO.contributions.length >= 4);
+
+  const dasureco = PORTFOLIO.experience.find(
+    (item) => item.id === 'exp-dasureco-ojt',
+  );
+  assert.ok(dasureco, 'DASURECO OJT experience entry must exist');
+  assert.equal(dasureco.isPlaceholder, false);
+  assert.match(dasureco.organization, /DASURECO/i);
+  assert.equal(dasureco.gallery?.length, 5);
+  assert.match(dasureco.badge ?? '', /Best in Immersion/i);
 
   const olympiad = PORTFOLIO.achievements.find(
     (item) => item.id === 'ach-it-olympiad-2026',
@@ -158,6 +167,16 @@ test('achievements and certifications include verified credentials while placeho
   assert.ok(olympiad.team?.includes('Andrei Rafael Cataluña'));
   assert.ok(olympiad.team?.includes('Jireh Bernales'));
   assert.equal(olympiad.coach, 'John Raven Manulat');
+
+  const bestImmersion = PORTFOLIO.achievements.find(
+    (item) => item.id === 'ach-best-in-immersion-ict-css',
+  );
+  assert.ok(bestImmersion, 'Best in Immersion ICT/CSS achievement must exist');
+  assert.equal(bestImmersion.isPlaceholder, false);
+  assert.equal(
+    bestImmersion.imageUrl,
+    '/achievements/best-in-immersion-ict-css.jpg',
+  );
 
   const aiCert = PORTFOLIO.certifications.find(
     (item) => item.id === 'cert-ched-ai-literacy-2026',
@@ -182,7 +201,6 @@ test('achievements and certifications include verified credentials while placeho
   assert.equal(tesdaCert.badgeImage, '/certifications/tesda-logo.svg');
   assert.equal(tesdaCert.referencePhotos?.length, 2);
 
-  assert.ok(PORTFOLIO.experience.every((item) => item.isPlaceholder));
   assert.ok(PORTFOLIO.contributions.every((item) => item.isPlaceholder));
 
   const serialized = JSON.stringify({

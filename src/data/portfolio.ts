@@ -92,8 +92,10 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   location: string;
+  badge?: string;
   bullets: string[];
   logoUrl?: string;
+  gallery?: AchievementPhoto[];
   isPlaceholder: boolean;
 }
 
@@ -112,6 +114,7 @@ export interface AchievementItem {
   venue?: string;
   badge?: string;
   detail: string;
+  bullets?: string[];
   imageUrl?: string;
   gallery?: AchievementPhoto[];
   team?: string[];
@@ -461,6 +464,50 @@ export const PORTFOLIO: PortfolioData = {
 
   experience: [
     {
+      id: 'exp-dasureco-ojt',
+      role: 'ICT Support Intern — Work Immersion (OJT)',
+      organization:
+        'DASURECO · Davao del Sur Electric Cooperative, Inc. (ICT Section)',
+      // EDIT: Add your exact immersion dates (e.g. 'Mar – Apr 2024') whenever ready.
+      period: 'Work Immersion · OJT',
+      location: 'Digos City, Davao del Sur',
+      badge: 'Best in Immersion · ICT/CSS',
+      bullets: [
+        'Diagnosed and serviced office desktop workstations inside the ICT Section, covering hardware disassembly, drive/motherboard checks, and BIOS boot troubleshooting.',
+        'Configured enterprise networking hardware including Ubiquiti UniFi wireless access points, PoE injectors, fiber media converters, and 24-port TP-Link Ethernet switches.',
+        'Executed structured LAN cabling—overhead UTP cable routing, RJ45 crimping and continuity testing, and Dell desktop setup across cooperative offices.',
+        'Awarded the DepEd Best in Immersion (ICT/CSS) medal for strong hands-on technical performance and reliability.',
+      ],
+      gallery: [
+        {
+          src: '/experience/dasureco-ojt/01-dasureco-lobby.jpg',
+          alt: 'Work immersion team at the DASURECO main lobby in Digos City',
+          caption: 'Work immersion team at DASURECO — Davao del Sur Electric Cooperative, Inc.',
+        },
+        {
+          src: '/experience/dasureco-ojt/02-pc-diagnostics.jpg',
+          alt: 'Troubleshooting an open desktop workstation and BIOS boot diagnostics',
+          caption: 'Hands-on PC hardware disassembly and BIOS boot diagnostics',
+        },
+        {
+          src: '/experience/dasureco-ojt/03-ict-section-switch.jpg',
+          alt: 'Configuring Dell OptiPlex workstations and a 24-port TP-Link switch inside the DASURECO ICT Section',
+          caption: 'ICT Section — Dell workstation deployment & 24-port TP-Link switch setup',
+        },
+        {
+          src: '/experience/dasureco-ojt/04-overhead-cabling.jpg',
+          alt: 'Routing overhead Ethernet cabling to a wall-mounted network switch and access point',
+          caption: 'Overhead LAN cabling and wall-mounted network infrastructure setup',
+        },
+        {
+          src: '/experience/dasureco-ojt/05-unifi-poe-bench.png',
+          alt: 'Workbench setup with Ubiquiti UniFi access point, PoE injector, fiber media converter, crimper, and LAN tester',
+          caption: 'Ubiquiti UniFi AP, PoE injector, fiber media converter & RJ45 crimping/testing bench',
+        },
+      ],
+      isPlaceholder: false,
+    },
+    {
       id: 'exp-slot-intern',
       role: 'Software Engineering Intern (Editable Slot)',
       organization: 'Company or Engineering Team Name',
@@ -481,18 +528,6 @@ export const PORTFOLIO: PortfolioData = {
       bullets: [
         'Document campus events, developer workshops, or student software initiatives you helped organize.',
         'Highlight peer code reviews, UI architecture work, or community collaboration.',
-      ],
-      isPlaceholder: true,
-    },
-    {
-      id: 'exp-slot-freelance',
-      role: 'Independent Web Builder (Editable Slot)',
-      organization: 'Local Community & Client Projects',
-      period: '2025 — Present',
-      location: 'Digos City, PH',
-      bullets: [
-        'Summarize freelance or volunteer web builds delivered for local organizations or small teams.',
-        'Flip isPlaceholder to false in src/data/portfolio.ts once real details are filled in.',
       ],
       isPlaceholder: true,
     },
@@ -542,21 +577,32 @@ export const PORTFOLIO: PortfolioData = {
       isPlaceholder: false,
     },
     {
+      id: 'ach-best-in-immersion-ict-css',
+      title: 'Best in Immersion — ICT / CSS',
+      issuer: 'Kagawaran ng Edukasyon (DepEd) · Senior High School',
+      year: 'Medal',
+      venue: 'DASURECO — ICT Section',
+      badge: 'Best in Immersion · ICT/CSS',
+      imageUrl: '/achievements/best-in-immersion-ict-css.jpg',
+      gallery: [
+        {
+          src: '/achievements/best-in-immersion-ict-css.jpg',
+          alt: 'Department of Education gold medal engraved Best in Immersion ICT/CSS',
+          caption:
+            'DepEd Gold Medal — Best in Immersion (ICT / Computer Systems Servicing)',
+        },
+      ],
+      detail:
+        'Awarded the Department of Education (DepEd) Best in Immersion medal in ICT / Computer Systems Servicing (CSS) for outstanding hands-on technical performance during work immersion with the DASURECO ICT Section.',
+      isPlaceholder: false,
+    },
+    {
       id: 'ach-slot-dean',
       title: "Dean's List / Academic Distinction (Editable Slot)",
       issuer: 'University of Mindanao Digos City',
       year: '2026',
       detail:
         'Replace with your verified semester honor, GPA standing, or academic scholarship.',
-      isPlaceholder: true,
-    },
-    {
-      id: 'ach-slot-campus',
-      title: 'Campus Technical Recognition (Editable Slot)',
-      issuer: 'UM Digos Computing Department',
-      year: '2025',
-      detail:
-        'Document best capstone defense, lab project award, or student leadership recognition.',
       isPlaceholder: true,
     },
   ],
