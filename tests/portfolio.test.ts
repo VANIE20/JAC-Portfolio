@@ -95,13 +95,13 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   }
 });
 
-test('techStack contains 32 items (including Orca & AI LLMs) with React primary first and all 5 categories populated', () => {
-  assert.equal(PORTFOLIO.techStack.length, 32);
+test('techStack contains 37 items (including DB/Cloud & Orca/AI LLMs) with React primary first and all 5 categories populated', () => {
+  assert.equal(PORTFOLIO.techStack.length, 37);
   assert.equal(PORTFOLIO.techStack[0]?.id, 'react');
   assert.equal(PORTFOLIO.techStack[0]?.primary, true);
 
   const uniqueIds = new Set(PORTFOLIO.techStack.map((item) => item.id));
-  assert.equal(uniqueIds.size, 32, 'All 32 techStack IDs must be unique');
+  assert.equal(uniqueIds.size, 37, 'All 37 techStack IDs must be unique');
 
   const expectedCategories = [
     'All',
@@ -113,11 +113,18 @@ test('techStack contains 32 items (including Orca & AI LLMs) with React primary 
   ];
   assert.deepEqual([...TECH_CATEGORIES], expectedCategories);
 
-  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 32);
+  assert.equal(filterTechStack(PORTFOLIO.techStack, 'All').length, 37);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Frontend').length, 8);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Backend').length, 5);
   assert.equal(filterTechStack(PORTFOLIO.techStack, 'Mobile').length, 3);
-  assert.equal(filterTechStack(PORTFOLIO.techStack, 'Database').length, 4);
+  const databases = filterTechStack(PORTFOLIO.techStack, 'Database');
+  assert.equal(databases.length, 9);
+  for (const id of ['supabase', 'cloudflare', 'firebase', 'mariadb', 'xampp']) {
+    assert.ok(
+      databases.some((item) => item.id === id),
+      `Database category must include ${id}`,
+    );
+  }
   const tools = filterTechStack(PORTFOLIO.techStack, 'Tools');
   assert.equal(tools.length, 12);
   for (const id of ['orca', 'gemini', 'codex', 'claude', 'copilot']) {

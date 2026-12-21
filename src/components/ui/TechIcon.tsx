@@ -505,5 +505,82 @@ export function TechIcon({ name, className = 'h-[22px] w-[22px]' }: TechIconProp
           <rect x="12.7" y="10.2" width="3.8" height="3.8" rx="1.2" fill="#38BDF8" />
         </svg>
       );
+
+    case 'supabase':
+      return (
+        <svg {...shared}>
+          <path
+            d="M13.5 3.2 5.4 13.4c-.5.6 0 1.5.8 1.5H12v5.9c0 .8 1 1.2 1.5.5l8.1-10.2c.5-.6 0-1.5-.8-1.5H15V3.7c0-.8-1-1.2-1.5-.5Z"
+            fill="#3ECF8E"
+          />
+          <path
+            d="M13.5 3.2 5.4 13.4c-.5.6 0 1.5.8 1.5H12V3.7c0-.8.9-1.1 1.5-.5Z"
+            fill="#24B47E"
+          />
+        </svg>
+      );
+
+    case 'cloudflare':
+      return (
+        <svg {...shared}>
+          <path
+            d="M17.2 16.8H6.5a3.5 3.5 0 0 1-.5-6.95A5.4 5.4 0 0 1 16.4 8.7a3.9 3.9 0 0 1 .8 8.1Z"
+            fill="#F38020"
+          />
+          <path
+            d="M17.8 11.4a3.2 3.2 0 0 1 2.9 3.2 2.2 2.2 0 0 1-2.2 2.2h-4.5"
+            fill="#FAAE40"
+          />
+        </svg>
+      );
+
+    case 'firebase':
+      return (
+        <svg {...shared}>
+          <path
+            d="M6.2 16.8 8.6 4.5c.15-.7 1.1-.8 1.4-.15l2.5 4.9 2.3-2.6c.45-.5 1.3-.3 1.45.35l2.15 9.8-6.4 3.7-5.8-3.7Z"
+            fill="#FFCA28"
+          />
+          <path
+            d="M6.2 16.8 12.5 9.25 18.4 16.8l-6.4 3.7-5.8-3.7Z"
+            fill="#FFA000"
+          />
+          <path
+            d="M6.2 16.8 12 20.5l6.4-3.7-6.1-3.1-6.1 3.1Z"
+            fill="#F57C00"
+          />
+        </svg>
+      );
+
+    case 'mariadb':
+      return (
+        <svg {...shared}>
+          <path
+            d="M4.2 15.8c2.2-1.5 4.8-2.2 7.5-1.8 2.4.4 4.5 1.5 7.4 1.1.7-.1 1.1-.6.9-1.2-.5-1.6-2.2-3.4-4.7-4.5-1.4-.6-3.1-.9-4.5-2.1-.6-.5-1.5-.3-1.8.4-.7 1.7-1.6 3.5-4.8 4.9-.9.4-1 2.5 0 3.2Z"
+            fill="#0284C7"
+          />
+          <circle cx="9.6" cy="9.4" r="1" fill="#FFFFFF" />
+          <path
+            d="M4 18.2c2.8-1 5.4-1 8 0s5.2 1 8 0"
+            stroke="#38BDF8"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'xampp':
+      return (
+        <svg {...shared}>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#FB7A24" />
+          <path
+            d="M7.8 7.5c1.5 1.8 2.9 3.1 4.2 4.5 1.3-1.4 2.7-2.7 4.2-4.5M7.8 16.5c1.5-1.8 2.9-3.1 4.2-4.5 1.3 1.4 2.7 2.7 4.2 4.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
   }
 }

@@ -61,6 +61,11 @@ export type TechIconKey =
   | 'mysql'
   | 'mongodb'
   | 'prisma'
+  | 'supabase'
+  | 'cloudflare'
+  | 'firebase'
+  | 'mariadb'
+  | 'xampp'
   | 'git'
   | 'github'
   | 'docker'
@@ -285,6 +290,12 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
     mysql: 'mysql',
     mongodb: 'mongodb',
     prisma: 'prisma',
+    supabase: 'supabase',
+    cloudflare: 'cloudflare',
+    'cloudflare d1': 'cloudflare',
+    firebase: 'firebase',
+    mariadb: 'mariadb',
+    xampp: 'xampp',
     git: 'git',
     github: 'github',
     docker: 'docker',
@@ -402,11 +413,16 @@ export const PORTFOLIO: PortfolioData = {
     { id: 'flutter', name: 'Flutter', category: 'Mobile' },
     { id: 'dart', name: 'Dart', category: 'Mobile' },
 
-    // Database (4)
+    // Database & Cloud Storage (9)
     { id: 'postgresql', name: 'PostgreSQL', category: 'Database' },
     { id: 'mysql', name: 'MySQL', category: 'Database' },
     { id: 'mongodb', name: 'MongoDB', category: 'Database' },
     { id: 'prisma', name: 'Prisma', category: 'Database' },
+    { id: 'supabase', name: 'Supabase', category: 'Database' },
+    { id: 'cloudflare', name: 'Cloudflare', category: 'Database' },
+    { id: 'firebase', name: 'Firebase', category: 'Database' },
+    { id: 'mariadb', name: 'MariaDB', category: 'Database' },
+    { id: 'xampp', name: 'XAMPP', category: 'Database' },
 
     // Tools & AI Workflow (12)
     { id: 'git', name: 'Git', category: 'Tools' },
