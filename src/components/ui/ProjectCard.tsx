@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { cardVariants } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
@@ -76,6 +76,8 @@ export function ProjectCard({
         projectId={project.id}
         title={project.title}
         coverImage={project.coverImage}
+        coverFit={project.coverFit}
+        coverBg={project.coverBg}
         logoUrl={project.logoUrl}
         isFlagship={isFlagship}
         isPlaceholder={isPlaceholder}
@@ -86,7 +88,10 @@ export function ProjectCard({
         <div className="space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <TierBadge tier={project.tier} />
+              <TierBadge
+                tier={project.tier}
+                label={project.tier === 'live' ? 'Live' : undefined}
+              />
               <span className="font-mono text-[12px] text-text-muted">
                 {project.category}
               </span>
@@ -109,6 +114,12 @@ export function ProjectCard({
             <p className="mt-1 text-[0.9375rem] font-medium text-text-secondary">
               {project.tagline}
             </p>
+            {project.deployedAt && (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-tier-live-tint-ink">
+                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Deployed at {project.deployedAt}</span>
+              </p>
+            )}
           </div>
 
           <p className="max-w-[65ch] text-[0.9375rem] leading-[1.65] text-text-secondary">

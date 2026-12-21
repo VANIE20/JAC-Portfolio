@@ -25,6 +25,8 @@ export type ImportanceTier =
 
 export type ProjectCategory = 'Web Apps' | 'Systems' | 'Drafts';
 
+export type ProjectGroup = 'deployed' | 'personal-school';
+
 export type ProjectFilter = 'All' | ProjectCategory;
 
 export type TechCategory =
@@ -158,19 +160,29 @@ export interface ContributionItem {
   isPlaceholder: boolean;
 }
 
+export interface ProjectTeamMember {
+  name: string;
+  role: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   tagline: string;
   summary: string;
+  group: ProjectGroup;
   category: ProjectCategory;
   tier: ImportanceTier;
   year: string;
   role: string;
+  deployedAt?: string;
+  team?: ProjectTeamMember[];
   stack: string[];
   highlights: string[];
   architectureNote: string;
   coverImage?: string;
+  coverFit?: 'cover' | 'contain';
+  coverBg?: string;
   logoUrl?: string;
   liveUrl?: string;
   repoUrl?: string;
@@ -799,6 +811,71 @@ export const PORTFOLIO: PortfolioData = {
   ],
 
   projects: [
+    // Deployed Projects
+    {
+      id: 'sigla-gymko',
+      title: 'SIGLA — Smart Integrated Gym and Linked Activity',
+      tagline:
+        'Production gym management & member activity platform deployed at MMA Fitness Gym',
+      summary:
+        'Full-stack gym operations platform deployed at MMA Fitness Gym, unifying member records, active memberships, payment tracking, and linked gym activity management into one responsive web system.',
+      group: 'deployed',
+      category: 'Web Apps',
+      tier: 'live',
+      year: '2026',
+      role: 'Full-Stack Developer',
+      deployedAt: 'MMA Fitness Gym',
+      team: [
+        {
+          name: 'Jeesry Abdon',
+          role: 'Project Lead & Full-Stack Developer',
+        },
+        {
+          name: 'Jhuvanie Cagampang',
+          role: 'Full-Stack Developer',
+        },
+        {
+          name: 'Jireh Bernales',
+          role: 'Quality Assurance',
+        },
+      ],
+      stack: ['React', 'TypeScript', 'Node.js', 'MySQL', 'Tailwind CSS'],
+      highlights: [
+        'Deployed live in production for day-to-day member and operations management at MMA Fitness Gym.',
+        'Built end-to-end full-stack modules for member profiles, subscription tracking, payment logs, and linked gym activities.',
+        'Delivered through a 3-person engineering and QA workflow verifying reliability prior to real gym rollout.',
+      ],
+      architectureNote:
+        'Structured around modular full-stack endpoints and normalized relational records so front-desk staff can track memberships, renewals, and linked activity logs cleanly in live gym operations.',
+      coverImage: '/SIGLA.png',
+      coverFit: 'contain',
+      coverBg: '#0a0709',
+      isPlaceholder: false,
+    },
+    {
+      id: 'draft-next-build',
+      title: 'Next Deployed Production Release',
+      tagline: 'Editable deployed slot — reserve for your next live client or org launch',
+      summary:
+        'Ready-to-fill slot inside Deployed Projects for your next live production web or mobile deployment. Toggle Preview Mode in the top bar anytime to hide draft cards cleanly.',
+      group: 'deployed',
+      category: 'Drafts',
+      tier: 'placeholder',
+      year: '2026',
+      role: 'Full-Stack Developer (Draft)',
+      stack: ['TypeScript', 'React', 'PostgreSQL'],
+      highlights: [
+        'Specify the client, organization, or live venue where the system is deployed.',
+        'Highlight authentication, persistence, or operational metrics delivered in production.',
+        'Update coverImage, liveUrl, and flip isPlaceholder to false once live.',
+      ],
+      architectureNote:
+        'Placeholder slot: summarize production hosting, database design, or rollout reliability once deployed.',
+      isPlaceholder: true,
+      placeholderHint: 'Edit in src/data/portfolio.ts → id: "draft-next-build"',
+    },
+
+    // Personal & School Projects
     {
       id: 'rivalry',
       title: 'Rivalry',
@@ -806,6 +883,7 @@ export const PORTFOLIO: PortfolioData = {
         'Responsive tournament management platform for campus & community orgs',
       summary:
         'End-to-end tournament operations platform supporting campus/school and barangay/community events with shared React + TypeScript modules, 9 competition formats, live capacity/time-budget readouts, and an interactive MLBB bracket & fixture explorer.',
+      group: 'personal-school',
       category: 'Web Apps',
       tier: 'flagship',
       year: '2026',
@@ -818,6 +896,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Shared typed domain modules separate format rules, bracket seeding math, and versioned local persistence from presentation components so public and organizer views stay in sync.',
+      coverImage: '/Rivalry.jpg',
       isPlaceholder: false,
     },
     {
@@ -827,6 +906,7 @@ export const PORTFOLIO: PortfolioData = {
         'Read-only Windows hardware diagnostics & HWiNFO OSD/FPS overlay',
       summary:
         'Focused Windows utility combining read-only hardware diagnostics, an HWiNFO shared-memory OSD/FPS overlay, lightweight --tray background mode, and manual power-preference controls verified on ASUS hardware.',
+      group: 'personal-school',
       category: 'Systems',
       tier: 'featured',
       year: '2026',
@@ -844,6 +924,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Enforces a read-only telemetry boundary over HWiNFO shared memory and isolates manual power-preference switching so OEM fan tables and Fn+F hotkeys remain untouched.',
+      coverImage: '/PDM.jpg',
       isPlaceholder: false,
     },
     {
@@ -853,6 +934,7 @@ export const PORTFOLIO: PortfolioData = {
         'Public community tournament portal for SK Barangay Manga, Matanao',
       summary:
         'Mobile-first community tournament portal prototype built for Sangguniang Kabataan, Barangay Manga, Matanao. Delivers fast public access to teams, player rosters, match schedules, and local tournament news.',
+      group: 'personal-school',
       category: 'Web Apps',
       tier: 'standard',
       year: '2026',
@@ -865,6 +947,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Lightweight static React + Vite bundle paired with dual-layer Node unit and Playwright browser checks to keep regressions out of public schedule pages.',
+      coverImage: '/SK-Tourna.jpg',
       isPlaceholder: false,
     },
     {
@@ -874,6 +957,7 @@ export const PORTFOLIO: PortfolioData = {
         'Editable template slot — replace with your UM Digos capstone build',
       summary:
         'Reserved slot for your upcoming University of Mindanao Digos City capstone project. Document the problem statement, architecture decisions, and measurable outcomes directly in src/data/portfolio.ts.',
+      group: 'personal-school',
       category: 'Drafts',
       tier: 'placeholder',
       year: '2026',
@@ -888,27 +972,6 @@ export const PORTFOLIO: PortfolioData = {
         'Placeholder slot: add a 1–2 sentence summary of your core system design decision before switching this entry out of Drafts.',
       isPlaceholder: true,
       placeholderHint: 'Edit in src/data/portfolio.ts → id: "draft-capstone"',
-    },
-    {
-      id: 'draft-next-build',
-      title: 'Next Full-Stack / Mobile Build',
-      tagline: 'Editable template slot — reserve for your next shipped release',
-      summary:
-        'Ready-to-fill project entry for a full-stack web service or mobile application. Toggle Preview Mode in the top bar anytime to hide both draft cards cleanly.',
-      category: 'Drafts',
-      tier: 'placeholder',
-      year: '2026',
-      role: 'Full-Stack Developer (Draft)',
-      stack: ['TypeScript', 'Node.js', 'React Native'],
-      highlights: [
-        'Describe the workflow or real-world friction this project eliminates.',
-        'Highlight authentication, persistence, or offline-first engineering details.',
-        'Update category, tier, and links in src/data/portfolio.ts when shipped.',
-      ],
-      architectureNote:
-        'Placeholder slot: summarize data modeling, API boundaries, or performance trade-offs once built.',
-      isPlaceholder: true,
-      placeholderHint: 'Edit in src/data/portfolio.ts → id: "draft-next-build"',
     },
   ],
 

@@ -78,7 +78,7 @@ export function CommandPalette({
       experience: 'timeline work internships achievements honors',
       certifications: 'certificates credentials awards badges',
       contributions: 'open source community pull requests docs',
-      projects: 'work portfolio rivalry sk tourna diagnostics',
+      projects: 'work portfolio sigla gymko rivalry sk tourna diagnostics',
       contacts: 'contact email form manila clock github linkedin resume',
     };
 

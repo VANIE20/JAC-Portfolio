@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ExternalLink, GitBranch, Lock, X } from 'lucide-react';
+import { ExternalLink, GitBranch, Lock, MapPin, Users, X } from 'lucide-react';
 import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
@@ -117,7 +117,10 @@ export function ProjectModal({
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <TierBadge tier={project.tier} />
+                  <TierBadge
+                    tier={project.tier}
+                    label={project.tier === 'live' ? 'Live' : undefined}
+                  />
                   <span className="font-mono text-[13px] text-text-muted">
                     {project.category} · {project.year}
                   </span>
@@ -131,6 +134,12 @@ export function ProjectModal({
                 <p className="text-sm font-medium text-text-secondary">
                   {project.tagline}
                 </p>
+                {project.deployedAt && (
+                  <p className="inline-flex items-center gap-1.5 rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2.5 py-0.5 font-mono text-[12px] font-semibold text-tier-live-tint-ink">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Deployed at {project.deployedAt}</span>
+                  </p>
+                )}
               </div>
 
               <button
@@ -150,6 +159,8 @@ export function ProjectModal({
                   projectId={project.id}
                   title={project.title}
                   coverImage={project.coverImage}
+                  coverFit={project.coverFit}
+                  coverBg={project.coverBg}
                   logoUrl={project.logoUrl}
                   isFlagship={project.tier === 'flagship'}
                   isPlaceholder={Boolean(project.isPlaceholder)}
@@ -194,6 +205,30 @@ export function ProjectModal({
                   {project.architectureNote}
                 </p>
               </div>
+
+              {project.team && project.team.length > 0 && (
+                <div className="space-y-2.5 rounded-xl border border-border-subtle bg-canvas p-4">
+                  <h3 className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Project Team</span>
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-text-secondary">
+                    {project.team.map((member) => (
+                      <li
+                        key={member.name}
+                        className="flex flex-wrap items-baseline justify-between gap-2"
+                      >
+                        <span className="font-semibold text-text-primary">
+                          {member.name}
+                        </span>
+                        <span className="font-mono text-xs text-text-muted">
+                          {member.role}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="space-y-2.5">
                 <h3 className="font-mono text-[13px] font-medium uppercase tracking-[0.04em] text-text-muted">

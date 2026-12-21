@@ -78,8 +78,24 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const shipped = PORTFOLIO.projects.filter((project) => !project.isPlaceholder);
   const placeholders = PORTFOLIO.projects.filter((project) => project.isPlaceholder);
 
-  assert.equal(shipped.length, 3);
+  assert.equal(shipped.length, 4);
   assert.equal(placeholders.length, 2);
+
+  const sigla = PORTFOLIO.projects.find((project) => project.id === 'sigla-gymko');
+  assert.ok(sigla, 'SIGLA deployed project must exist');
+  assert.equal(sigla.group, 'deployed');
+  assert.equal(sigla.deployedAt, 'MMA Fitness Gym');
+  assert.equal(sigla.coverImage, '/SIGLA.png');
+  assert.equal(sigla.team?.length, 3);
+
+  const personalShipped = shipped.filter((p) => p.group === 'personal-school');
+  assert.deepEqual(
+    personalShipped.map((p) => p.id),
+    ['rivalry', 'perf-diagnostics-monitor', 'sk-tourna'],
+  );
+  assert.equal(personalShipped[0]?.coverImage, '/Rivalry.jpg');
+  assert.equal(personalShipped[1]?.coverImage, '/PDM.jpg');
+  assert.equal(personalShipped[2]?.coverImage, '/SK-Tourna.jpg');
 
   const indexHtml = readFileSync(
     new URL('../index.html', import.meta.url),
@@ -264,8 +280,8 @@ test('filterProjects hides placeholders in Preview Mode and yields empty state o
   const allDefault = filterProjects(PORTFOLIO.projects, 'All', false);
   const allPreview = filterProjects(PORTFOLIO.projects, 'All', true);
 
-  assert.equal(allDefault.length, 5);
-  assert.equal(allPreview.length, 3);
+  assert.equal(allDefault.length, 6);
+  assert.equal(allPreview.length, 4);
   assert.ok(allPreview.every((project) => !project.isPlaceholder));
 
   const draftsDefault = filterProjects(PORTFOLIO.projects, 'Drafts', false);

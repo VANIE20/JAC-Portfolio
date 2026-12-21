@@ -121,6 +121,8 @@ interface ProjectVisualCoverProps {
   projectId: string;
   title: string;
   coverImage?: string;
+  coverFit?: 'cover' | 'contain';
+  coverBg?: string;
   logoUrl?: string;
   isFlagship?: boolean;
   isPlaceholder?: boolean;
@@ -132,6 +134,8 @@ export function ProjectVisualCover({
   projectId,
   title,
   coverImage,
+  coverFit = 'cover',
+  coverBg,
   logoUrl,
   isFlagship = false,
   isPlaceholder = false,
@@ -139,24 +143,32 @@ export function ProjectVisualCover({
   compact = false,
 }: ProjectVisualCoverProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const showCoverImg = Boolean(coverImage && !imgFailed);
 
   const aspectClass = compact
-    ? 'aspect-[21/9]'
-    : isFlagship
-      ? 'aspect-[16/9] lg:aspect-[21/8]'
-      : 'aspect-[16/9]';
+    ? 'aspect-[16/9]'
+    : showCoverImg
+      ? 'aspect-[16/9]'
+      : isFlagship
+        ? 'aspect-[16/9] lg:aspect-[21/8]'
+        : 'aspect-[16/9]';
 
   return (
     <div
+      style={showCoverImg && coverBg ? { backgroundColor: coverBg } : undefined}
       className={`relative w-full overflow-hidden border-b border-border-subtle bg-canvas ${aspectClass}`}
     >
-      {coverImage && !imgFailed ? (
+      {showCoverImg ? (
         <img
           src={coverImage}
           alt={`${title} visual preview`}
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
+          className={`h-full w-full ${
+            coverFit === 'contain'
+              ? 'object-contain p-6 sm:p-8'
+              : 'object-cover object-top'
+          } motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none`}
         />
       ) : (
         <div
@@ -340,10 +352,12 @@ export function ProjectVisualCover({
         </div>
       )}
 
-      {/* Project brand logo mark overlaid cleanly at bottom-left */}
-      <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
-        <ProjectLogoMark projectId={projectId} title={title} logoUrl={logoUrl} />
-      </div>
+      {/* Project brand logo mark overlaid cleanly at bottom-left when using SVG artwork */}
+      {!showCoverImg && (
+        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
+          <ProjectLogoMark projectId={projectId} title={title} logoUrl={logoUrl} />
+        </div>
+      )}
 
       {/* Subtle blueprint caption only when placeholder & Preview Mode OFF */}
       {isPlaceholder && !previewMode && !coverImage && (

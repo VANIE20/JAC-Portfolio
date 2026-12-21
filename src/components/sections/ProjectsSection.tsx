@@ -15,6 +15,16 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem, trigger: HTMLElement | null) => void;
 }
 
+function getGroupSpanClass(project: ProjectItem, groupCount: number): string {
+  if (groupCount === 1) {
+    return 'md:col-span-2';
+  }
+  if (project.tier === 'flagship' && groupCount % 2 === 1) {
+    return 'md:col-span-2';
+  }
+  return '';
+}
+
 export function ProjectsSection({
   previewMode,
   onSelectProject,
@@ -41,14 +51,18 @@ export function ProjectsSection({
     [activeFilter, previewMode],
   );
 
-  const countLabel = String(visibleProjects.length).padStart(2, '0');
-  const isBentoAll = activeFilter === 'All';
+  const deployedProjects = useMemo(
+    () => visibleProjects.filter((project) => project.group === 'deployed'),
+    [visibleProjects],
+  );
 
-  const getBentoSpanClass = (project: ProjectItem): string => {
-    if (!isBentoAll) return '';
-    if (project.tier === 'flagship') return 'lg:col-span-2';
-    return '';
-  };
+  const personalSchoolProjects = useMemo(
+    () =>
+      visibleProjects.filter((project) => project.group === 'personal-school'),
+    [visibleProjects],
+  );
+
+  const countLabel = String(visibleProjects.length).padStart(2, '0');
 
   return (
     <section
@@ -78,8 +92,8 @@ export function ProjectsSection({
                 </span>
               </div>
               <p className="text-base text-text-secondary">
-                Shipped full-stack React web platforms and hardware-safe Windows
-                utilities—plus editable draft slots.
+                Live deployed systems alongside personal and school builds—click
+                any project to open the full case study.
               </p>
             </div>
 
@@ -129,19 +143,90 @@ export function ProjectsSection({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
-              <AnimatePresence mode="popLayout">
-                {visibleProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                    previewMode={previewMode}
-                    onSelect={onSelectProject}
-                    className={getBentoSpanClass(project)}
-                  />
-                ))}
-              </AnimatePresence>
+            <div className="space-y-14">
+              {deployedProjects.length > 0 && (
+                <div aria-labelledby="deployed-projects-heading">
+                  <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3.5">
+                    <div>
+                      <h3
+                        id="deployed-projects-heading"
+                        className="text-xl font-semibold tracking-[-0.02em] text-text-primary"
+                      >
+                        Deployed Projects
+                      </h3>
+                      <p className="mt-1 text-sm text-text-secondary">
+                        Live production systems actively deployed for real
+                        organizations.
+                      </p>
+                    </div>
+                    <span className="rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2.5 py-0.5 font-mono text-xs font-semibold text-tier-live-tint-ink">
+                      {deployedProjects.length}{' '}
+                      {deployedProjects.length === 1 ? 'Deployed' : 'Entries'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <AnimatePresence mode="popLayout">
+                      {deployedProjects.map((project, index) => (
+                        <ProjectCard
+                          key={project.id}
+                          project={project}
+                          index={index}
+                          previewMode={previewMode}
+                          onSelect={onSelectProject}
+                          className={getGroupSpanClass(
+                            project,
+                            deployedProjects.length,
+                          )}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              )}
+
+              {personalSchoolProjects.length > 0 && (
+                <div aria-labelledby="personal-school-projects-heading">
+                  <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3.5">
+                    <div>
+                      <h3
+                        id="personal-school-projects-heading"
+                        className="text-xl font-semibold tracking-[-0.02em] text-text-primary"
+                      >
+                        Personal &amp; School Projects
+                      </h3>
+                      <p className="mt-1 text-sm text-text-secondary">
+                        Full-stack web apps, community prototypes, Windows
+                        utilities, and UM Digos academic builds.
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-medium text-text-muted">
+                      {personalSchoolProjects.length}{' '}
+                      {personalSchoolProjects.length === 1
+                        ? 'Project'
+                        : 'Projects'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <AnimatePresence mode="popLayout">
+                      {personalSchoolProjects.map((project, index) => (
+                        <ProjectCard
+                          key={project.id}
+                          project={project}
+                          index={index}
+                          previewMode={previewMode}
+                          onSelect={onSelectProject}
+                          className={getGroupSpanClass(
+                            project,
+                            personalSchoolProjects.length,
+                          )}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </ScrollBand>
