@@ -94,8 +94,21 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   assert.ok(sigla, 'SIGLA deployed project must exist');
   assert.equal(sigla.group, 'deployed');
   assert.equal(sigla.deployedAt, 'MMA Fitness Gym');
+  assert.equal(sigla.deployedDate, 'December 17, 2026');
   assert.equal(sigla.coverImage, '/SIGLA.png');
   assert.equal(sigla.team?.length, 3);
+  assert.equal(sigla.gallery?.length, 4);
+  assert.deepEqual(
+    sigla.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['JavaScript', 51.3],
+      ['PHP', 30.4],
+      ['C#', 10.3],
+      ['CSS', 4.1],
+      ['PowerShell', 3.6],
+      ['C++', 0.3],
+    ],
+  );
 
   const personalShipped = shipped.filter((p) => p.group === 'personal-school');
   assert.deepEqual(
@@ -103,8 +116,33 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
     ['rivalry', 'perf-diagnostics-monitor', 'sk-tourna'],
   );
   assert.equal(personalShipped[0]?.coverImage, '/Rivalry.jpg');
+  assert.deepEqual(
+    personalShipped[0]?.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['TypeScript', 49.7],
+      ['CSS', 49.5],
+      ['Other', 0.8],
+    ],
+  );
   assert.equal(personalShipped[1]?.coverImage, '/PDM.jpg');
+  assert.deepEqual(
+    personalShipped[1]?.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['C#', 74.7],
+      ['PowerShell', 16.6],
+      ['Python', 7.9],
+      ['Other', 0.8],
+    ],
+  );
   assert.equal(personalShipped[2]?.coverImage, '/SK-Tourna.jpg');
+  assert.deepEqual(
+    personalShipped[2]?.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['JavaScript', 65.5],
+      ['CSS', 34.2],
+      ['HTML', 0.3],
+    ],
+  );
 
   const indexHtml = readFileSync(
     new URL('../index.html', import.meta.url),

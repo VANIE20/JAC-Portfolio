@@ -12,7 +12,11 @@ import { ScrollBand } from '../ui/ScrollMotion';
 
 interface ProjectsSectionProps {
   previewMode: boolean;
-  onSelectProject: (project: ProjectItem, trigger: HTMLElement | null) => void;
+  onSelectProject: (
+    project: ProjectItem,
+    trigger: HTMLElement | null,
+    photoIndex?: number,
+  ) => void;
 }
 
 export function ProjectsSection({

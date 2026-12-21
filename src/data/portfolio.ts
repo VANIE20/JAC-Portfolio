@@ -41,6 +41,7 @@ export type TechFilter = 'All' | TechCategory;
 export type TechIconKey =
   | 'react'
   | 'typescript'
+  | 'javascript'
   | 'nextjs'
   | 'tailwind'
   | 'vite'
@@ -52,6 +53,9 @@ export type TechIconKey =
   | 'php'
   | 'laravel'
   | 'python'
+  | 'csharp'
+  | 'powershell'
+  | 'cpp'
   | 'react-native'
   | 'flutter'
   | 'dart'
@@ -165,6 +169,12 @@ export interface ProjectTeamMember {
   role: string;
 }
 
+export interface ProjectLanguageStat {
+  name: string;
+  percentage: number;
+  color: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -176,7 +186,10 @@ export interface ProjectItem {
   year: string;
   role: string;
   deployedAt?: string;
+  deployedDate?: string;
   team?: ProjectTeamMember[];
+  languages?: ProjectLanguageStat[];
+  gallery?: AchievementPhoto[];
   stack: string[];
   highlights: string[];
   architectureNote: string;
@@ -345,12 +358,16 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
   const map: Record<string, TechIconKey> = {
     react: 'react',
     typescript: 'typescript',
+    javascript: 'javascript',
+    js: 'javascript',
     'next.js': 'nextjs',
     nextjs: 'nextjs',
     'tailwind css': 'tailwind',
     tailwind: 'tailwind',
     vite: 'vite',
+    html: 'html5',
     html5: 'html5',
+    css: 'css3',
     css3: 'css3',
     bootstrap: 'bootstrap',
     'node.js': 'nodejs',
@@ -359,6 +376,11 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
     php: 'php',
     laravel: 'laravel',
     python: 'python',
+    'c#': 'csharp',
+    csharp: 'csharp',
+    powershell: 'powershell',
+    'c++': 'cpp',
+    cpp: 'cpp',
     'react native': 'react-native',
     flutter: 'flutter',
     dart: 'dart',
@@ -880,15 +902,16 @@ export const PORTFOLIO: PortfolioData = {
       id: 'sigla-gymko',
       title: 'SIGLA — Smart Integrated Gym and Linked Activity',
       tagline:
-        'Production gym management & member activity platform deployed at MMA Fitness Gym',
+        'Web-Based Gym Management System with RFID Check-In & Fitness Monitoring — deployed at MMA Fitness Gym',
       summary:
-        'Full-stack gym operations platform deployed at MMA Fitness Gym, unifying member records, active memberships, payment tracking, and linked gym activity management into one responsive web system.',
+        'System Integration and Architecture production build certified and deployed at MMA Fitness Gym on December 17, 2026—streamlining membership management, automating RFID-based member check-ins, and supporting daily fitness monitoring.',
       group: 'deployed',
       category: 'Web Apps',
       tier: 'live',
       year: '2026',
       role: 'Full-Stack Developer',
       deployedAt: 'MMA Fitness Gym',
+      deployedDate: 'December 17, 2026',
       team: [
         {
           name: 'Jeesry Abdon',
@@ -903,14 +926,48 @@ export const PORTFOLIO: PortfolioData = {
           role: 'Quality Assurance',
         },
       ],
-      stack: ['React', 'TypeScript', 'Node.js', 'MySQL', 'Tailwind CSS'],
+      languages: [
+        { name: 'JavaScript', percentage: 51.3, color: '#F1E05A' },
+        { name: 'PHP', percentage: 30.4, color: '#4F5D95' },
+        { name: 'C#', percentage: 10.3, color: '#8967E4' },
+        { name: 'CSS', percentage: 4.1, color: '#7C4DFF' },
+        { name: 'PowerShell', percentage: 3.6, color: '#1E56A0' },
+        { name: 'C++', percentage: 0.3, color: '#F34B7D' },
+      ],
+      stack: ['JavaScript', 'PHP', 'C#', 'CSS', 'PowerShell', 'C++'],
+      gallery: [
+        {
+          src: '/projects/sigla/01-deployment-desk-live.jpg',
+          alt: 'Project team with MMA Fitness Gym owner at the reception desk showing the live SIGLA web app and Certificates of System Deployment',
+          caption:
+            'Live SIGLA system handover at MMA Fitness Gym reception desk with Certificates of System Deployment (Dec 17, 2026)',
+        },
+        {
+          src: '/projects/sigla/02-mma-gym-facade.jpg',
+          alt: 'Jireh Bernales, Jeesry Abdon, and Jhuvanie Cagampang holding Certificates of System Deployment outside MMA Fitness Gym',
+          caption:
+            'Team outside MMA Fitness Gym after official system deployment certification',
+        },
+        {
+          src: '/projects/sigla/03-certificates-handover.jpg',
+          alt: 'Team holding signed Certificates of System Deployment alongside MMA Fitness Gym owner Edlyn Udtohan Ramos',
+          caption:
+            'Signed Certificates of System Deployment for SIGLA (RFID Check-In & Fitness Monitoring)',
+        },
+        {
+          src: '/projects/sigla/04-deployment-outside.jpg',
+          alt: 'Candid team photo outside MMA Fitness Gym reviewing their deployment certificates',
+          caption:
+            'Post-deployment documentation outside MMA Fitness Gym',
+        },
+      ],
       highlights: [
-        'Deployed live in production for day-to-day member and operations management at MMA Fitness Gym.',
-        'Built end-to-end full-stack modules for member profiles, subscription tracking, payment logs, and linked gym activities.',
-        'Delivered through a 3-person engineering and QA workflow verifying reliability prior to real gym rollout.',
+        'Officially certified and deployed in live production at MMA Fitness Gym on December 17, 2026 for System Integration and Architecture.',
+        'Automates front-desk RFID-based check-ins, membership management, and fitness monitoring across JavaScript + PHP web modules and C# / C++ hardware integration.',
+        'Delivered by a 3-person engineering and QA team with PowerShell deployment scripts verifying smooth day-to-day reception rollout.',
       ],
       architectureNote:
-        'Structured around modular full-stack endpoints and normalized relational records so front-desk staff can track memberships, renewals, and linked activity logs cleanly in live gym operations.',
+        'Combines a JavaScript (51.3%) and CSS (4.1%) web interface with PHP (30.4%) backend endpoints, bridged to RFID check-in hardware via C# (10.3%) and C++ (0.3%) services alongside PowerShell (3.6%) deployment automation.',
       coverImage: '/SIGLA.png',
       coverFit: 'contain',
       coverBg: '#0a0709',
@@ -952,7 +1009,12 @@ export const PORTFOLIO: PortfolioData = {
       tier: 'flagship',
       year: '2026',
       role: 'Creator & Frontend Architect',
-      stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Local Storage'],
+      languages: [
+        { name: 'TypeScript', percentage: 49.7, color: '#3178C6' },
+        { name: 'CSS', percentage: 49.5, color: '#7C4DFF' },
+        { name: 'Other', percentage: 0.8, color: '#A1A1AA' },
+      ],
+      stack: ['TypeScript', 'CSS', 'React', 'Vite', 'Local Storage'],
       highlights: [
         'Supports 9 competition formats with live team capacity and schedule time-budget readouts.',
         'Ships an interactive sample MLBB bracket & fixture viewer alongside organizer/admin workspaces.',
@@ -975,11 +1037,18 @@ export const PORTFOLIO: PortfolioData = {
       tier: 'featured',
       year: '2026',
       role: 'Systems Developer',
+      languages: [
+        { name: 'C#', percentage: 74.7, color: '#8967E4' },
+        { name: 'PowerShell', percentage: 16.6, color: '#1E56A0' },
+        { name: 'Python', percentage: 7.9, color: '#3572A5' },
+        { name: 'Other', percentage: 0.8, color: '#A1A1AA' },
+      ],
       stack: [
-        'Windows',
+        'C#',
+        'PowerShell',
+        'Python',
         'HWiNFO Shared Memory',
         'OSD / FPS Overlay',
-        'System Tray',
       ],
       highlights: [
         'Reads live hardware telemetry safely from HWiNFO shared memory without invasive kernel drivers.',
@@ -1003,7 +1072,12 @@ export const PORTFOLIO: PortfolioData = {
       tier: 'standard',
       year: '2026',
       role: 'Frontend Developer',
-      stack: ['React', 'Vite', 'Node Test', 'Playwright'],
+      languages: [
+        { name: 'JavaScript', percentage: 65.5, color: '#F1E05A' },
+        { name: 'CSS', percentage: 34.2, color: '#7C4DFF' },
+        { name: 'HTML', percentage: 0.3, color: '#E34C26' },
+      ],
+      stack: ['JavaScript', 'CSS', 'HTML', 'React', 'Vite'],
       highlights: [
         'Designed mobile-first for barangay spectators checking teams, rosters, schedules, and announcements on phones.',
         'Structured clear public views tailored to Sangguniang Kabataan Barangay Manga, Matanao event workflows.',

@@ -30,6 +30,7 @@ export function App() {
   const activeSection = useActiveSection(NAV_SECTION_IDS);
   const [previewMode, setPreviewMode] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeProjectPhotoIndex, setActiveProjectPhotoIndex] = useState(0);
   const [activeCertification, setActiveCertification] =
     useState<CertificationItem | null>(null);
   const [activeAchievement, setActiveAchievement] =
@@ -53,7 +54,11 @@ export function App() {
   }, []);
 
   const handleOpenProject = useCallback(
-    (project: ProjectItem, trigger?: HTMLElement | null) => {
+    (
+      project: ProjectItem,
+      trigger?: HTMLElement | null,
+      photoIndex = 0,
+    ) => {
       modalTriggerRef.current =
         trigger !== undefined
           ? trigger
@@ -63,6 +68,7 @@ export function App() {
       setActiveCertification(null);
       setActiveAchievement(null);
       setPersonalInfoOpen(false);
+      setActiveProjectPhotoIndex(photoIndex);
       setActiveProject(project);
     },
     [],
@@ -302,6 +308,7 @@ export function App() {
 
       <ProjectModal
         project={activeProject}
+        initialPhotoIndex={activeProjectPhotoIndex}
         previewMode={previewMode}
         onClose={handleCloseProject}
       />

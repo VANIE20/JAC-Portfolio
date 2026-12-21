@@ -1,6 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ExternalLink, GitBranch, Lock, MapPin, Users, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  GitBranch,
+  Lock,
+  MapPin,
+  Users,
+  X,
+} from 'lucide-react';
 import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
@@ -10,6 +19,7 @@ import { ProjectVisualCover } from './VisualArtwork';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  initialPhotoIndex?: number;
   previewMode: boolean;
   onClose: () => void;
 }
@@ -19,12 +29,27 @@ const FOCUSABLE_SELECTOR =
 
 export function ProjectModal({
   project,
+  initialPhotoIndex = 0,
   previewMode,
   onClose,
 }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [mediaIndex, setMediaIndex] = useState(initialPhotoIndex);
+
+  const gallery = project?.gallery ?? [];
+  const totalSlides = useMemo(
+    () => (gallery.length > 0 ? 1 + gallery.length : 1),
+    [gallery.length],
+  );
+  const clampedIndex = Math.min(Math.max(mediaIndex, 0), totalSlides - 1);
+  const activeGalleryPhoto =
+    clampedIndex > 0 ? gallery[clampedIndex - 1] ?? null : null;
+
+  useEffect(() => {
+    setMediaIndex(initialPhotoIndex);
+  }, [project, initialPhotoIndex]);
 
   useEffect(() => {
     if (!project) return;
@@ -40,6 +65,18 @@ export function ProjectModal({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (totalSlides > 1 && event.key === 'ArrowRight') {
+        event.preventDefault();
+        setMediaIndex((prev) => (prev + 1) % totalSlides);
+        return;
+      }
+
+      if (totalSlides > 1 && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setMediaIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
         return;
       }
 
@@ -68,7 +105,7 @@ export function ProjectModal({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, totalSlides, onClose]);
 
   return (
     <AnimatePresence>
@@ -135,9 +172,12 @@ export function ProjectModal({
                   {project.tagline}
                 </p>
                 {project.deployedAt && (
-                  <p className="inline-flex items-center gap-1.5 rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2.5 py-0.5 font-mono text-[12px] font-semibold text-tier-live-tint-ink">
+                  <p className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-tier-live-border/40 bg-tier-live-tint px-2.5 py-0.5 font-mono text-[12px] font-semibold text-tier-live-tint-ink">
                     <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Deployed at {project.deployedAt}</span>
+                    <span>
+                      Deployed at {project.deployedAt}
+                      {project.deployedDate ? ` · ${project.deployedDate}` : ''}
+                    </span>
                   </p>
                 )}
               </div>
@@ -154,20 +194,146 @@ export function ProjectModal({
             </div>
 
             <div className="mt-6 space-y-6">
-              <div className="overflow-hidden rounded-xl border border-border-subtle">
-                <ProjectVisualCover
-                  projectId={project.id}
-                  title={project.title}
-                  coverImage={project.coverImage}
-                  coverFit={project.coverFit}
-                  coverBg={project.coverBg}
-                  logoUrl={project.logoUrl}
-                  isFlagship={project.tier === 'flagship'}
-                  isPlaceholder={Boolean(project.isPlaceholder)}
-                  previewMode={previewMode}
-                  compact
-                />
-              </div>
+              {gallery.length > 0 ? (
+                <div className="space-y-3">
+                  <div className="relative overflow-hidden rounded-xl border border-border-subtle bg-canvas">
+                    {activeGalleryPhoto ? (
+                      <div className="relative aspect-[16/10] w-full bg-black/90">
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.img
+                            key={activeGalleryPhoto.src}
+                            src={activeGalleryPhoto.src}
+                            alt={activeGalleryPhoto.alt}
+                            initial={
+                              shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }
+                            }
+                            animate={{ opacity: 1 }}
+                            exit={
+                              shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }
+                            }
+                            transition={{
+                              duration: shouldReduceMotion ? 0 : 0.16,
+                            }}
+                            className="h-full w-full object-contain"
+                          />
+                        </AnimatePresence>
+                      </div>
+                    ) : (
+                      <ProjectVisualCover
+                        projectId={project.id}
+                        title={project.title}
+                        coverImage={project.coverImage}
+                        coverFit={project.coverFit}
+                        coverBg={project.coverBg}
+                        logoUrl={project.logoUrl}
+                        isFlagship={project.tier === 'flagship'}
+                        isPlaceholder={Boolean(project.isPlaceholder)}
+                        previewMode={previewMode}
+                        compact
+                      />
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMediaIndex(
+                          (prev) => (prev - 1 + totalSlides) % totalSlides,
+                        )
+                      }
+                      aria-label="Previous project media"
+                      className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                    >
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMediaIndex((prev) => (prev + 1) % totalSlides)
+                      }
+                      aria-label="Next project media"
+                      className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                    >
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+
+                    <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
+                      {clampedIndex + 1} / {totalSlides}
+                    </span>
+                  </div>
+
+                  <p className="text-xs leading-relaxed text-text-muted">
+                    {activeGalleryPhoto
+                      ? activeGalleryPhoto.caption
+                      : `${project.title} — official brand banner`}
+                  </p>
+
+                  <div className="grid grid-cols-5 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMediaIndex(0)}
+                      aria-label={`View ${project.title} brand cover`}
+                      aria-current={clampedIndex === 0 ? 'true' : undefined}
+                      style={
+                        project.coverBg
+                          ? { backgroundColor: project.coverBg }
+                          : undefined
+                      }
+                      className={`relative h-14 overflow-hidden rounded-lg border bg-canvas p-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
+                        clampedIndex === 0
+                          ? 'border-tier-flagship-bg ring-2 ring-tier-flagship-bg/40'
+                          : 'border-border-subtle opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      {project.coverImage && (
+                        <img
+                          src={project.coverImage}
+                          alt={`${project.title} brand cover`}
+                          className="h-full w-full object-contain"
+                        />
+                      )}
+                    </button>
+                    {gallery.map((photo, idx) => {
+                      const slideIdx = idx + 1;
+                      const isActive = clampedIndex === slideIdx;
+                      return (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setMediaIndex(slideIdx)}
+                          aria-label={`View deployment photo ${idx + 1}: ${photo.caption}`}
+                          aria-current={isActive ? 'true' : undefined}
+                          className={`relative h-14 overflow-hidden rounded-lg border bg-canvas transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
+                            isActive
+                              ? 'border-tier-flagship-bg ring-2 ring-tier-flagship-bg/40'
+                              : 'border-border-subtle opacity-75 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-xl border border-border-subtle">
+                  <ProjectVisualCover
+                    projectId={project.id}
+                    title={project.title}
+                    coverImage={project.coverImage}
+                    coverFit={project.coverFit}
+                    coverBg={project.coverBg}
+                    logoUrl={project.logoUrl}
+                    isFlagship={project.tier === 'flagship'}
+                    isPlaceholder={Boolean(project.isPlaceholder)}
+                    previewMode={previewMode}
+                    compact
+                  />
+                </div>
+              )}
 
               {project.placeholderHint && (
                 <PlaceholderHint
@@ -223,6 +389,56 @@ export function ProjectModal({
                         </span>
                         <span className="font-mono text-xs text-text-muted">
                           {member.role}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.languages && project.languages.length > 0 && (
+                <div className="space-y-3 rounded-xl border border-border-subtle bg-canvas p-4">
+                  <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                    Languages
+                  </h3>
+                  <div
+                    className="flex h-2.5 w-full overflow-hidden rounded-full bg-subtle"
+                    role="img"
+                    aria-label={project.languages
+                      .map((lang) => `${lang.name} ${lang.percentage}%`)
+                      .join(', ')}
+                  >
+                    {project.languages.map((lang, langIdx) => (
+                      <span
+                        key={lang.name}
+                        title={`${lang.name} ${lang.percentage}%`}
+                        style={{
+                          width: `${lang.percentage}%`,
+                          minWidth: lang.percentage > 0 ? '5px' : undefined,
+                          backgroundColor: lang.color,
+                        }}
+                        className={
+                          langIdx > 0 ? 'border-l border-canvas' : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                  <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    {project.languages.map((lang) => (
+                      <li
+                        key={lang.name}
+                        className="inline-flex items-center gap-1.5 text-sm"
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{ backgroundColor: lang.color }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        />
+                        <span className="font-semibold text-text-primary">
+                          {lang.name}
+                        </span>
+                        <span className="font-mono text-xs tabular-nums text-text-muted">
+                          {lang.percentage}%
                         </span>
                       </li>
                     ))}

@@ -52,6 +52,17 @@ export function TechIcon({ name, className = 'h-[22px] w-[22px]' }: TechIconProp
         </svg>
       );
 
+    case 'javascript':
+      return (
+        <svg {...shared}>
+          <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#F1E05A" />
+          <path
+            d="M11.2 11.2v5.3c0 1.85-.95 2.75-2.55 2.75-.75 0-1.4-.18-1.9-.52l.48-1.4c.32.22.72.37 1.12.37.65 0 1.05-.34 1.05-1.25v-5.25h1.8Zm2.2 5.45c.5.35 1.18.6 1.88.6.82 0 1.32-.32 1.32-.85 0-.48-.34-.76-1.3-1.12-1.32-.5-2.06-1.15-2.06-2.26 0-1.28 1.04-2.16 2.66-2.16.8 0 1.45.2 1.92.46l-.44 1.42c-.36-.2-.88-.4-1.46-.4-.74 0-1.12.33-1.12.74 0 .48.38.72 1.4 1.12 1.38.52 2.02 1.16 2.02 2.3 0 1.32-1 2.32-2.9 2.32-.88 0-1.74-.24-2.26-.6l.34-1.57Z"
+            fill="#1A1A1A"
+          />
+        </svg>
+      );
+
     case 'nextjs':
       return (
         <svg {...shared}>
@@ -197,6 +208,66 @@ export function TechIcon({ name, className = 'h-[22px] w-[22px]' }: TechIconProp
           <path
             d="M12.1 21c3.1 0 2.9-1.35 2.9-1.35V17.2h-3v-.8h4.8s2.7.3 2.7-3.8c0-4.1-2.35-3.95-2.35-3.95h-1.4v1.95s.08 2.35-2.3 2.35H9.5s-2.2-.04-2.2 2.15v3.6S6.95 21 12.1 21Zm1.55-1.4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"
             fill="#FFD43B"
+          />
+        </svg>
+      );
+
+    case 'csharp':
+      return (
+        <svg {...shared}>
+          <path
+            d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1L12 2.2Z"
+            fill="#68217A"
+          />
+          <path
+            d="M12.7 15.2a3.8 3.8 0 1 1 0-6.4l-1.15 1.15a2.15 2.15 0 1 0 0 4.1l1.15 1.15Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M14.3 10.6h3.2M14.3 13.1h3.2M15.3 9.5l-.4 4.7M17 9.5l-.4 4.7"
+            stroke="#FFFFFF"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'powershell':
+      return (
+        <svg {...shared}>
+          <rect x="2.2" y="4" width="19.6" height="16" rx="3" fill="#1E56A0" />
+          <path
+            d="M7 8.4 12.2 12 7 15.6"
+            stroke="#FFFFFF"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12.8 15.6h4.4"
+            stroke="#FFFFFF"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'cpp':
+      return (
+        <svg {...shared}>
+          <path
+            d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1L12 2.2Z"
+            fill="#00599C"
+          />
+          <path
+            d="M11.6 15.2a3.7 3.7 0 1 1 0-6.4l-1.1 1.15a2.1 2.1 0 1 0 0 4.1l1.1 1.15Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M13.6 12h2.4M14.8 10.8v2.4M17 12h2.4M18.2 10.8v2.4"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeLinecap="round"
           />
         </svg>
       );
