@@ -396,7 +396,17 @@ export function ExperienceSection({
                                 {hasGallery &&
                                   achievement.gallery &&
                                   achievement.gallery.length > 1 && (
-                                    <div className="mb-3 grid grid-cols-5 gap-1.5">
+                                    <div
+                                      className={`mb-3 grid gap-1.5 ${
+                                        achievement.gallery.length === 2
+                                          ? 'grid-cols-2'
+                                          : achievement.gallery.length === 3
+                                            ? 'grid-cols-3'
+                                            : achievement.gallery.length === 4
+                                              ? 'grid-cols-4'
+                                              : 'grid-cols-5'
+                                      }`}
+                                    >
                                       {achievement.gallery.map((photo, photoIdx) => (
                                         <button
                                           key={photo.src}
@@ -409,7 +419,7 @@ export function ExperienceSection({
                                             )
                                           }
                                           aria-label={`Inspect photo ${photoIdx + 1}: ${photo.caption}`}
-                                          className="aspect-square overflow-hidden rounded-md border border-border-subtle bg-canvas transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                                          className="h-14 overflow-hidden rounded-md border border-border-subtle bg-canvas transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
                                         >
                                           <img
                                             src={photo.src}
@@ -417,7 +427,11 @@ export function ExperienceSection({
                                             aria-hidden="true"
                                             loading="lazy"
                                             decoding="async"
-                                            className="h-full w-full object-cover object-top"
+                                            className={`h-full w-full object-cover ${
+                                              achievement.imagePosition === 'top'
+                                                ? 'object-top'
+                                                : 'object-center'
+                                            }`}
                                           />
                                         </button>
                                       ))}

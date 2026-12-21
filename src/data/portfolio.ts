@@ -583,22 +583,28 @@ export const PORTFOLIO: PortfolioData = {
     },
     {
       id: 'ach-best-in-immersion-ict-css',
-      title: 'Best in Immersion — ICT / CSS',
+      title: 'Best in Immersion (ICT / CSS) & With Honors',
       issuer: 'Kagawaran ng Edukasyon (DepEd) · Senior High School',
-      year: 'Medal',
+      year: 'SHS Honors',
       venue: 'DASURECO — ICT Section',
-      badge: 'Best in Immersion · ICT/CSS',
+      badge: '2× DepEd Medals',
       imageUrl: '/achievements/best-in-immersion-ict-css.jpg',
+      awards: ['Best in Immersion — ICT/CSS', 'With Honors'],
       gallery: [
         {
           src: '/achievements/best-in-immersion-ict-css.jpg',
           alt: 'Department of Education gold medal engraved Best in Immersion ICT/CSS',
           caption:
-            'DepEd Gold Medal — Best in Immersion (ICT / Computer Systems Servicing)',
+            'DepEd Medal — Best in Immersion (ICT / Computer Systems Servicing)',
+        },
+        {
+          src: '/achievements/with-honors-medal.jpg',
+          alt: 'Department of Education medal engraved With Honors',
+          caption: 'DepEd Academic Distinction Medal — With Honors (Senior High School)',
         },
       ],
       detail:
-        'Awarded the Department of Education (DepEd) Best in Immersion medal in ICT / Computer Systems Servicing (CSS) for outstanding hands-on technical performance during work immersion with the DASURECO ICT Section.',
+        'Graduated Senior High School With Honors and earned the Department of Education (DepEd) Best in Immersion medal in ICT / Computer Systems Servicing (CSS) for strong hands-on technical performance during work immersion at the DASURECO ICT Section.',
       isPlaceholder: false,
     },
     {

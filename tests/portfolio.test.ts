@@ -177,6 +177,8 @@ test('experience, achievements, and certifications include verified entries whil
     bestImmersion.imageUrl,
     '/achievements/best-in-immersion-ict-css.jpg',
   );
+  assert.equal(bestImmersion.gallery?.length, 2);
+  assert.ok(bestImmersion.awards?.includes('With Honors'));
 
   const computerLiteracy = PORTFOLIO.achievements.find(
     (item) => item.id === 'ach-computer-literacy-2024',
