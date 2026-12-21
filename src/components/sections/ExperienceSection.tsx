@@ -95,10 +95,10 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
           ) : (
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div ref={timelineRef} className="relative lg:col-span-8">
-                {/* Base hairline track */}
+                {/* Base hairline track aligned dot-center to dot-center (x = 6px, starts at first dot y = 30px) */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-border-subtle"
+                  className="pointer-events-none absolute top-[30px] bottom-[30px] left-[5px] w-[2px] rounded-full bg-gradient-to-b from-border-subtle via-border-subtle to-transparent"
                 />
                 {/* Scroll-driven Cobalt progress fill */}
                 <motion.span
@@ -108,7 +108,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                       ? { scaleY: 1, originY: 0 }
                       : { scaleY: lineScaleY, originY: 0 }
                   }
-                  className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] -translate-x-[0.5px] bg-tier-flagship-bg"
+                  className="pointer-events-none absolute top-[30px] bottom-[30px] left-[5px] w-[2px] rounded-full bg-gradient-to-b from-tier-flagship-bg via-tier-flagship-bg to-transparent"
                 />
 
                 <motion.ol
@@ -116,7 +116,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                   initial={shouldReduceMotion ? 'visible' : 'hidden'}
                   whileInView="visible"
                   viewport={SCROLL_VIEWPORT}
-                  className="space-y-6 pl-4 sm:pl-6"
+                  className="space-y-6 pl-7 sm:pl-9"
                 >
                   {visibleExperience.map((item, index) => (
                     <motion.li
@@ -126,10 +126,10 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute -left-[21px] top-6 h-2.5 w-2.5 rounded-full border-2 border-canvas sm:-left-[29px] ${
+                        className={`absolute top-[24px] -left-[28px] z-10 h-3 w-3 rounded-full ring-4 ring-canvas sm:-left-[36px] ${
                           index === 0
-                            ? 'bg-tier-flagship-text'
-                            : 'bg-border-hover'
+                            ? 'bg-tier-flagship-bg'
+                            : 'border-2 border-tier-flagship-text/70 bg-canvas'
                         }`}
                       />
                       <article
