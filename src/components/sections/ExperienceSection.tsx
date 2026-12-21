@@ -5,7 +5,6 @@ import {
   Award,
   Images,
   MapPin,
-  Trophy,
 } from 'lucide-react';
 import { PORTFOLIO, type AchievementItem } from '../../data/portfolio';
 import {
@@ -14,10 +13,7 @@ import {
   scrollStaggerItemVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
-import {
-  AchievementVisualBanner,
-  OrganizationLogo,
-} from '../ui/VisualArtwork';
+import { AchievementVisualBanner } from '../ui/VisualArtwork';
 import { ScrollBand, ScrollCardReveal } from '../ui/ScrollMotion';
 
 interface ExperienceSectionProps {
@@ -175,41 +171,33 @@ export function ExperienceSection({
                                 : 'border-border-subtle'
                             }`}
                           >
-                            <div className="flex items-start gap-4">
-                              <OrganizationLogo
-                                id={item.id}
-                                organization={item.organization}
-                                logoUrl={item.logoUrl}
-                              />
-
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <span className="font-mono text-[13px] font-medium text-text-muted">
-                                    {item.period}
-                                  </span>
-                                  <span className="font-mono text-[12px] text-text-muted">
-                                    {item.location}
-                                  </span>
-                                </div>
-
-                                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                                    {item.role}
-                                  </h3>
-                                  {item.badge && (
-                                    <span className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-tier-featured-tint-ink">
-                                      <Award
-                                        className="h-3.5 w-3.5 shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{item.badge}</span>
-                                    </span>
-                                  )}
-                                </div>
-                                <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
-                                  {item.organization}
-                                </p>
+                            <div>
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-mono text-[13px] font-medium text-text-muted">
+                                  {item.period}
+                                </span>
+                                <span className="font-mono text-[12px] text-text-muted">
+                                  {item.location}
+                                </span>
                               </div>
+
+                              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                                  {item.role}
+                                </h3>
+                                {item.badge && (
+                                  <span className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-tier-featured-tint-ink">
+                                    <Award
+                                      className="h-3.5 w-3.5 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{item.badge}</span>
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
+                                {item.organization}
+                              </p>
                             </div>
 
                             <ul className="mt-4 space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
@@ -317,19 +305,14 @@ export function ExperienceSection({
                   className="border-t border-border-subtle pt-12 lg:pt-14"
                 >
                   <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-tier-featured-border/40 bg-tier-featured-tint text-tier-featured-tint-ink">
-                        <Trophy className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">
-                          Achievements &amp; Honors
-                        </h3>
-                        <p className="text-sm text-text-secondary">
-                          Verified competition wins, immersion distinctions, and
-                          recognition awards.
-                        </p>
-                      </div>
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">
+                        Achievements &amp; Honors
+                      </h3>
+                      <p className="mt-1 text-sm text-text-secondary">
+                        Verified competition wins, immersion distinctions, and
+                        recognition awards.
+                      </p>
                     </div>
 
                     <span className="rounded-lg border border-tier-featured-border/40 bg-tier-featured-tint px-3 py-1 font-mono text-xs font-semibold text-tier-featured-tint-ink">

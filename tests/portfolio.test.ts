@@ -570,11 +570,10 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
     'ProfilePortrait radial spotlight should use closest-side for seamless falloff',
   );
 
-  // Bespoke visual artwork & logo marks integrated across Projects, Contributions, Certifications, Experience & Achievements
+  // Bespoke visual artwork & logo marks integrated across Projects, Contributions, Certifications & Achievements
   assert.match(projectCardSource, /<ProjectVisualCover/, 'ProjectCard must render ProjectVisualCover');
   assert.match(contribSource, /<ContributionLogo/, 'ContributionsSection must render ContributionLogo');
   assert.match(certsSource, /<CertificationVisualHeader/, 'CertificationsSection must render CertificationVisualHeader');
-  assert.match(expSource, /<OrganizationLogo/, 'ExperienceSection must render OrganizationLogo');
   assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');
 });
 
