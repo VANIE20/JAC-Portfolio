@@ -32,7 +32,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
     [activeCategory],
   );
 
-  const isMarqueeAll = activeCategory === 'All';
+  const useTwoRowLoop = visibleTech.length > 10;
   const [rowOneTech, rowTwoTech] = useMemo(() => {
     const splitIndex = Math.ceil(visibleTech.length / 2);
     return [visibleTech.slice(0, splitIndex), visibleTech.slice(splitIndex)];
@@ -203,21 +203,23 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </div>
             </div>
 
-            {isMarqueeAll ? (
+            {useTwoRowLoop ? (
               <div
-                aria-label="All 37 technologies in a 2-row looping showcase"
+                aria-label={`${activeCategory} technologies in a 2-row looping showcase`}
                 className="space-y-3"
               >
                 {[
                   {
-                    key: 'row-1',
+                    key: `${activeCategory}-row-1`,
                     items: rowOneTech,
                     directionClass: 'tech-marquee-left',
+                    durationSeconds: Math.max(18, Math.round(rowOneTech.length * 2.3)),
                   },
                   {
-                    key: 'row-2',
+                    key: `${activeCategory}-row-2`,
                     items: rowTwoTech,
                     directionClass: 'tech-marquee-right',
+                    durationSeconds: Math.max(20, Math.round(rowTwoTech.length * 2.4)),
                   },
                 ].map((row) => (
                   <div
@@ -225,6 +227,11 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                     className="tech-marquee-viewport no-scrollbar py-0.5"
                   >
                     <div
+                      style={
+                        shouldReduceMotion
+                          ? undefined
+                          : { animationDuration: `${row.durationSeconds}s` }
+                      }
                       className={`tech-marquee-track ${row.directionClass}`}
                     >
                       <div className="flex shrink-0 items-stretch gap-3 pr-3">
@@ -253,10 +260,6 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                     </div>
                   </div>
                 ))}
-                <p className="font-mono text-[11px] text-text-muted">
-                  2-row continuous loop · hover any row to pause, or select a
-                  category above for a full static grid
-                </p>
               </div>
             ) : (
               <motion.div

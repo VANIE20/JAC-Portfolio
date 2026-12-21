@@ -417,8 +417,18 @@ test('AboutSection Tech Stack tiles stack the Primary badge below the label and 
   );
   assert.match(
     normalizedAbout,
+    /visibleTech\.length > 10/,
+    'Any Tech Stack view exceeding 2 desktop rows (> 10 items, including All and Tools) must switch to the 2-row loop',
+  );
+  assert.match(
+    normalizedAbout,
     /tech-marquee-left[\s\S]*?tech-marquee-right/,
-    'All Tech Stack view must render a 2-row opposing marquee loop',
+    'Tech Stack 2-row loop must render opposing marquee rows',
+  );
+  assert.doesNotMatch(
+    normalizedAbout,
+    /2-row continuous loop/,
+    'Tech Stack marquee helper caption text should stay removed',
   );
   assert.match(
     tokensCss,
