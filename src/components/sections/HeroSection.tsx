@@ -16,6 +16,7 @@ import {
   Check,
   Copy,
   Sparkles,
+  UserRound,
 } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
@@ -31,6 +32,7 @@ interface HeroSectionProps {
   previewMode: boolean;
   copyStatus: 'idle' | 'copied' | 'error';
   onCopyEmail: () => void;
+  onOpenPersonalInfo: (trigger: HTMLElement | null) => void;
 }
 
 const SPECIALTY_ROTATION = [
@@ -46,6 +48,7 @@ export function HeroSection({
   previewMode,
   copyStatus,
   onCopyEmail,
+  onOpenPersonalInfo,
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -317,6 +320,15 @@ export function HeroSection({
                 />
               </motion.a>
 
+              <button
+                type="button"
+                onClick={(event) => onOpenPersonalInfo(event.currentTarget)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-bg/70 hover:text-tier-flagship-text lg:hidden"
+              >
+                <UserRound className="h-4 w-4 text-tier-flagship-text" aria-hidden="true" />
+                <span>Personal Info</span>
+              </button>
+
               <a
                 href="#contacts"
                 className="group/link inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
@@ -426,6 +438,7 @@ export function HeroSection({
               previewMode={previewMode}
               cursorX={normCursorX}
               cursorY={normCursorY}
+              onOpenPersonalInfo={onOpenPersonalInfo}
             />
           </motion.div>
         </motion.div>

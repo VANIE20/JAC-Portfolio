@@ -7,15 +7,22 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { RotateCcw, Trophy, Upload } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Calendar,
+  Globe,
+  RotateCcw,
+  Upload,
+  UserRound,
+} from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import { EASE_CRISP } from '../../lib/motion';
-import { TechIcon } from './TechIcon';
 
 interface ProfilePortraitProps {
   previewMode: boolean;
   cursorX?: MotionValue<number>;
   cursorY?: MotionValue<number>;
+  onOpenPersonalInfo?: (trigger: HTMLElement | null) => void;
 }
 
 const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
@@ -27,6 +34,7 @@ export function ProfilePortrait({
   previewMode,
   cursorX,
   cursorY,
+  onOpenPersonalInfo,
 }: ProfilePortraitProps) {
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -149,127 +157,96 @@ export function ProfilePortrait({
         }}
       />
 
-      {/* Interactive Floating Proof Chips (Desktop & Tablet, positioned cleanly outside face/collar) */}
-      <motion.a
-        href="#experience"
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
-        animate={
-          shouldReduceMotion
-            ? { opacity: 1 }
-            : { opacity: 1, y: [0, -5, 0], scale: 1 }
-        }
-        transition={
-          shouldReduceMotion
-            ? { duration: 0.1 }
-            : {
-                opacity: { duration: 0.45, delay: 0.35, ease: EASE_CRISP },
-                scale: { duration: 0.45, delay: 0.35, ease: EASE_CRISP },
-                y: {
-                  duration: 4.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 0.8,
-                },
-              }
-        }
+      {/* Interactive Floating Personal Cards (Age, Country, Personal Info & Socials Modal Trigger) */}
+      <motion.button
+        type="button"
+        onClick={(event) => onOpenPersonalInfo?.(event.currentTarget)}
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: shouldReduceMotion ? 0.1 : 0.45,
+          delay: shouldReduceMotion ? 0 : 0.35,
+          ease: EASE_CRISP,
+        }}
         whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
         style={shouldReduceMotion ? undefined : { x: chipMidX, y: chipMidY }}
-        className="absolute top-[15%] right-1 z-20 hidden items-center gap-2 rounded-xl border border-tier-featured-border/45 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-featured-border lg:inline-flex"
+        aria-label="Open personal information and contact links"
+        className="absolute top-[16%] right-2 z-20 hidden items-center gap-2.5 rounded-xl border border-border-subtle bg-surface/85 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-featured-tint text-tier-featured-tint-ink">
-          <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-featured-tint-ink">
-            IT Olympiad &apos;26
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-text-muted">
+            Age
           </span>
           <span className="text-xs font-semibold text-text-primary">
-            Champion
+            {previewMode && PORTFOLIO.profile.ageIsPlaceholder
+              ? 'UM Digos'
+              : PORTFOLIO.profile.age}
           </span>
         </span>
-      </motion.a>
+      </motion.button>
 
-      <motion.a
-        href="#projects"
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
-        animate={
-          shouldReduceMotion
-            ? { opacity: 1 }
-            : { opacity: 1, y: [0, 5, 0], scale: 1 }
-        }
-        transition={
-          shouldReduceMotion
-            ? { duration: 0.1 }
-            : {
-                opacity: { duration: 0.45, delay: 0.48, ease: EASE_CRISP },
-                scale: { duration: 0.45, delay: 0.48, ease: EASE_CRISP },
-                y: {
-                  duration: 5.4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 1.1,
-                },
-              }
-        }
+      <motion.button
+        type="button"
+        onClick={(event) => onOpenPersonalInfo?.(event.currentTarget)}
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: shouldReduceMotion ? 0.1 : 0.45,
+          delay: shouldReduceMotion ? 0 : 0.48,
+          ease: EASE_CRISP,
+        }}
         whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
         style={shouldReduceMotion ? undefined : { x: chipFastX, y: chipFastY }}
-        className="absolute bottom-[28%] -left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-live-border/45 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-live-border lg:inline-flex"
+        aria-label="Country: Philippines — open personal info"
+        className="absolute bottom-[29%] -left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-live-border/45 bg-surface/85 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-live-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <span className="relative flex h-2.5 w-2.5 shrink-0">
-          {!shouldReduceMotion && (
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tier-live-dot opacity-60" />
-          )}
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-tier-live-dot" />
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-live-tint text-tier-live-tint-ink">
+          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-live-tint-ink">
-            Deployed Live
+            Country
           </span>
           <span className="text-xs font-semibold text-text-primary">
-            SIGLA · MMA Gym
+            {PORTFOLIO.profile.country}
           </span>
         </span>
-      </motion.a>
+      </motion.button>
 
-      <motion.a
-        href="#about"
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
-        animate={
-          shouldReduceMotion
-            ? { opacity: 1 }
-            : { opacity: 1, y: [0, -4, 0], scale: 1 }
-        }
-        transition={
-          shouldReduceMotion
-            ? { duration: 0.1 }
-            : {
-                opacity: { duration: 0.45, delay: 0.6, ease: EASE_CRISP },
-                scale: { duration: 0.45, delay: 0.6, ease: EASE_CRISP },
-                y: {
-                  duration: 5.0,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 1.5,
-                },
-              }
-        }
+      <motion.button
+        type="button"
+        onClick={(event) => onOpenPersonalInfo?.(event.currentTarget)}
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: shouldReduceMotion ? 0.1 : 0.45,
+          delay: shouldReduceMotion ? 0 : 0.6,
+          ease: EASE_CRISP,
+        }}
         whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
         style={shouldReduceMotion ? undefined : { x: chipMidX, y: chipFastY }}
-        className="absolute bottom-[9%] left-3 z-20 hidden items-center gap-2 rounded-xl border border-tier-flagship-border/50 bg-surface/85 px-3 py-2 shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg lg:inline-flex"
+        aria-label="Open Personal Information, Contacts, and Social Links"
+        className="group/info absolute bottom-[9%] left-3 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-flagship-border/60 bg-surface/90 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <TechIcon name="react" className="h-4 w-4 shrink-0" />
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-flagship-tint text-tier-flagship-tint-ink">
+          <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-flagship-text">
-            Core Stack
+            Personal Info
           </span>
-          <span className="text-xs font-semibold text-text-primary">
-            React · {PORTFOLIO.techStack.length} Tools
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-text-primary">
+            <span>Contacts &amp; Socials</span>
+            <ArrowUpRight className="h-3 w-3 text-tier-flagship-text" aria-hidden="true" />
           </span>
         </span>
-      </motion.a>
+      </motion.button>
 
       {/* Seamless Borderless Portrait Stage */}
       <div className="relative z-10 aspect-[24/25] w-full overflow-hidden">

@@ -20,6 +20,7 @@ import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { CertificationModal } from './components/ui/CertificationModal';
 import { AchievementModal } from './components/ui/AchievementModal';
+import { PersonalInfoModal } from './components/ui/PersonalInfoModal';
 import { CommandPalette } from './components/ui/CommandPalette';
 
 const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
@@ -35,6 +36,7 @@ export function App() {
     useState<AchievementItem | null>(null);
   const [activeAchievementPhotoIndex, setActiveAchievementPhotoIndex] =
     useState(0);
+  const [personalInfoOpen, setPersonalInfoOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
     'idle',
@@ -60,6 +62,7 @@ export function App() {
             : null;
       setActiveCertification(null);
       setActiveAchievement(null);
+      setPersonalInfoOpen(false);
       setActiveProject(project);
     },
     [],
@@ -82,6 +85,7 @@ export function App() {
             : null;
       setActiveProject(null);
       setActiveAchievement(null);
+      setPersonalInfoOpen(false);
       setActiveCertification(cert);
     },
     [],
@@ -108,6 +112,7 @@ export function App() {
             : null;
       setActiveProject(null);
       setActiveCertification(null);
+      setPersonalInfoOpen(false);
       setActiveAchievementPhotoIndex(photoIndex);
       setActiveAchievement(achievement);
     },
@@ -116,6 +121,29 @@ export function App() {
 
   const handleCloseAchievement = useCallback(() => {
     setActiveAchievement(null);
+    const trigger = modalTriggerRef.current;
+    modalTriggerRef.current = null;
+    restoreFocus(trigger);
+  }, [restoreFocus]);
+
+  const handleOpenPersonalInfo = useCallback(
+    (trigger?: HTMLElement | null) => {
+      modalTriggerRef.current =
+        trigger !== undefined
+          ? trigger
+          : document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      setActiveProject(null);
+      setActiveCertification(null);
+      setActiveAchievement(null);
+      setPersonalInfoOpen(true);
+    },
+    [],
+  );
+
+  const handleClosePersonalInfo = useCallback(() => {
+    setPersonalInfoOpen(false);
     const trigger = modalTriggerRef.current;
     modalTriggerRef.current = null;
     restoreFocus(trigger);
@@ -132,6 +160,7 @@ export function App() {
     setActiveProject(null);
     setActiveCertification(null);
     setActiveAchievement(null);
+    setPersonalInfoOpen(false);
     setPaletteOpen(true);
   }, []);
 
@@ -237,6 +266,7 @@ export function App() {
           previewMode={previewMode}
           copyStatus={copyStatus}
           onCopyEmail={handleCopyEmail}
+          onOpenPersonalInfo={handleOpenPersonalInfo}
         />
 
         <AboutSection previewMode={previewMode} />
@@ -286,6 +316,14 @@ export function App() {
         achievement={activeAchievement}
         initialPhotoIndex={activeAchievementPhotoIndex}
         onClose={handleCloseAchievement}
+      />
+
+      <PersonalInfoModal
+        open={personalInfoOpen}
+        previewMode={previewMode}
+        copyStatus={copyStatus}
+        onCopyEmail={handleCopyEmail}
+        onClose={handleClosePersonalInfo}
       />
 
       <CommandPalette

@@ -190,7 +190,15 @@ export interface ProjectItem {
   placeholderHint?: string;
 }
 
-export type SocialChannelId = 'github' | 'linkedin' | 'email' | 'resume';
+export type SocialChannelId =
+  | 'github'
+  | 'gmail'
+  | 'facebook'
+  | 'instagram'
+  | 'telegram'
+  | 'linkedin'
+  | 'email'
+  | 'resume';
 
 export interface SocialLinkItem {
   id: SocialChannelId;
@@ -209,7 +217,12 @@ export type ContactTopic =
 export interface PortfolioData {
   profile: {
     name: string;
+    fullName: string;
     handle: string;
+    age: string;
+    ageIsPlaceholder?: boolean;
+    country: string;
+    city: string;
     roleTag: string;
     heroEyebrow: string;
     heroLine1: string;
@@ -355,7 +368,13 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
 export const PORTFOLIO: PortfolioData = {
   profile: {
     name: 'Jhuvanie',
+    fullName: 'Jhuvanie A. Cagampang',
     handle: '@jhuvanie',
+    // EDIT: Replace with your exact age (e.g. '20 yrs old') and set ageIsPlaceholder: false
+    age: 'Set Age',
+    ageIsPlaceholder: true,
+    country: 'Philippines',
+    city: 'Digos City, Davao del Sur',
     roleTag: 'Full-Stack',
     heroEyebrow: "HI, I'M JHUVANIE",
     heroLine1: "I'M A FULL STACK",
@@ -374,15 +393,15 @@ export const PORTFOLIO: PortfolioData = {
       active: false,
       label: 'Open to internships & project collabs',
     },
-    // EDIT: Replace with your real public contact email and set emailIsPlaceholder: false
-    email: 'jhuvanie.dev@example.com',
+    // EDIT: Replace with your real Gmail address and set emailIsPlaceholder: false
+    email: 'jhuvanie.dev@gmail.com',
     emailIsPlaceholder: true,
     factStrip: [
       { label: 'Institution', value: 'UM Digos' },
       { label: 'Focus', value: 'Full-Stack & React' },
       { label: 'Location', value: 'Digos City, PH' },
     ],
-    // EDIT: Update hrefs with your live GitHub, LinkedIn, and hosted Resume PDF URL
+    // EDIT: Update hrefs & handles with your real GitHub, Gmail, Facebook, Instagram, Telegram, LinkedIn URLs and set isPlaceholder: false
     socials: [
       {
         id: 'github',
@@ -392,24 +411,38 @@ export const PORTFOLIO: PortfolioData = {
         isPlaceholder: true,
       },
       {
+        id: 'gmail',
+        label: 'Gmail',
+        handle: 'jhuvanie.dev@gmail.com',
+        href: 'mailto:jhuvanie.dev@gmail.com',
+        isPlaceholder: true,
+      },
+      {
+        id: 'facebook',
+        label: 'Facebook',
+        handle: 'Jhuvanie Cagampang',
+        href: 'https://facebook.com/jhuvanie',
+        isPlaceholder: true,
+      },
+      {
+        id: 'instagram',
+        label: 'Instagram',
+        handle: '@jhuvanie',
+        href: 'https://instagram.com/jhuvanie',
+        isPlaceholder: true,
+      },
+      {
+        id: 'telegram',
+        label: 'Telegram',
+        handle: '@jhuvanie',
+        href: 'https://t.me/jhuvanie',
+        isPlaceholder: true,
+      },
+      {
         id: 'linkedin',
         label: 'LinkedIn',
         handle: 'in/jhuvanie',
         href: 'https://linkedin.com/in/jhuvanie',
-        isPlaceholder: true,
-      },
-      {
-        id: 'email',
-        label: 'Email',
-        handle: 'Direct mailto',
-        href: 'mailto:jhuvanie.dev@example.com',
-        isPlaceholder: true,
-      },
-      {
-        id: 'resume',
-        label: 'Resume PDF',
-        handle: 'Download CV',
-        href: '#contacts',
         isPlaceholder: true,
       },
     ],

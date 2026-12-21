@@ -5,17 +5,9 @@ import {
   Check,
   Clock,
   Copy,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
   Send,
 } from 'lucide-react';
-import {
-  PORTFOLIO,
-  type ContactTopic,
-  type SocialChannelId,
-} from '../../data/portfolio';
+import { PORTFOLIO, type ContactTopic } from '../../data/portfolio';
 import {
   DURATIONS,
   EASE_CRISP,
@@ -25,6 +17,7 @@ import {
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { ScrollBand, ScrollDepthColumn } from '../ui/ScrollMotion';
+import { SocialIcon } from '../ui/SocialIcon';
 
 interface ContactSectionProps {
   previewMode: boolean;
@@ -50,19 +43,6 @@ function formatManilaTime(timezone: string): string {
     }).format(new Date());
   } catch {
     return 'UTC+8 (PH)';
-  }
-}
-
-function SocialIcon({ id }: { id: SocialChannelId }) {
-  switch (id) {
-    case 'github':
-      return <Github className="h-4 w-4" aria-hidden="true" />;
-    case 'linkedin':
-      return <Linkedin className="h-4 w-4" aria-hidden="true" />;
-    case 'email':
-      return <Mail className="h-4 w-4" aria-hidden="true" />;
-    case 'resume':
-      return <FileText className="h-4 w-4" aria-hidden="true" />;
   }
 }
 
