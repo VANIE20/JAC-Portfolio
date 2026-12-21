@@ -85,6 +85,11 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
     'University of Mindanao Digos City',
   );
   assert.equal(PORTFOLIO.profile.timezone, 'Asia/Manila');
+  assert.match(PORTFOLIO.about.whoIAm, /BSIT/i);
+  assert.match(PORTFOLIO.about.whoIAm, /computer networking/i);
+  assert.doesNotMatch(PORTFOLIO.about.whoIAm, /Digos|Matanao/i);
+  assert.ok(!PORTFOLIO.about.focusPillars.includes('Windows Systems'));
+  assert.ok(PORTFOLIO.about.focusPillars.includes('Computer Networking'));
 
   const shipped = PORTFOLIO.projects.filter((project) => !project.isPlaceholder);
   const placeholders = PORTFOLIO.projects.filter((project) => project.isPlaceholder);

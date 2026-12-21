@@ -269,6 +269,8 @@ export interface PortfolioData {
     socials: SocialLinkItem[];
   };
   about: {
+    whoIAm: string;
+    approach: string;
     paragraphs: string[];
     focusPillars: string[];
     courseworkNote: string;
@@ -507,13 +509,22 @@ export const PORTFOLIO: PortfolioData = {
   },
 
   about: {
+    whoIAm:
+      "I'm Jhuvanie A. Cagampang, a Bachelor of Science in Information Technology (BSIT) student with a strong passion for software development and computer networking. I enjoy building responsive web and mobile applications, exploring emerging technologies, and strengthening practical engineering skills through hands-on projects and networking labs.",
+    approach:
+      'I start by understanding real-world workflows and the people who rely on a system every day. From clean data models and maintainable full-stack code to dependable network setups, I focus on building software that feels fast, intuitive, and reliable—then refine every detail through testing, feedback, and collaboration.',
     paragraphs: [
-      'I am Jhuvanie A. Cagampang, a 3rd Year College student developer at University of Mindanao Digos College (UMDC) and proud Senior High School graduate of Matanao National High School (With Honors, ICT/CSS) from Matanao, Davao del Sur. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a live gym management system, a tournament bracket platform for local organizers, or a hardware-safe Windows utility.',
-      'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and community environments.',
+      "I'm Jhuvanie A. Cagampang, a Bachelor of Science in Information Technology (BSIT) student with a strong passion for software development and computer networking. I enjoy building responsive web and mobile applications, exploring emerging technologies, and strengthening practical engineering skills through hands-on projects and networking labs.",
+      'I start by understanding real-world workflows and the people who rely on a system every day. From clean data models and maintainable full-stack code to dependable network setups, I focus on building software that feels fast, intuitive, and reliable—then refine every detail through testing, feedback, and collaboration.',
     ],
-    focusPillars: ['Full-Stack Web', 'React & TypeScript', 'Windows Systems'],
+    focusPillars: [
+      'Full-Stack Web',
+      'React & TypeScript',
+      'Mobile Development',
+      'Computer Networking',
+    ],
     courseworkNote:
-      'Focused on full-stack web engineering, database systems, and computer systems servicing—building on a Senior High School ICT/CSS foundation at Matanao National High School.',
+      'Bachelor of Science in Information Technology (BSIT) — focused on software development, web & mobile applications, databases, and computer networking.',
     courseworkIsPlaceholder: false,
   },
 

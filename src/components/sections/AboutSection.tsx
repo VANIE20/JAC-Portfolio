@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { GraduationCap } from 'lucide-react';
 import {
   PORTFOLIO,
   TECH_CATEGORIES,
@@ -15,15 +14,14 @@ import {
   scrollSlideRightVariants,
   scrollStaggerContainerVariants,
 } from '../../lib/motion';
-import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { TechIcon } from '../ui/TechIcon';
-import { ScrollBand, ScrollDepthColumn } from '../ui/ScrollMotion';
+import { ScrollBand } from '../ui/ScrollMotion';
 
 interface AboutSectionProps {
   previewMode: boolean;
 }
 
-export function AboutSection({ previewMode }: AboutSectionProps) {
+export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
   const [activeCategory, setActiveCategory] = useState<TechFilter>('All');
   const shouldReduceMotion = useReducedMotion();
 
@@ -77,103 +75,56 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
         <ScrollBand travel={28}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
-              About &amp; Technical Stack
+              About Me
             </p>
             <h2
               id="about-heading"
-              className="mt-2 text-[1.625rem] font-semibold leading-[1.18] tracking-[-0.025em] text-text-primary lg:text-[2.125rem]"
+              className="mt-2 max-w-[26ch] text-[1.625rem] font-semibold leading-[1.18] tracking-[-0.025em] text-text-primary lg:text-[2.125rem]"
             >
-              Engineering practical software from UM Digos.
+              Building practical web, mobile, and networked systems.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <motion.div
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            <motion.article
               variants={scrollSlideLeftVariants}
               initial={shouldReduceMotion ? 'visible' : 'hidden'}
               whileInView="visible"
               viewport={SCROLL_VIEWPORT}
-              className="space-y-4 text-base leading-[1.65] text-text-secondary lg:col-span-7 lg:text-[1.0625rem]"
+              className="rounded-2xl border border-border-subtle bg-surface/70 p-6 sm:p-7"
             >
-              {PORTFOLIO.about.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="max-w-[65ch]">
-                  {paragraph}
-                </p>
-              ))}
-            </motion.div>
-
-            <ScrollDepthColumn offset={22} className="lg:col-span-5">
-              <motion.aside
-                variants={scrollSlideRightVariants}
-                initial={shouldReduceMotion ? 'visible' : 'hidden'}
-                whileInView="visible"
-                viewport={SCROLL_VIEWPORT}
-                aria-label="Education and engineering focus"
-                className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7"
-              >
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
+                <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary sm:text-xl">
+                  Who I Am
+                </h3>
+                <span className="font-mono text-xs font-medium text-tier-flagship-text">
+                  01
                 </span>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                    {PORTFOLIO.profile.institution}
-                  </h3>
-                  <p className="text-sm font-medium text-text-secondary">
-                    {PORTFOLIO.profile.yearLevel} · {PORTFOLIO.profile.location}
-                  </p>
-                </div>
               </div>
+              <p className="mt-4 text-base leading-[1.72] text-text-secondary lg:text-[1.03125rem]">
+                {PORTFOLIO.about.whoIAm}
+              </p>
+            </motion.article>
 
-              <div className="space-y-1.5 rounded-xl border border-border-subtle bg-canvas/80 p-3.5">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
-                  Senior High School Graduate
-                </p>
-                <p className="text-sm font-semibold text-text-primary">
-                  {PORTFOLIO.profile.highSchool}
-                </p>
-                <p className="font-mono text-[11px] text-text-muted">
-                  With Honors · ICT / Computer Systems Servicing
-                </p>
+            <motion.article
+              variants={scrollSlideRightVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="rounded-2xl border border-border-subtle bg-surface/70 p-6 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
+                <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary sm:text-xl">
+                  My Approach
+                </h3>
+                <span className="font-mono text-xs font-medium text-tier-live-dot">
+                  02
+                </span>
               </div>
-
-              <div className="space-y-2">
-                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
-                  Focus Pillars
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {PORTFOLIO.about.focusPillars.map((pillar) => (
-                    <li
-                      key={pillar}
-                      className="rounded-lg border border-border-subtle bg-subtle px-3 py-1 text-sm font-medium text-text-primary"
-                    >
-                      {pillar}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {(!PORTFOLIO.about.courseworkIsPlaceholder || !previewMode) && (
-                <div
-                  className={`space-y-2 rounded-xl border bg-canvas/80 p-4 ${
-                    PORTFOLIO.about.courseworkIsPlaceholder
-                      ? 'border-dashed border-tier-placeholder-border'
-                      : 'border-border-subtle'
-                  }`}
-                >
-                  {PORTFOLIO.about.courseworkIsPlaceholder && (
-                    <PlaceholderHint
-                      text="Editable coursework note"
-                      previewMode={previewMode}
-                    />
-                  )}
-                  <p className="text-sm leading-[1.6] text-text-secondary">
-                    {PORTFOLIO.about.courseworkNote}
-                  </p>
-                </div>
-              )}
-              </motion.aside>
-            </ScrollDepthColumn>
+              <p className="mt-4 text-base leading-[1.72] text-text-secondary lg:text-[1.03125rem]">
+                {PORTFOLIO.about.approach}
+              </p>
+            </motion.article>
           </div>
 
           <div className="mt-14 space-y-6">
@@ -304,6 +255,42 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                 </AnimatePresence>
               </motion.div>
             )}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-4 border-t border-border-subtle pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="max-w-[30ch] shrink-0 space-y-0.5">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-text-muted">
+                Focus Pillars
+              </p>
+              <p className="text-sm text-text-secondary">
+                Core areas across software and networking.
+              </p>
+            </div>
+            <ul
+              aria-label="Core engineering focus pillars"
+              className="flex flex-wrap gap-2 lg:justify-end"
+            >
+              {PORTFOLIO.about.focusPillars.map((pillar, idx) => (
+                <li
+                  key={pillar}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-border"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      idx === 0
+                        ? 'bg-tier-flagship-text'
+                        : idx === 1
+                          ? 'bg-tier-live-dot'
+                          : idx === 2
+                            ? 'bg-tier-featured-tint-ink'
+                            : 'bg-text-muted'
+                    }`}
+                  />
+                  <span>{pillar}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </ScrollBand>
       </div>
