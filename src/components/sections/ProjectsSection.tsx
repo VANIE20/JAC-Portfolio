@@ -64,8 +64,8 @@ export function ProjectsSection({
           whileInView="visible"
           viewport={SCROLL_VIEWPORT}
         >
-          <div className="mb-10 flex flex-col gap-6 lg:mb-12 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2">
+          <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+            <div className="min-w-0 max-w-[50ch] space-y-2">
               <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
                 Selected Builds
               </p>
@@ -83,7 +83,7 @@ export function ProjectsSection({
                   {countLabel}
                 </span>
               </div>
-              <p className="max-w-[60ch] text-base text-text-secondary">
+              <p className="text-base text-text-secondary">
                 Shipped React web platforms, procedural 3D tooling, and
                 hardware-safe Windows utilities—plus editable draft slots.
               </p>
@@ -92,7 +92,7 @@ export function ProjectsSection({
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-1"
+              className="no-scrollbar -mx-1 flex shrink-0 items-center gap-1.5 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
             >
               {availableCategories.map((category) => {
                 const isSelected = activeFilter === category;

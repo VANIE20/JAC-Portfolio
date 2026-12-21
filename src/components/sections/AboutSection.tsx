@@ -124,8 +124,8 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
           </div>
 
           <div className="mt-14 space-y-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="space-y-1">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+              <div className="min-w-0 max-w-[46ch] space-y-1">
                 <div className="flex items-baseline gap-2.5">
                   <h3 className="text-xl font-semibold tracking-[-0.015em] text-text-primary">
                     Tech Stack
@@ -137,7 +137,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                     {String(visibleTech.length).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-sm text-text-secondary">
+                <p className="text-sm leading-[1.6] text-text-secondary">
                   React-first frontend ecosystem backed by full-stack, mobile,
                   database, AI workflow, and QA tooling.
                 </p>
@@ -146,7 +146,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               <div
                 role="tablist"
                 aria-label="Filter tech stack by category"
-                className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-1"
+                className="no-scrollbar -mx-1 flex shrink-0 items-center gap-1.5 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
               >
                 {TECH_CATEGORIES.map((category) => {
                   const isSelected = activeCategory === category;
