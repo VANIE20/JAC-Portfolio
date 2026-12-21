@@ -263,7 +263,7 @@ export function PersonalInfoModal({
 
                   {hidePlaceholderEmail ? (
                     <p className="mt-1.5 text-xs text-text-secondary">
-                      Use the contact form below.
+                      Email details will be published soon.
                     </p>
                   ) : (
                     <>
@@ -351,8 +351,7 @@ export function PersonalInfoModal({
 
                 {visibleSocials.length === 0 ? (
                   <p className="rounded-xl border border-border-subtle bg-canvas p-4 text-sm text-text-secondary">
-                    Public social links are being finalized. Send a message
-                    using the Contacts section below.
+                    Public social links are being finalized.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -390,7 +389,7 @@ export function PersonalInfoModal({
                 )}
               </div>
 
-              {/* Footer Jump to Contact Form */}
+              {/* Footer Jump to Contacts Section */}
               <div className="flex items-center justify-end border-t border-border-subtle pt-4">
                 <a
                   href="#contacts"
@@ -398,7 +397,7 @@ export function PersonalInfoModal({
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Go to Contact Form</span>
+                  <span>View Contacts Section</span>
                 </a>
               </div>
             </div>

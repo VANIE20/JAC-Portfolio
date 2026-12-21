@@ -519,7 +519,7 @@ test('Recruiter Preview Mode hides placeholder email, mailto, and social destina
 
   const contactNormalized = contactSource.replace(/\s+/g, ' ');
 
-  // ContactSection must gate placeholder email display, mailto submission, and placeholder socials in Preview Mode
+  // ContactSection must gate placeholder email display and placeholder socials in Preview Mode (form intentionally removed)
   assert.match(
     contactNormalized,
     /previewMode && PORTFOLIO\.profile\.emailIsPlaceholder/,
@@ -527,13 +527,13 @@ test('Recruiter Preview Mode hides placeholder email, mailto, and social destina
   );
   assert.match(
     contactNormalized,
-    /Direct email will be published once contact details are finalized\. Use the inquiry form to draft a message\./,
+    /Direct email will be published once contact details are finalized\./,
     'ContactSection must render the recruiter-safe direct email notice in Preview Mode',
   );
-  assert.match(
+  assert.doesNotMatch(
     contactNormalized,
-    /Inquiry draft ready \(\{topic\}\) — direct email will be connected once published\./,
-    'ContactSection must render the recruiter-safe Emerald draft confirmation when email is placeholder in Preview Mode',
+    /<form\b/,
+    'ContactSection should spotlight direct contacts and channels without the inquiry form',
   );
   assert.match(
     contactNormalized,
