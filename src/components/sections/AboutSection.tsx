@@ -69,11 +69,11 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <ScrollBand travel={28}>
-          <div className="mb-10 lg:mb-12">
+          <div className="mb-8 lg:mb-10">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               About Me
             </p>
@@ -85,7 +85,7 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
             <motion.article
               variants={scrollSlideLeftVariants}
               initial={shouldReduceMotion ? 'visible' : 'hidden'}
@@ -101,7 +101,7 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
                   01
                 </span>
               </div>
-              <p className="mt-4 text-base leading-[1.72] text-text-secondary lg:text-[1.03125rem]">
+              <p className="mt-4 text-justify text-base leading-[1.72] hyphens-auto text-text-secondary lg:text-[1.03125rem]">
                 {PORTFOLIO.about.whoIAm}
               </p>
             </motion.article>
@@ -121,13 +121,49 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
                   02
                 </span>
               </div>
-              <p className="mt-4 text-base leading-[1.72] text-text-secondary lg:text-[1.03125rem]">
+              <p className="mt-4 text-justify text-base leading-[1.72] hyphens-auto text-text-secondary lg:text-[1.03125rem]">
                 {PORTFOLIO.about.approach}
               </p>
             </motion.article>
           </div>
 
-          <div className="mt-14 space-y-6">
+          <div className="mt-8 flex flex-col gap-4 border-y border-border-subtle py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="max-w-[30ch] shrink-0 space-y-0.5">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-text-muted">
+                Focus Pillars
+              </p>
+              <p className="text-sm text-text-secondary">
+                Core areas across software and networking.
+              </p>
+            </div>
+            <ul
+              aria-label="Core engineering focus pillars"
+              className="flex flex-wrap gap-2 lg:justify-end"
+            >
+              {PORTFOLIO.about.focusPillars.map((pillar, idx) => (
+                <li
+                  key={pillar}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-border"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      idx === 0
+                        ? 'bg-tier-flagship-text'
+                        : idx === 1
+                          ? 'bg-tier-live-dot'
+                          : idx === 2
+                            ? 'bg-tier-featured-tint-ink'
+                            : 'bg-text-muted'
+                    }`}
+                  />
+                  <span>{pillar}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-10 space-y-6">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
               <div className="min-w-0 max-w-[46ch] space-y-1">
                 <div className="flex items-baseline gap-2.5">
@@ -255,42 +291,6 @@ export function AboutSection({ previewMode: _previewMode }: AboutSectionProps) {
                 </AnimatePresence>
               </motion.div>
             )}
-          </div>
-
-          <div className="mt-10 flex flex-col gap-4 border-t border-border-subtle pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-            <div className="max-w-[30ch] shrink-0 space-y-0.5">
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-text-muted">
-                Focus Pillars
-              </p>
-              <p className="text-sm text-text-secondary">
-                Core areas across software and networking.
-              </p>
-            </div>
-            <ul
-              aria-label="Core engineering focus pillars"
-              className="flex flex-wrap gap-2 lg:justify-end"
-            >
-              {PORTFOLIO.about.focusPillars.map((pillar, idx) => (
-                <li
-                  key={pillar}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-border"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      idx === 0
-                        ? 'bg-tier-flagship-text'
-                        : idx === 1
-                          ? 'bg-tier-live-dot'
-                          : idx === 2
-                            ? 'bg-tier-featured-tint-ink'
-                            : 'bg-text-muted'
-                    }`}
-                  />
-                  <span>{pillar}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </ScrollBand>
       </div>

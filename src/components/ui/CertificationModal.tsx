@@ -301,7 +301,7 @@ export function CertificationModal({
                 </div>
               )}
 
-              <p className="text-base leading-[1.65] text-text-secondary">
+              <p className="text-justify text-base leading-[1.65] hyphens-auto text-text-secondary">
                 {certification.summary}
               </p>
 

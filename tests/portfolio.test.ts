@@ -100,6 +100,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const sigla = PORTFOLIO.projects.find((project) => project.id === 'sigla-gymko');
   assert.ok(sigla, 'SIGLA deployed project must exist');
   assert.equal(sigla.group, 'deployed');
+  assert.equal(sigla.tier, 'standard');
   assert.equal(sigla.deployedAt, 'MMA Fitness Gym');
   assert.equal(sigla.deployedDate, 'December 17, 2026');
   assert.equal(sigla.coverImage, '/SIGLA.png');
@@ -656,6 +657,11 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
   assert.doesNotMatch(contribSource, /<ContributionLogo/, 'ContributionsSection must keep ContributionLogo boxes removed');
   assert.match(certsSource, /<CertificationVisualHeader/, 'CertificationsSection must render CertificationVisualHeader');
   assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');
+  assert.match(
+    expSource,
+    /const showTimeline = visibleExperience\.length > 1/,
+    'ExperienceSection must hide timeline rail, dot, and left padding when only one entry is visible',
+  );
 });
 
 test('Bi-directional ScrollMotion binds continuously to scroll progress and respects reduced motion', () => {

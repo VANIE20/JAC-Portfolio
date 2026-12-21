@@ -62,11 +62,11 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <ScrollBand travel={24}>
-          <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+          <div className="mb-8 flex flex-col gap-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
             <div className="min-w-0 max-w-[50ch] space-y-2">
               <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
                 Selected Builds
@@ -137,7 +137,7 @@ export function ProjectsSection({
               </button>
             </div>
           ) : (
-            <div className="space-y-14">
+            <div className="space-y-12">
               {deployedProjects.length > 0 && (
                 <div aria-labelledby="deployed-projects-heading">
                   <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3.5">

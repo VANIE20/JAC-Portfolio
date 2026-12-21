@@ -995,7 +995,7 @@ export const PORTFOLIO: PortfolioData = {
         'System Integration and Architecture production build certified and deployed at MMA Fitness Gym on December 17, 2026—streamlining membership management, automating RFID-based member check-ins, and supporting daily fitness monitoring.',
       group: 'deployed',
       category: 'Web Apps',
-      tier: 'live',
+      tier: 'standard',
       year: '2026',
       role: 'Full-Stack Developer',
       deployedAt: 'MMA Fitness Gym',

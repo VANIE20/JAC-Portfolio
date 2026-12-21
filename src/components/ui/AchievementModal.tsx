@@ -290,7 +290,7 @@ export function AchievementModal({
             {/* Story & Credits */}
             <div className="mt-5 space-y-4">
               {achievement.detail && (
-                <p className="text-[0.9375rem] leading-[1.7] text-text-secondary">
+                <p className="text-justify text-[0.9375rem] leading-[1.7] hyphens-auto text-text-secondary">
                   {achievement.detail}
                 </p>
               )}
@@ -315,7 +315,7 @@ export function AchievementModal({
               )}
 
               {achievement.bullets && achievement.bullets.length > 0 && (
-                <ul className="space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
+                <ul className="space-y-2 text-justify text-[0.9375rem] leading-[1.65] hyphens-auto text-text-secondary">
                   {achievement.bullets.map((bullet) => (
                     <li key={bullet} className="flex gap-2.5">
                       <span

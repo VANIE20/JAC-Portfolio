@@ -83,11 +83,11 @@ export function ContactSection({
     <section
       id="contacts"
       aria-labelledby="contacts-heading"
-      className="scroll-mt-20 overflow-x-clip py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <ScrollBand travel={26}>
-          <div className="mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
                 Get in Touch

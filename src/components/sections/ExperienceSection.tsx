@@ -51,16 +51,17 @@ export function ExperienceSection({
 
   const allHidden =
     visibleExperience.length === 0 && visibleAchievements.length === 0;
+  const showTimeline = visibleExperience.length > 1;
 
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <ScrollBand travel={26}>
-          <div className="mb-10 lg:mb-12">
+          <div className="mb-8 lg:mb-10">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Experience &amp; Honors
             </p>
@@ -98,7 +99,7 @@ export function ExperienceSection({
               </a>
             </div>
           ) : (
-            <div className="space-y-14 lg:space-y-16">
+            <div className="space-y-10 lg:space-y-12">
               {/* Band 1: Full-width Experience Timeline (no sidebar height mismatch) */}
               {visibleExperience.length === 0 ? (
                 <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
@@ -122,7 +123,7 @@ export function ExperienceSection({
                 </div>
               ) : (
                 <div ref={timelineRef} className="relative">
-                  {visibleExperience.length > 1 && (
+                  {showTimeline && (
                     <>
                       {/* Base hairline track aligned dot-center to dot-center (x = 6px, starts at first dot y = 30px) */}
                       <span
@@ -147,7 +148,9 @@ export function ExperienceSection({
                     initial={shouldReduceMotion ? 'visible' : 'hidden'}
                     whileInView="visible"
                     viewport={SCROLL_VIEWPORT}
-                    className="space-y-6 pl-7 sm:pl-9"
+                    className={
+                      showTimeline ? 'space-y-6 pl-7 sm:pl-9' : 'space-y-6'
+                    }
                   >
                     {visibleExperience.map((item, index) => (
                       <motion.li
@@ -155,14 +158,16 @@ export function ExperienceSection({
                         variants={scrollStaggerItemVariants}
                         className="relative"
                       >
-                        <span
-                          aria-hidden="true"
-                          className={`absolute top-[24px] -left-[28px] z-10 h-3 w-3 rounded-full ring-4 ring-canvas sm:-left-[36px] ${
-                            index === 0
-                              ? 'bg-tier-flagship-bg'
-                              : 'border-2 border-tier-flagship-text/70 bg-canvas'
-                          }`}
-                        />
+                        {showTimeline && (
+                          <span
+                            aria-hidden="true"
+                            className={`absolute top-[24px] -left-[28px] z-10 h-3 w-3 rounded-full ring-4 ring-canvas sm:-left-[36px] ${
+                              index === 0
+                                ? 'bg-tier-flagship-bg'
+                                : 'border-2 border-tier-flagship-text/70 bg-canvas'
+                            }`}
+                          />
+                        )}
                         <ScrollCardReveal index={index}>
                           <article
                             className={`rounded-2xl border bg-surface p-6 shadow-card transition-colors hover:border-border-hover ${
@@ -200,7 +205,7 @@ export function ExperienceSection({
                               </p>
                             </div>
 
-                            <ul className="mt-4 space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
+                            <ul className="mt-4 space-y-2 text-justify text-[0.9375rem] leading-[1.65] hyphens-auto text-text-secondary">
                               {item.bullets.map((bullet) => (
                                 <li key={bullet} className="flex gap-2.5">
                                   <span
@@ -302,7 +307,7 @@ export function ExperienceSection({
               {visibleAchievements.length > 0 && (
                 <div
                   aria-label="Achievements and honors"
-                  className="border-t border-border-subtle pt-12 lg:pt-14"
+                  className="border-t border-border-subtle pt-10 lg:pt-12"
                 >
                   <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -461,7 +466,7 @@ export function ExperienceSection({
                                   </p>
                                 )}
 
-                                <p className="mt-2.5 text-sm leading-[1.6] text-text-secondary">
+                                <p className="mt-2.5 text-justify text-sm leading-[1.65] hyphens-auto text-text-secondary">
                                   {achievement.detail}
                                 </p>
 

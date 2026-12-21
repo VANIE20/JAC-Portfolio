@@ -142,7 +142,7 @@ export function ProjectCard({
             )}
           </div>
 
-          <p className="max-w-[65ch] text-[0.9375rem] leading-[1.65] text-text-secondary">
+          <p className="max-w-[65ch] text-justify text-[0.9375rem] leading-[1.65] hyphens-auto text-text-secondary">
             {project.summary}
           </p>
 

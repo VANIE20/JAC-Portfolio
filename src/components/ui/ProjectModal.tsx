@@ -342,7 +342,7 @@ export function ProjectModal({
                 />
               )}
 
-              <p className="text-base leading-[1.65] text-text-secondary">
+              <p className="text-justify text-base leading-[1.65] hyphens-auto text-text-secondary">
                 {project.summary}
               </p>
 
@@ -367,7 +367,7 @@ export function ProjectModal({
                 <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-tier-flagship-tint-ink">
                   Architecture Note
                 </h3>
-                <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-text-secondary">
+                <p className="mt-1.5 text-justify text-[0.9375rem] leading-[1.6] hyphens-auto text-text-secondary">
                   {project.architectureNote}
                 </p>
               </div>

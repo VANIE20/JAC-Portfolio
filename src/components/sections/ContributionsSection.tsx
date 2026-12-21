@@ -52,11 +52,11 @@ export function ContributionsSection({
     <section
       id="contributions"
       aria-labelledby="contributions-heading"
-      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <ScrollBand travel={28}>
-          <div className="mb-10 lg:mb-12">
+          <div className="mb-8 lg:mb-10">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Open Source &amp; Community
             </p>
@@ -130,7 +130,7 @@ export function ContributionsSection({
                             <span>{item.venue}</span>
                           </p>
                         )}
-                        <p className="max-w-[65ch] text-sm leading-[1.6] text-text-secondary">
+                        <p className="max-w-[65ch] text-justify text-sm leading-[1.65] hyphens-auto text-text-secondary">
                           {item.summary}
                         </p>
 
