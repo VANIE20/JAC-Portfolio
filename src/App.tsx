@@ -9,7 +9,6 @@ import { useTheme } from './lib/useTheme';
 import { useActiveSection } from './lib/useActiveSection';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
-import { ScrollCompass } from './components/layout/ScrollCompass';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
@@ -228,8 +227,6 @@ export function App() {
       </main>
 
       <Footer />
-
-      <ScrollCompass activeSection={activeSection} />
 
       <ProjectModal
         project={activeProject}
