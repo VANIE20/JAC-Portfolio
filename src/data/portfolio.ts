@@ -346,7 +346,7 @@ export const PORTFOLIO: PortfolioData = {
     handle: '@jhuvanie',
     roleTag: 'Full-Stack',
     heroEyebrow: "HI, I'M JHUVANIE",
-    heroLine1: 'FULL STACK',
+    heroLine1: "I'M A FULL STACK",
     heroLine2: 'DEVELOPER',
     headline: 'Jhuvanie — Full-stack web apps & practical systems software.',
     subheadline:

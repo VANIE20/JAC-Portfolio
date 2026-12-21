@@ -66,7 +66,7 @@ test('v3 Studio-Minimalist stylesheets retire all legacy pastel-* tokens', () =>
 
 test('portfolio data preserves real projects, flagship uniqueness, and editable draft slots', () => {
   assert.equal(PORTFOLIO.profile.name, 'Jhuvanie');
-  assert.equal(PORTFOLIO.profile.heroLine1, 'FULL STACK');
+  assert.equal(PORTFOLIO.profile.heroLine1, "I'M A FULL STACK");
   assert.equal(PORTFOLIO.profile.heroLine2, 'DEVELOPER');
   assert.equal(PORTFOLIO.profile.availability.active, false);
   assert.equal(

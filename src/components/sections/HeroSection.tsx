@@ -74,9 +74,11 @@ export function HeroSection({
               </p>
               <h1
                 id="hero-heading"
-                className="font-sans text-[2.625rem] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] text-text-primary sm:text-[3.5rem] md:text-[3.25rem] lg:text-[4.5rem]"
+                className="font-sans text-[2.125rem] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-text-primary sm:text-[3.125rem] md:text-[2.75rem] lg:text-[3.875rem]"
               >
-                {PORTFOLIO.profile.heroLine1}
+                <span className="whitespace-nowrap">
+                  {PORTFOLIO.profile.heroLine1}
+                </span>
                 <br />
                 {PORTFOLIO.profile.heroLine2}
                 <span className="text-tier-flagship-text">.</span>
