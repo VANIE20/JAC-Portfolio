@@ -15,16 +15,6 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem, trigger: HTMLElement | null) => void;
 }
 
-function getGroupSpanClass(project: ProjectItem, groupCount: number): string {
-  if (groupCount === 1) {
-    return 'md:col-span-2';
-  }
-  if (project.tier === 'flagship' && groupCount % 2 === 1) {
-    return 'md:col-span-2';
-  }
-  return '';
-}
-
 export function ProjectsSection({
   previewMode,
   onSelectProject,
@@ -174,10 +164,10 @@ export function ProjectsSection({
                           index={index}
                           previewMode={previewMode}
                           onSelect={onSelectProject}
-                          className={getGroupSpanClass(
-                            project,
-                            deployedProjects.length,
-                          )}
+                          horizontal={deployedProjects.length === 1}
+                          className={
+                            deployedProjects.length === 1 ? 'md:col-span-2' : ''
+                          }
                         />
                       ))}
                     </AnimatePresence>
@@ -208,7 +198,13 @@ export function ProjectsSection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div
+                    className={`grid grid-cols-1 gap-5 ${
+                      personalSchoolProjects.length === 3
+                        ? 'md:grid-cols-2 lg:grid-cols-3'
+                        : 'md:grid-cols-2'
+                    }`}
+                  >
                     <AnimatePresence mode="popLayout">
                       {personalSchoolProjects.map((project, index) => (
                         <ProjectCard
@@ -217,10 +213,12 @@ export function ProjectsSection({
                           index={index}
                           previewMode={previewMode}
                           onSelect={onSelectProject}
-                          className={getGroupSpanClass(
-                            project,
-                            personalSchoolProjects.length,
-                          )}
+                          horizontal={personalSchoolProjects.length === 1}
+                          className={
+                            personalSchoolProjects.length === 1
+                              ? 'md:col-span-2'
+                              : ''
+                          }
                         />
                       ))}
                     </AnimatePresence>

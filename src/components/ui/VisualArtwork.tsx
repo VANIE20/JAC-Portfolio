@@ -128,6 +128,7 @@ interface ProjectVisualCoverProps {
   isPlaceholder?: boolean;
   previewMode?: boolean;
   compact?: boolean;
+  horizontal?: boolean;
 }
 
 export function ProjectVisualCover({
@@ -137,26 +138,24 @@ export function ProjectVisualCover({
   coverFit = 'cover',
   coverBg,
   logoUrl,
-  isFlagship = false,
   isPlaceholder = false,
   previewMode = false,
   compact = false,
+  horizontal = false,
 }: ProjectVisualCoverProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showCoverImg = Boolean(coverImage && !imgFailed);
 
-  const aspectClass = compact
-    ? 'aspect-[16/9]'
-    : showCoverImg
-      ? 'aspect-[16/9]'
-      : isFlagship
-        ? 'aspect-[16/9] lg:aspect-[21/8]'
-        : 'aspect-[16/9]';
+  const sizeClass = horizontal
+    ? 'h-48 w-full border-b border-border-subtle md:h-full md:min-h-[240px] md:border-r md:border-b-0'
+    : compact
+      ? 'aspect-[16/9] max-h-[300px] w-full border-b border-border-subtle'
+      : 'aspect-[16/10] max-h-[240px] w-full border-b border-border-subtle';
 
   return (
     <div
       style={showCoverImg && coverBg ? { backgroundColor: coverBg } : undefined}
-      className={`relative w-full overflow-hidden border-b border-border-subtle bg-canvas ${aspectClass}`}
+      className={`relative overflow-hidden bg-canvas ${sizeClass}`}
     >
       {showCoverImg ? (
         <img
@@ -166,7 +165,7 @@ export function ProjectVisualCover({
           onError={() => setImgFailed(true)}
           className={`h-full w-full ${
             coverFit === 'contain'
-              ? 'object-contain p-6 sm:p-8'
+              ? 'object-contain p-5 sm:p-7'
               : 'object-cover object-top'
           } motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none`}
         />

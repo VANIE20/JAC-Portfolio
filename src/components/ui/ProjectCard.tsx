@@ -19,6 +19,7 @@ interface ProjectCardProps {
   index?: number;
   previewMode: boolean;
   onSelect: (project: ProjectItem, trigger: HTMLElement | null) => void;
+  horizontal?: boolean;
   className?: string;
 }
 
@@ -27,6 +28,7 @@ export function ProjectCard({
   index = 0,
   previewMode,
   onSelect,
+  horizontal = false,
   className = '',
 }: ProjectCardProps) {
   const isPlaceholder = Boolean(project.isPlaceholder);
@@ -58,7 +60,11 @@ export function ProjectCard({
       style={
         shouldReduceMotion ? undefined : { y: scrollY, scale: scrollScale }
       }
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors duration-150 will-change-transform ${
+      className={`group relative overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors duration-150 will-change-transform ${
+        horizontal
+          ? 'grid grid-cols-1 md:grid-cols-12'
+          : 'flex h-full flex-col justify-between'
+      } ${
         isPlaceholder
           ? 'border-dashed border-tier-placeholder-border'
           : isFlagship
@@ -67,24 +73,31 @@ export function ProjectCard({
       } ${className}`}
     >
       {/* Crisp top Cobalt accent bar for Flagship project only */}
-      {isFlagship && (
+      {isFlagship && !horizontal && (
         <div aria-hidden="true" className="h-1 w-full bg-tier-flagship-bg" />
       )}
 
       {/* Bespoke Studio Visual Cover & Project Brand Logo */}
-      <ProjectVisualCover
-        projectId={project.id}
-        title={project.title}
-        coverImage={project.coverImage}
-        coverFit={project.coverFit}
-        coverBg={project.coverBg}
-        logoUrl={project.logoUrl}
-        isFlagship={isFlagship}
-        isPlaceholder={isPlaceholder}
-        previewMode={previewMode}
-      />
+      <div className={horizontal ? 'md:col-span-5' : undefined}>
+        <ProjectVisualCover
+          projectId={project.id}
+          title={project.title}
+          coverImage={project.coverImage}
+          coverFit={project.coverFit}
+          coverBg={project.coverBg}
+          logoUrl={project.logoUrl}
+          isFlagship={isFlagship}
+          isPlaceholder={isPlaceholder}
+          previewMode={previewMode}
+          horizontal={horizontal}
+        />
+      </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+      <div
+        className={`flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6 ${
+          horizontal ? 'md:col-span-7' : ''
+        }`}
+      >
         <div className="space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -153,11 +166,11 @@ export function ProjectCard({
             })}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-border-subtle pt-4">
-            <span className="font-mono text-[12px] text-text-muted">
+          <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+            <span className="min-w-0 truncate font-mono text-[12px] text-text-muted">
               {project.role}
             </span>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-tier-flagship-text motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-tier-flagship-text motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none">
               <span>Open Case Study</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>
