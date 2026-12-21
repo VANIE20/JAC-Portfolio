@@ -2,18 +2,25 @@ import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 300,
-    damping: 35,
+  const shouldReduceMotion = useReducedMotion();
+  const smoothScaleX = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 34,
     restDelta: 0.001,
   });
-  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      style={{ scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-tier-flagship-text"
-    />
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent"
+    >
+      <motion.div
+        style={{
+          scaleX: shouldReduceMotion ? scrollYProgress : smoothScaleX,
+          transformOrigin: '0% 50%',
+        }}
+        className="h-full w-full bg-gradient-to-r from-tier-flagship-text via-tier-flagship-bg to-tier-live-dot"
+      />
+    </div>
   );
 }

@@ -5,10 +5,10 @@ import {
   SCROLL_VIEWPORT,
   scrollStaggerContainerVariants,
   scrollStaggerItemVariants,
-  sectionRevealVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { ContributionLogo } from '../ui/VisualArtwork';
+import { ScrollBand } from '../ui/ScrollMotion';
 
 interface ContributionsSectionProps {
   previewMode: boolean;
@@ -30,12 +30,7 @@ export function ContributionsSection({
       className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={28}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Open Source &amp; Community
@@ -125,7 +120,7 @@ export function ContributionsSection({
               </motion.ul>
             )}
           </div>
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );

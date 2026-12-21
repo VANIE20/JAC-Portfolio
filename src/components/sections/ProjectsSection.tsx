@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import {
   PORTFOLIO,
   PROJECT_CATEGORIES,
@@ -7,8 +7,8 @@ import {
   type ProjectFilter,
   type ProjectItem,
 } from '../../data/portfolio';
-import { SCROLL_VIEWPORT, sectionRevealVariants } from '../../lib/motion';
 import { ProjectCard } from '../ui/ProjectCard';
+import { ScrollBand } from '../ui/ScrollMotion';
 
 interface ProjectsSectionProps {
   previewMode: boolean;
@@ -20,7 +20,6 @@ export function ProjectsSection({
   onSelectProject,
 }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
-  const shouldReduceMotion = useReducedMotion();
 
   // Auto-reset Drafts tab when Preview Mode turns ON.
   useEffect(() => {
@@ -58,12 +57,7 @@ export function ProjectsSection({
       className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={24}>
           <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
             <div className="min-w-0 max-w-[50ch] space-y-2">
               <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -137,10 +131,11 @@ export function ProjectsSection({
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
               <AnimatePresence mode="popLayout">
-                {visibleProjects.map((project) => (
+                {visibleProjects.map((project, index) => (
                   <ProjectCard
                     key={project.id}
                     project={project}
+                    index={index}
                     previewMode={previewMode}
                     onSelect={onSelectProject}
                     className={getBentoSpanClass(project)}
@@ -149,7 +144,7 @@ export function ProjectsSection({
               </AnimatePresence>
             </div>
           )}
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );

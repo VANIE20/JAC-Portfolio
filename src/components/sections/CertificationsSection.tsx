@@ -5,11 +5,11 @@ import {
   SCROLL_VIEWPORT,
   scrollStaggerContainerVariants,
   scrollStaggerItemVariants,
-  sectionRevealVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { TechIcon } from '../ui/TechIcon';
 import { CertificationVisualHeader } from '../ui/VisualArtwork';
+import { ScrollBand, ScrollCardReveal } from '../ui/ScrollMotion';
 
 interface CertificationsSectionProps {
   previewMode: boolean;
@@ -36,12 +36,7 @@ export function CertificationsSection({
       className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={28}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Credentials
@@ -85,16 +80,16 @@ export function CertificationsSection({
               viewport={SCROLL_VIEWPORT}
               className="grid grid-cols-1 gap-5 md:grid-cols-2"
             >
-              {visibleCerts.map((cert) => (
-                <motion.article
-                  key={cert.id}
-                  variants={scrollStaggerItemVariants}
-                  className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors ${
-                    cert.isPlaceholder
-                      ? 'border-dashed border-tier-placeholder-border'
-                      : 'border-border-subtle hover:border-border-hover'
-                  }`}
-                >
+              {visibleCerts.map((cert, index) => (
+                <ScrollCardReveal key={cert.id} index={index} className="h-full">
+                  <motion.article
+                    variants={scrollStaggerItemVariants}
+                    className={`flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors ${
+                      cert.isPlaceholder
+                        ? 'border-dashed border-tier-placeholder-border'
+                        : 'border-border-subtle hover:border-border-hover'
+                    }`}
+                  >
                   <CertificationVisualHeader
                     id={cert.id}
                     issuer={cert.issuer}
@@ -157,11 +152,12 @@ export function CertificationsSection({
                       </button>
                     </div>
                   </div>
-                </motion.article>
+                  </motion.article>
+                </ScrollCardReveal>
               ))}
             </motion.div>
           )}
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );

@@ -6,13 +6,17 @@ import {
   SCROLL_VIEWPORT,
   scrollStaggerContainerVariants,
   scrollStaggerItemVariants,
-  sectionRevealVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import {
   AchievementVisualBanner,
   OrganizationLogo,
 } from '../ui/VisualArtwork';
+import {
+  ScrollBand,
+  ScrollCardReveal,
+  ScrollDepthColumn,
+} from '../ui/ScrollMotion';
 
 interface ExperienceSectionProps {
   previewMode: boolean;
@@ -49,12 +53,7 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
       className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={26}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Experience &amp; Honors
@@ -132,13 +131,14 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                             : 'border-2 border-tier-flagship-text/70 bg-canvas'
                         }`}
                       />
-                      <article
-                        className={`rounded-2xl border bg-surface p-6 shadow-card transition-colors hover:border-border-hover ${
-                          item.isPlaceholder
-                            ? 'border-dashed border-tier-placeholder-border'
-                            : 'border-border-subtle'
-                        }`}
-                      >
+                      <ScrollCardReveal index={index}>
+                        <article
+                          className={`rounded-2xl border bg-surface p-6 shadow-card transition-colors hover:border-border-hover ${
+                            item.isPlaceholder
+                              ? 'border-dashed border-tier-placeholder-border'
+                              : 'border-border-subtle'
+                          }`}
+                        >
                         <div className="flex items-start gap-4">
                           <OrganizationLogo
                             id={item.id}
@@ -185,16 +185,18 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                             />
                           </div>
                         )}
-                      </article>
+                        </article>
+                      </ScrollCardReveal>
                     </motion.li>
                   ))}
                 </motion.ol>
               </div>
 
-              <aside
-                aria-label="Achievements and honors"
-                className="rounded-2xl border border-border-subtle bg-surface p-6 lg:col-span-4"
-              >
+              <ScrollDepthColumn offset={24} className="lg:col-span-4">
+                <aside
+                  aria-label="Achievements and honors"
+                  className="rounded-2xl border border-border-subtle bg-surface p-6"
+                >
                 <div className="mb-5 flex items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-tier-featured-border/40 bg-tier-featured-tint text-tier-featured-tint-ink">
                     <Trophy className="h-4 w-4" aria-hidden="true" />
@@ -256,10 +258,11 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                     </motion.li>
                   ))}
                 </motion.ul>
-              </aside>
+                </aside>
+              </ScrollDepthColumn>
             </div>
           )}
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );

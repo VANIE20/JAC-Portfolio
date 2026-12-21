@@ -463,3 +463,24 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
   assert.match(expSource, /<OrganizationLogo/, 'ExperienceSection must render OrganizationLogo');
   assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');
 });
+
+test('Bi-directional ScrollMotion and ScrollCompass track scroll up/down and respect reduced motion', () => {
+  const scrollMotionSource = readFileSync(
+    new URL('../src/components/ui/ScrollMotion.tsx', import.meta.url),
+    'utf8',
+  );
+  const compassSource = readFileSync(
+    new URL('../src/components/layout/ScrollCompass.tsx', import.meta.url),
+    'utf8',
+  );
+  const appSource = readFileSync(
+    new URL('../src/App.tsx', import.meta.url),
+    'utf8',
+  );
+
+  assert.match(scrollMotionSource, /useReducedMotion\(\)/, 'ScrollMotion must respect useReducedMotion()');
+  assert.match(scrollMotionSource, /useScroll\(/, 'ScrollMotion must bind animations continuously to scrollYProgress');
+  assert.match(compassSource, /useMotionValueEvent\(/, 'ScrollCompass must track scroll direction reactively');
+  assert.match(compassSource, /useReducedMotion\(\)/, 'ScrollCompass must respect useReducedMotion()');
+  assert.match(appSource, /<ScrollCompass\s+activeSection=\{activeSection\}/, 'App must render ScrollCompass');
+});

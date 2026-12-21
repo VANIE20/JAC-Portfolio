@@ -13,10 +13,10 @@ import {
   scrollSlideLeftVariants,
   scrollSlideRightVariants,
   scrollStaggerContainerVariants,
-  sectionRevealVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { TechIcon } from '../ui/TechIcon';
+import { ScrollBand, ScrollDepthColumn } from '../ui/ScrollMotion';
 
 interface AboutSectionProps {
   previewMode: boolean;
@@ -38,12 +38,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
       className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={28}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               About &amp; Technical Stack
@@ -71,14 +66,15 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               ))}
             </motion.div>
 
-            <motion.aside
-              variants={scrollSlideRightVariants}
-              initial={shouldReduceMotion ? 'visible' : 'hidden'}
-              whileInView="visible"
-              viewport={SCROLL_VIEWPORT}
-              aria-label="Education and engineering focus"
-              className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7 lg:col-span-5"
-            >
+            <ScrollDepthColumn offset={22} className="lg:col-span-5">
+              <motion.aside
+                variants={scrollSlideRightVariants}
+                initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                whileInView="visible"
+                viewport={SCROLL_VIEWPORT}
+                aria-label="Education and engineering focus"
+                className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7"
+              >
               <div className="flex items-start gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
@@ -120,7 +116,8 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                   </p>
                 </div>
               )}
-            </motion.aside>
+              </motion.aside>
+            </ScrollDepthColumn>
           </div>
 
           <div className="mt-14 space-y-6">
@@ -213,7 +210,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </AnimatePresence>
             </motion.div>
           </div>
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );

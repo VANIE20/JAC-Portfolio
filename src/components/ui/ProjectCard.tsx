@@ -1,4 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { cardVariants } from '../../lib/motion';
@@ -9,6 +16,7 @@ import { ProjectVisualCover } from './VisualArtwork';
 
 interface ProjectCardProps {
   project: ProjectItem;
+  index?: number;
   previewMode: boolean;
   onSelect: (project: ProjectItem, trigger: HTMLElement | null) => void;
   className?: string;
@@ -16,6 +24,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({
   project,
+  index = 0,
   previewMode,
   onSelect,
   className = '',
@@ -23,16 +32,33 @@ export function ProjectCard({
   const isPlaceholder = Boolean(project.isPlaceholder);
   const isFlagship = project.tier === 'flagship';
   const shouldReduceMotion = useReducedMotion();
+  const cardRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start 96%', 'start 56%'],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    mass: 0.4,
+  });
+  const startY = 22 + (index % 2) * 10;
+  const scrollY = useTransform(smoothScroll, [0, 1], [startY, 0]);
+  const scrollScale = useTransform(smoothScroll, [0, 1], [0.975, 1]);
 
   return (
     <motion.article
+      ref={cardRef}
       layout="position"
       variants={cardVariants}
       initial={shouldReduceMotion ? 'visible' : 'hidden'}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      animate="visible"
       exit="exit"
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors duration-150 ${
+      style={
+        shouldReduceMotion ? undefined : { y: scrollY, scale: scrollScale }
+      }
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors duration-150 will-change-transform ${
         isPlaceholder
           ? 'border-dashed border-tier-placeholder-border'
           : isFlagship

@@ -22,9 +22,9 @@ import {
   SCROLL_VIEWPORT,
   scrollSlideLeftVariants,
   scrollSlideRightVariants,
-  sectionRevealVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
+import { ScrollBand, ScrollDepthColumn } from '../ui/ScrollMotion';
 
 interface ContactSectionProps {
   previewMode: boolean;
@@ -174,12 +174,7 @@ export function ContactSection({
       className="scroll-mt-20 overflow-x-clip py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        <motion.div
-          variants={sectionRevealVariants}
-          initial={shouldReduceMotion ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={SCROLL_VIEWPORT}
-        >
+        <ScrollBand travel={26}>
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
               Get in Touch
@@ -359,13 +354,13 @@ export function ContactSection({
             </motion.div>
 
             {/* Right Column: Validated Topic-Pill Contact Form */}
-            <motion.div
-              variants={scrollSlideRightVariants}
-              initial={shouldReduceMotion ? 'visible' : 'hidden'}
-              whileInView="visible"
-              viewport={SCROLL_VIEWPORT}
-              className="lg:col-span-7"
-            >
+            <ScrollDepthColumn offset={18} className="lg:col-span-7">
+              <motion.div
+                variants={scrollSlideRightVariants}
+                initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                whileInView="visible"
+                viewport={SCROLL_VIEWPORT}
+              >
               {submitted ? (
                 <div
                   role="status"
@@ -619,9 +614,10 @@ export function ContactSection({
                   </div>
                 </form>
               )}
-            </motion.div>
+              </motion.div>
+            </ScrollDepthColumn>
           </div>
-        </motion.div>
+        </ScrollBand>
       </div>
     </section>
   );
