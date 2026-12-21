@@ -360,9 +360,9 @@ export const PORTFOLIO: PortfolioData = {
     shortInstitution: 'UM Digos',
     location: 'Digos City, PH',
     timezone: 'Asia/Manila',
-    // EDIT: Add your portrait image in public/ (e.g. '/jhuvanie-portrait.jpg') and set avatarUrl here.
-    avatarUrl: undefined,
-    avatarAlt: 'Portrait of Jhuvanie',
+    // EDIT: Replace public/jhuvanie-portrait.png anytime to update your Hero studio portrait.
+    avatarUrl: '/jhuvanie-portrait.png',
+    avatarAlt: 'Studio portrait of Jhuvanie Cagampang',
     availability: {
       active: true,
       label: 'Open to internships & project collabs',

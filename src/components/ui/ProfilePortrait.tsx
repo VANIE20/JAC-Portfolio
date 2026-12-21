@@ -101,19 +101,19 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
     localPreviewUrl ?? (staticAvatarFailed ? null : PORTFOLIO.profile.avatarUrl);
 
   return (
-    <figure className="relative mx-auto flex w-full max-w-[300px] flex-col items-center justify-end md:ml-auto md:mr-0 md:max-w-[320px] lg:max-w-[430px]">
+    <figure className="group relative mx-auto flex w-full max-w-[300px] flex-col items-center justify-end md:ml-auto md:mr-0 md:max-w-[340px] lg:max-w-[440px]">
       {/* Radial Studio Spotlight Backdrop — closest-side avoids any hard rectangular box edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-20 -top-24 bottom-0"
+        className="pointer-events-none absolute -inset-x-20 -top-20 bottom-0"
         style={{
           background:
-            'radial-gradient(closest-side at 50% 52%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 46%, transparent 100%)',
+            'radial-gradient(closest-side at 50% 48%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 50%, transparent 100%)',
         }}
       />
 
       {/* Seamless Borderless Portrait Stage */}
-      <div className="relative z-10 aspect-[4/5] w-full overflow-hidden">
+      <div className="relative z-10 aspect-[15/16] w-full overflow-hidden">
         {activeSrc ? (
           <>
             <img
@@ -121,15 +121,15 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
               alt={PORTFOLIO.profile.avatarAlt}
               decoding="async"
               onError={handleImageError}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
             />
-            {/* Dual Vignette Blend so cutouts & rectangular photos melt into the studio canvas */}
+            {/* Subtle bottom-edge floor melt so the cropped suit blends smoothly into the hero divider */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
               style={{
                 background:
-                  'linear-gradient(to top, var(--studio-vignette-base) 0%, transparent 28%), radial-gradient(ellipse 76% 82% at 50% 42%, transparent 56%, var(--studio-vignette-base) 100%)',
+                  'linear-gradient(to top, var(--studio-vignette-base) 0%, transparent 100%)',
               }}
             />
           </>
@@ -163,7 +163,13 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
         )}
 
         {!previewMode && (
-          <div className="absolute right-3 bottom-3 z-20 flex items-center gap-1.5">
+          <div
+            className={`absolute right-3 bottom-3 z-20 flex items-center gap-1.5 transition-opacity duration-200 ${
+              activeSrc && !localPreviewUrl
+                ? 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'
+                : 'opacity-100'
+            }`}
+          >
             <input
               ref={fileInputRef}
               type="file"
