@@ -293,13 +293,14 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(tesdaCert.referencePhotos?.length, 2);
 
   const windhalos = PORTFOLIO.contributions.find(
-    (item) => item.id === 'contrib-windhalos-weather',
+    (item) => item.id === 'contrib-windhalos',
   );
-  assert.ok(windhalos, 'Windhalos dynamic weather contribution must exist');
+  assert.ok(windhalos, 'Merged Windhalos contribution must exist');
   assert.equal(windhalos.isPlaceholder, false);
   assert.equal(windhalos.category, 'Game Dev');
   assert.equal(windhalos.year, '2026');
-  assert.equal(windhalos.gallery?.length, 5);
+  assert.equal(windhalos.gallery?.length, 10);
+  assert.ok((windhalos.bullets?.length ?? 0) >= 6);
   assert.equal(windhalos.href, 'https://github.com/xFliozkies/Windhalos');
 
   const matanao = PORTFOLIO.contributions.find(
@@ -643,9 +644,9 @@ test('Hero uses balanced centered spacing, closest-side portrait spotlight, and 
     'ProfilePortrait radial spotlight should use closest-side for seamless falloff',
   );
 
-  // Bespoke visual artwork & logo marks integrated across Projects, Contributions, Certifications & Achievements
+  // Bespoke visual artwork & logo marks integrated across Projects, Certifications & Achievements; ContributionLogo stays removed
   assert.match(projectCardSource, /<ProjectVisualCover/, 'ProjectCard must render ProjectVisualCover');
-  assert.match(contribSource, /<ContributionLogo/, 'ContributionsSection must render ContributionLogo');
+  assert.doesNotMatch(contribSource, /<ContributionLogo/, 'ContributionsSection must keep ContributionLogo boxes removed');
   assert.match(certsSource, /<CertificationVisualHeader/, 'CertificationsSection must render CertificationVisualHeader');
   assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');
 });

@@ -829,50 +829,82 @@ export const PORTFOLIO: PortfolioData = {
 
   contributions: [
     {
-      id: 'contrib-windhalos-weather',
-      title: 'Windhalos — Dynamic Weather System, Sky Shaders & Dev-Tool',
+      id: 'contrib-windhalos',
+      title: 'Windhalos — Procedural Villages, Dynamic Weather & Sky Dev-Tool',
       target: 'xFliozkies/Windhalos · Godot 4.8',
       category: 'Game Dev',
       year: '2026',
       venue: 'Collaborative Open-World Exploration Game (GDScript & Shaders)',
       summary:
-        'Engineered the dynamic weather system, custom sky/rain/water shaders, and host-only Sky & Weather dev-tool (F8) for Windhalos—delivering wind-driven rain, branching lightning with delayed thunder, tree-canopy rain shelter, moonlight cloud scattering, TAA-stable starfields, post-rain rainbows, and isolated Photo Mode previews backed by automated Godot tests.',
+        'Core contributor to Windhalos across two major systems—the highlands-2 procedural Highland Villages & Settlements generator and the dynamic weather, custom sky/rain/water shaders, and host-only Sky & Weather dev-tool (F8). Click to inspect all 10 screenshots and engineering details.',
       bullets: [
-        'Built custom atmospheric shaders (cloud.gdshader, rain.gdshader, water.gdshader) for wind-driven rain streaks, expanding lake ripples, sunlit/moonlit thin-cloud scattering, and dense-cloud star occlusion.',
-        'Implemented branching lightning strikes, delayed thunder audio, leafy tree-canopy shelter occlusion, and rare sky events including Shooting Stars, Meteor Showers, Aurora Veil, Firefly Drift, and post-rain Rainbows.',
-        'Created the host-only Sky & Weather Dev-Tool (F8) with temporary session-only multiplayer guest grants and separated local Photo Mode time/weather previewing from shared world climate.',
-        'Hardened terrain spawn ground-snapping, restored tree-felling audio, and authored over 1,000 lines of automated integration checks across tests/devtool_sky.gd, tests/photo.gd, and tests/lan.gd.',
+        'Procedural Highland Villages (highlands-2): Built deterministic settlement generation (settlements.gd, villages.gd) on a 576 m macro-grid with O(1) C1-continuous pad grading, road painting, and vegetation clearing across 48 m chunk boundaries.',
+        'Modular Village Kit & Local Roles: Authored game/villages/kit.gd and village.gdshader for awakenable Bell Pavilions, walkable porches, hilltop lookouts, timber footbridges over water and ravines, dusk-fading lanterns, farmer cottages beside slope-bounded wheat fields (with fences, tied sheaves & scarecrows), shoreline fishing docks, and market stalls.',
+        'Dynamic Weather & Atmospheric Shaders: Engineered cloud.gdshader, rain.gdshader, and water.gdshader for wind-driven rain streaks, expanding lake ripples, sunlit/moonlit thin-cloud scattering, dense-cloud star occlusion, and TAA-stable night starfields.',
+        'Storms, Canopy Shelter & Sky Events: Implemented branching lightning strikes, delayed thunder audio, leafy tree-canopy rain shelter occlusion, and rare sky events including Shooting Stars, Meteor Showers, Aurora Veil, Firefly Drift, and post-rain Rainbows.',
+        'Host-Only Sky & Weather Dev-Tool (F8) & Photo Mode: Built the in-game host dev-tool with temporary session-only multiplayer guest grants and isolated Photo Mode local time/weather previews plus backtick pointer toggle.',
+        'Save Compatibility & Automated Tests: Preserved highlands-1 and atlas save compatibility, hardened spawn ground-snapping, restored tree-felling audio, and authored automated test suites (tests/villages.gd, tests/devtool_sky.gd, tests/photo.gd, tests/lan.gd).',
       ],
       gallery: [
+        {
+          src: '/contributions/windhalos/06-village-dock.png',
+          alt: 'Procedurally generated Windhalos waterfront hamlet with a walkable timber fishing dock, lantern post, fisher cottages, and Bell Pavilion',
+          caption:
+            'Procedural Villages — walkable shoreline timber fishing dock, fisher cottages & Bell Pavilion',
+        },
+        {
+          src: '/contributions/windhalos/07-village-dusk.png',
+          alt: 'Aerial dusk view of a generated Highland Hamlet showing the central Bell Pavilion, glowing hilltop lookout tower, lit lanes, pastures, and wheat fields',
+          caption:
+            'Procedural Villages — dusk aerial overview with hilltop lookout, lit lanterns, lanes & wheat pastures',
+        },
         {
           src: '/contributions/windhalos/01-weather-preview-shooting-star.png',
           alt: 'Windhalos live Weather Preview panel showing Time, Rain, Mist, Cloud cover sliders and a shooting star crossing the night sky',
           caption:
-            'Weather Preview controls & live Shooting Star event over the Sunken Highlands night sky',
+            'Sky & Weather Dev-Tool — live Weather Preview controls & Shooting Star over the night sky',
         },
         {
           src: '/contributions/windhalos/02-rain-storm-lake.png',
           alt: 'Wind-driven rain streaks falling over dark storm clouds, mountains, and the Windhalos lake',
           caption:
-            'Wind-driven rain streaks, storm clouds, and raindrop impacts over the valley lake',
+            'Dynamic Weather — wind-driven rain streaks, storm clouds & raindrop impacts over the valley lake',
+        },
+        {
+          src: '/contributions/windhalos/08-village-farm.png',
+          alt: 'Farmer cottage with walkable porch surrounded by rows of golden wind-blown wheat',
+          caption:
+            'Procedural Villages — farmer cottage with walkable porch beside slope-bounded golden wheat fields',
+        },
+        {
+          src: '/contributions/windhalos/09-village-market.png',
+          alt: 'Village market stall with goods, wooden bench, cottage, stone wall, and fenced wheat plots',
+          caption:
+            'Procedural Villages — prosperity-scaled market stall, benches, stone walls & fenced wheat lanes',
+        },
+        {
+          src: '/contributions/windhalos/10-village-scarecrow.png',
+          alt: 'Procedural scarecrow standing in a level golden wheat field overlooking the Windhalos bay and mountains',
+          caption:
+            'Procedural Villages — level-ground scarecrow placement inside wind-blown wheat fields',
         },
         {
           src: '/contributions/windhalos/03-moonlight-cloud-scattering.png',
           alt: 'Moonlight softly scattering through thin clouds while dense clouds obscure background stars',
           caption:
-            'Custom cloud shader scattering moonlight through thin clouds with star occlusion',
+            'Sky Shaders — custom cloud.gdshader scattering moonlight through thin clouds with star occlusion',
         },
         {
           src: '/contributions/windhalos/04-night-starfield-valley.png',
           alt: 'Clear night starfield above glowing lakeside lanterns and the Windhalos bell archway',
           caption:
-            'TAA-stable night starfield and atmospheric lighting across the lakeside bell shrine',
+            'Sky Shaders — TAA-stable night starfield and atmospheric lighting across the lakeside bell shrine',
         },
         {
           src: '/contributions/windhalos/05-daylight-cycle-garden.png',
           alt: 'Daytime sunlight across the Windhalos lakeside garden, maple canopy, and bell archway',
           caption:
-            'Dynamic day-to-night climate cycle — daytime lakeside garden and red maple canopy',
+            'Dynamic Day-Night Cycle — daytime lakeside garden and red maple canopy',
         },
       ],
       href: 'https://github.com/xFliozkies/Windhalos',

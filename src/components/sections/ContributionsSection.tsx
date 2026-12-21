@@ -11,7 +11,6 @@ import {
   scrollStaggerItemVariants,
 } from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
-import { ContributionLogo } from '../ui/VisualArtwork';
 import { ScrollBand } from '../ui/ScrollMotion';
 
 interface ContributionsSectionProps {
@@ -100,40 +99,55 @@ export function ContributionsSection({
                       variants={scrollStaggerItemVariants}
                       className="flex flex-col gap-4 p-6 transition-colors hover:bg-subtle/40 md:flex-row md:items-start md:justify-between"
                     >
-                      <div className="flex items-start gap-4">
-                        <ContributionLogo
-                          id={item.id}
-                          target={item.target}
-                          logoUrl={item.logoUrl}
-                        />
-                        <div className="min-w-0 space-y-1.5">
-                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                            <h3 className="text-base font-semibold tracking-[-0.015em] text-text-primary sm:text-[1.0625rem]">
-                              {item.title}
-                            </h3>
-                            <span className="font-mono text-[12px] text-tier-flagship-text">
-                              {item.target}
-                            </span>
-                          </div>
-                          {item.venue && (
-                            <p className="inline-flex items-center gap-1 font-mono text-[11px] text-text-muted">
-                              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                              <span>{item.venue}</span>
-                            </p>
-                          )}
-                          <p className="max-w-[65ch] text-sm leading-[1.6] text-text-secondary">
-                            {item.summary}
+                      <div className="min-w-0 space-y-1.5">
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                          <h3 className="text-base font-semibold tracking-[-0.015em] text-text-primary sm:text-[1.0625rem]">
+                            {hasGallery ? (
+                              <button
+                                type="button"
+                                onClick={(event) =>
+                                  onSelectContribution?.(
+                                    toGalleryShowcase(item),
+                                    0,
+                                    event.currentTarget,
+                                  )
+                                }
+                                className="text-left transition-colors hover:text-tier-flagship-text focus-visible:outline-none focus-visible:underline"
+                              >
+                                {item.title}
+                              </button>
+                            ) : (
+                              item.title
+                            )}
+                          </h3>
+                          <span className="font-mono text-[12px] text-tier-flagship-text">
+                            {item.target}
+                          </span>
+                        </div>
+                        {item.venue && (
+                          <p className="inline-flex items-center gap-1 font-mono text-[11px] text-text-muted">
+                            <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span>{item.venue}</span>
                           </p>
+                        )}
+                        <p className="max-w-[65ch] text-sm leading-[1.6] text-text-secondary">
+                          {item.summary}
+                        </p>
 
-                          {hasGallery && item.gallery && (
-                            <div
-                              className={`mt-3 grid gap-2 pt-1 ${
-                                item.gallery.length >= 4
-                                  ? 'max-w-xl grid-cols-2 sm:grid-cols-5'
-                                  : 'max-w-md grid-cols-3'
-                              }`}
-                            >
-                              {item.gallery.map((photo, photoIdx) => (
+                        {hasGallery && item.gallery && (
+                          <div
+                            className={`mt-3 grid gap-2 pt-1 ${
+                              item.gallery.length >= 4
+                                ? 'max-w-xl grid-cols-2 sm:grid-cols-5'
+                                : 'max-w-md grid-cols-3'
+                            }`}
+                          >
+                            {item.gallery.slice(0, 5).map((photo, photoIdx) => {
+                              const extraCount =
+                                photoIdx === 4 && item.gallery
+                                  ? item.gallery.length - 5
+                                  : 0;
+                              return (
                                 <button
                                   key={photo.src}
                                   type="button"
@@ -145,7 +159,7 @@ export function ContributionsSection({
                                     )
                                   }
                                   aria-label={`Inspect ${item.title} photo ${photoIdx + 1}: ${photo.caption}`}
-                                  className="aspect-[16/10] overflow-hidden rounded-lg border border-border-subtle bg-canvas transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                                  className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border-subtle bg-canvas transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
                                 >
                                   <img
                                     src={photo.src}
@@ -155,14 +169,19 @@ export function ContributionsSection({
                                     decoding="async"
                                     className="h-full w-full object-cover object-center"
                                   />
+                                  {extraCount > 0 && (
+                                    <span className="absolute inset-0 flex items-center justify-center bg-black/55 font-mono text-xs font-semibold text-white backdrop-blur-[1px]">
+                                      +{extraCount} more
+                                    </span>
+                                  )}
                                 </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5 pl-16 md:shrink-0 md:pl-0">
+                      <div className="flex flex-wrap items-center gap-2.5 md:shrink-0">
                         <span className="rounded-lg border border-border-subtle bg-subtle px-2.5 py-0.5 font-mono text-[12px] font-medium text-text-secondary">
                           {item.category}
                         </span>
