@@ -219,10 +219,19 @@ export interface PortfolioData {
     name: string;
     fullName: string;
     handle: string;
+    birthdate: {
+      year: number;
+      month: number;
+      day: number;
+      label: string;
+    };
     age: string;
     ageIsPlaceholder?: boolean;
     country: string;
     city: string;
+    yearLevel: string;
+    phone: string;
+    phoneHref: string;
     roleTag: string;
     heroEyebrow: string;
     heroLine1: string;
@@ -284,6 +293,23 @@ export const TECH_CATEGORIES: readonly TechFilter[] = [
   'Database',
   'Tools',
 ] as const;
+
+export function computeAge(
+  birthYear: number,
+  birthMonth: number,
+  birthDay: number,
+  referenceDate: Date = new Date(),
+): number {
+  let age = referenceDate.getFullYear() - birthYear;
+  const monthDiff = referenceDate.getMonth() + 1 - birthMonth;
+  if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && referenceDate.getDate() < birthDay)
+  ) {
+    age -= 1;
+  }
+  return age;
+}
 
 export function filterProjects(
   projects: readonly ProjectItem[],
@@ -369,95 +395,100 @@ export const PORTFOLIO: PortfolioData = {
   profile: {
     name: 'Jhuvanie',
     fullName: 'Jhuvanie A. Cagampang',
-    handle: '@jhuvanie',
-    // EDIT: Replace with your exact age (e.g. '20 yrs old') and set ageIsPlaceholder: false
-    age: 'Set Age',
-    ageIsPlaceholder: true,
+    handle: '@VANIE20',
+    birthdate: {
+      year: 2003,
+      month: 11,
+      day: 20,
+      label: 'November 20, 2003',
+    },
+    age: `${computeAge(2003, 11, 20)} yrs old`,
+    ageIsPlaceholder: false,
     country: 'Philippines',
-    city: 'Digos City, Davao del Sur',
+    city: 'Matanao, Davao del Sur',
+    yearLevel: '3rd Year College · UMDC',
+    phone: '0965 529 7933',
+    phoneHref: 'tel:+639655297933',
     roleTag: 'Full-Stack',
     heroEyebrow: "HI, I'M JHUVANIE",
     heroLine1: "I'M A FULL STACK",
     heroLine2: 'DEVELOPER',
     headline: 'Jhuvanie — Full-stack web apps & practical systems software.',
     subheadline:
-      'Student developer at University of Mindanao Digos City building fast full-stack web apps, clean React interfaces, and practical systems software.',
+      '3rd Year College student developer at University of Mindanao Digos College building fast full-stack web apps, clean React interfaces, and practical systems software.',
     institution: 'University of Mindanao Digos City',
-    shortInstitution: 'UM Digos',
-    location: 'Digos City, PH',
+    shortInstitution: 'UMDC · 3rd Year College',
+    location: 'Matanao, Davao del Sur',
     timezone: 'Asia/Manila',
     // EDIT: Replace public/jhuvanie-portrait.png anytime to update your Hero studio portrait.
     avatarUrl: '/jhuvanie-portrait.png',
-    avatarAlt: 'Studio portrait of Jhuvanie Cagampang',
+    avatarAlt: 'Studio portrait of Jhuvanie A. Cagampang',
     availability: {
       active: false,
       label: 'Open to internships & project collabs',
     },
-    // EDIT: Replace with your real Gmail address and set emailIsPlaceholder: false
-    email: 'jhuvanie.dev@gmail.com',
-    emailIsPlaceholder: true,
+    email: 'cagampangjhuvanie@gmail.com',
+    emailIsPlaceholder: false,
     factStrip: [
-      { label: 'Institution', value: 'UM Digos' },
+      { label: 'Education', value: '3rd Year · UMDC' },
       { label: 'Focus', value: 'Full-Stack & React' },
-      { label: 'Location', value: 'Digos City, PH' },
+      { label: 'Location', value: 'Matanao, Davao del Sur' },
     ],
-    // EDIT: Update hrefs & handles with your real GitHub, Gmail, Facebook, Instagram, Telegram, LinkedIn URLs and set isPlaceholder: false
     socials: [
       {
         id: 'github',
         label: 'GitHub',
-        handle: '@jhuvanie',
-        href: 'https://github.com/jhuvanie',
-        isPlaceholder: true,
+        handle: '@VANIE20',
+        href: 'https://github.com/VANIE20',
+        isPlaceholder: false,
       },
       {
         id: 'gmail',
         label: 'Gmail',
-        handle: 'jhuvanie.dev@gmail.com',
-        href: 'mailto:jhuvanie.dev@gmail.com',
-        isPlaceholder: true,
+        handle: 'cagampangjhuvanie@gmail.com',
+        href: 'mailto:cagampangjhuvanie@gmail.com',
+        isPlaceholder: false,
       },
       {
         id: 'facebook',
         label: 'Facebook',
-        handle: 'Jhuvanie Cagampang',
-        href: 'https://facebook.com/jhuvanie',
-        isPlaceholder: true,
+        handle: 'Jhuvanie.4U',
+        href: 'https://www.facebook.com/Jhuvanie.4U',
+        isPlaceholder: false,
       },
       {
         id: 'instagram',
         label: 'Instagram',
-        handle: '@jhuvanie',
-        href: 'https://instagram.com/jhuvanie',
-        isPlaceholder: true,
+        handle: '@jhuvanie20',
+        href: 'https://www.instagram.com/jhuvanie20/',
+        isPlaceholder: false,
       },
       {
         id: 'telegram',
         label: 'Telegram',
-        handle: '@jhuvanie',
-        href: 'https://t.me/jhuvanie',
-        isPlaceholder: true,
+        handle: '@Vhanie20',
+        href: 'https://t.me/Vhanie20',
+        isPlaceholder: false,
       },
       {
         id: 'linkedin',
         label: 'LinkedIn',
-        handle: 'in/jhuvanie',
-        href: 'https://linkedin.com/in/jhuvanie',
-        isPlaceholder: true,
+        handle: 'jhuvanie-cagampang',
+        href: 'https://www.linkedin.com/in/jhuvanie-cagampang-22171140a/',
+        isPlaceholder: false,
       },
     ],
   },
 
   about: {
     paragraphs: [
-      'I am Jhuvanie, a full-stack student developer at the University of Mindanao Digos City. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a tournament bracket platform for local organizers, a community sports portal for barangay spectators, or a hardware-safe Windows utility.',
-      'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and barangay environments.',
+      'I am Jhuvanie A. Cagampang, a 3rd Year College student developer at University of Mindanao Digos College (UMDC) from Matanao, Davao del Sur. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a live gym management system, a tournament bracket platform for local organizers, or a hardware-safe Windows utility.',
+      'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and community environments.',
     ],
     focusPillars: ['Full-Stack Web', 'React & TypeScript', 'Windows Systems'],
-    // EDIT: Replace with your exact degree program, year level, or notable coursework
     courseworkNote:
-      'Add your exact degree track, year standing, or key UM Digos coursework in src/data/portfolio.ts.',
-    courseworkIsPlaceholder: true,
+      '3rd Year College Student — University of Mindanao Digos College (UMDC), focused on full-stack web engineering, database systems, and computer systems servicing.',
+    courseworkIsPlaceholder: false,
   },
 
   techStack: [

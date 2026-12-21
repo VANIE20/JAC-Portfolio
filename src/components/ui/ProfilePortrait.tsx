@@ -15,7 +15,7 @@ import {
   Upload,
   UserRound,
 } from 'lucide-react';
-import { PORTFOLIO } from '../../data/portfolio';
+import { PORTFOLIO, computeAge } from '../../data/portfolio';
 import { EASE_CRISP } from '../../lib/motion';
 
 interface ProfilePortraitProps {
@@ -182,9 +182,12 @@ export function ProfilePortrait({
             Age
           </span>
           <span className="text-xs font-semibold text-text-primary">
-            {previewMode && PORTFOLIO.profile.ageIsPlaceholder
-              ? 'UM Digos'
-              : PORTFOLIO.profile.age}
+            {computeAge(
+              PORTFOLIO.profile.birthdate.year,
+              PORTFOLIO.profile.birthdate.month,
+              PORTFOLIO.profile.birthdate.day,
+            )}{' '}
+            yrs old
           </span>
         </span>
       </motion.button>

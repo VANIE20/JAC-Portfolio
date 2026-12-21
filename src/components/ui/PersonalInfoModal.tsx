@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -8,10 +8,11 @@ import {
   Globe,
   GraduationCap,
   MapPin,
+  Phone,
   Send,
   X,
 } from 'lucide-react';
-import { PORTFOLIO } from '../../data/portfolio';
+import { PORTFOLIO, computeAge } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { PlaceholderHint } from './PlaceholderHint';
 import { SocialIcon } from './SocialIcon';
@@ -37,6 +38,7 @@ export function PersonalInfoModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [phoneCopied, setPhoneCopied] = useState(false);
 
   const hidePlaceholderEmail =
     previewMode && PORTFOLIO.profile.emailIsPlaceholder;
@@ -44,6 +46,24 @@ export function PersonalInfoModal({
   const visibleSocials = previewMode
     ? PORTFOLIO.profile.socials.filter((item) => !item.isPlaceholder)
     : PORTFOLIO.profile.socials;
+
+  const currentAge = computeAge(
+    PORTFOLIO.profile.birthdate.year,
+    PORTFOLIO.profile.birthdate.month,
+    PORTFOLIO.profile.birthdate.day,
+  );
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard?.writeText(
+        PORTFOLIO.profile.phone.replace(/\s+/g, ''),
+      );
+      setPhoneCopied(true);
+      window.setTimeout(() => setPhoneCopied(false), 2000);
+    } catch {
+      setPhoneCopied(false);
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -88,11 +108,6 @@ export function PersonalInfoModal({
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);
-
-  const ageDisplay =
-    previewMode && PORTFOLIO.profile.ageIsPlaceholder
-      ? 'UM Digos Student'
-      : PORTFOLIO.profile.age;
 
   return (
     <AnimatePresence>
@@ -161,7 +176,7 @@ export function PersonalInfoModal({
                     {PORTFOLIO.profile.fullName}
                   </h2>
                   <p className="text-xs font-medium text-text-secondary">
-                    Full-Stack Developer · {PORTFOLIO.profile.shortInstitution}
+                    Full-Stack Developer · {PORTFOLIO.profile.yearLevel}
                   </p>
                 </div>
               </div>
@@ -177,16 +192,19 @@ export function PersonalInfoModal({
               </button>
             </div>
 
-            <div className="mt-5 space-y-6">
+            <div className="mt-5 space-y-5">
               {/* Quick Personal Details */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Age</span>
+                    <span>Age &amp; Birthday</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
-                    {ageDisplay}
+                    {currentAge} yrs old
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-text-muted">
+                    {PORTFOLIO.profile.birthdate.label}
                   </p>
                 </div>
 
@@ -198,12 +216,15 @@ export function PersonalInfoModal({
                   <p className="mt-1 text-sm font-semibold text-text-primary">
                     {PORTFOLIO.profile.country}
                   </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-text-muted">
+                    UTC+8 · Asia/Manila
+                  </p>
                 </div>
 
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>City</span>
+                    <span>Hometown</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
                     {PORTFOLIO.profile.city}
@@ -213,57 +234,94 @@ export function PersonalInfoModal({
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>School</span>
+                    <span>Current School</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
-                    {PORTFOLIO.profile.shortInstitution}
+                    {PORTFOLIO.profile.yearLevel}
                   </p>
                 </div>
               </div>
 
-              {/* Direct Gmail */}
-              <div className="rounded-xl border border-border-subtle bg-canvas p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
-                    Direct Gmail
-                  </span>
-                  {PORTFOLIO.profile.emailIsPlaceholder && (
-                    <PlaceholderHint
-                      text="Update in portfolio.ts"
-                      previewMode={previewMode}
-                    />
+              {/* Direct Contacts: Gmail & Phone */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                      Gmail
+                    </span>
+                    {PORTFOLIO.profile.emailIsPlaceholder && (
+                      <PlaceholderHint
+                        text="Editable"
+                        previewMode={previewMode}
+                      />
+                    )}
+                  </div>
+
+                  {hidePlaceholderEmail ? (
+                    <p className="mt-1.5 text-xs text-text-secondary">
+                      Use the contact form below.
+                    </p>
+                  ) : (
+                    <>
+                      <p className="mt-1 truncate font-mono text-xs font-semibold text-text-primary">
+                        {PORTFOLIO.profile.email}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onCopyEmail}
+                        className="mt-2.5 inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                      >
+                        {copyStatus === 'copied' ? (
+                          <>
+                            <Check className="h-3 w-3 text-tier-live-dot" aria-hidden="true" />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            <span>Copy Gmail</span>
+                          </>
+                        )}
+                      </button>
+                    </>
                   )}
                 </div>
 
-                {hidePlaceholderEmail ? (
-                  <p className="mt-2 text-sm text-text-secondary">
-                    Direct email will be published once finalized—use the
-                    contact form below to reach out.
+                <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                    <Phone className="h-3 w-3" aria-hidden="true" />
+                    <span>Mobile Number</span>
+                  </span>
+                  <p className="mt-1 font-mono text-xs font-semibold text-text-primary">
+                    {PORTFOLIO.profile.phone}
                   </p>
-                ) : (
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                    <span className="break-all font-mono text-sm font-medium text-text-primary">
-                      {PORTFOLIO.profile.email}
-                    </span>
+                  <div className="mt-2.5 flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={onCopyEmail}
-                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                      onClick={handleCopyPhone}
+                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
                     >
-                      {copyStatus === 'copied' ? (
+                      {phoneCopied ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-tier-live-dot" aria-hidden="true" />
+                          <Check className="h-3 w-3 text-tier-live-dot" aria-hidden="true" />
                           <span>Copied!</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Copy Gmail</span>
+                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
+                    <a
+                      href={PORTFOLIO.profile.phoneHref}
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary"
+                    >
+                      <span>Call</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
                   </div>
-                )}
+                </div>
               </div>
 
               {/* Socials & Contacts Directory */}

@@ -9,6 +9,7 @@ import {
   PORTFOLIO,
   PROJECT_CATEGORIES,
   TECH_CATEGORIES,
+  computeAge,
   filterProjects,
   filterTechStack,
 } from '../src/data/portfolio.ts';
@@ -66,9 +67,17 @@ test('v3 Studio-Minimalist stylesheets retire all legacy pastel-* tokens', () =>
 
 test('portfolio data preserves real projects, flagship uniqueness, and editable draft slots', () => {
   assert.equal(PORTFOLIO.profile.name, 'Jhuvanie');
+  assert.equal(PORTFOLIO.profile.fullName, 'Jhuvanie A. Cagampang');
   assert.equal(PORTFOLIO.profile.heroLine1, "I'M A FULL STACK");
   assert.equal(PORTFOLIO.profile.heroLine2, 'DEVELOPER');
   assert.equal(PORTFOLIO.profile.availability.active, false);
+  assert.equal(PORTFOLIO.profile.country, 'Philippines');
+  assert.equal(PORTFOLIO.profile.city, 'Matanao, Davao del Sur');
+  assert.equal(PORTFOLIO.profile.emailIsPlaceholder, false);
+  assert.equal(PORTFOLIO.profile.socials.length, 6);
+  assert.ok(PORTFOLIO.profile.socials.every((s) => !s.isPlaceholder));
+  assert.equal(computeAge(2003, 11, 20, new Date(2026, 10, 19)), 22);
+  assert.equal(computeAge(2003, 11, 20, new Date(2026, 10, 20)), 23);
   assert.equal(
     PORTFOLIO.profile.institution,
     'University of Mindanao Digos City',

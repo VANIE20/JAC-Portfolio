@@ -5,6 +5,7 @@ import {
   Check,
   Clock,
   Copy,
+  Phone,
   Send,
 } from 'lucide-react';
 import { PORTFOLIO, type ContactTopic } from '../../data/portfolio';
@@ -282,6 +283,25 @@ export function ContactSection({
                     )}
                   </>
                 )}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-canvas p-5">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-text-muted">
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Mobile Number</span>
+                  </span>
+                  <p className="mt-1 font-mono text-sm font-medium text-text-primary">
+                    {PORTFOLIO.profile.phone}
+                  </p>
+                </div>
+                <a
+                  href={PORTFOLIO.profile.phoneHref}
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-border-hover"
+                >
+                  <span>Call</span>
+                  <ArrowUpRight className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                </a>
               </div>
 
               <div className="space-y-2.5 pt-1">
