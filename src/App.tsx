@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   NAV_SECTIONS,
   PORTFOLIO,
+  type AchievementItem,
   type CertificationItem,
   type ProjectItem,
 } from './data/portfolio';
@@ -18,6 +19,7 @@ import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { CertificationModal } from './components/ui/CertificationModal';
+import { AchievementModal } from './components/ui/AchievementModal';
 import { CommandPalette } from './components/ui/CommandPalette';
 
 const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
@@ -29,6 +31,10 @@ export function App() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeCertification, setActiveCertification] =
     useState<CertificationItem | null>(null);
+  const [activeAchievement, setActiveAchievement] =
+    useState<AchievementItem | null>(null);
+  const [activeAchievementPhotoIndex, setActiveAchievementPhotoIndex] =
+    useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
     'idle',
@@ -53,6 +59,7 @@ export function App() {
             ? document.activeElement
             : null;
       setActiveCertification(null);
+      setActiveAchievement(null);
       setActiveProject(project);
     },
     [],
@@ -74,6 +81,7 @@ export function App() {
             ? document.activeElement
             : null;
       setActiveProject(null);
+      setActiveAchievement(null);
       setActiveCertification(cert);
     },
     [],
@@ -81,6 +89,33 @@ export function App() {
 
   const handleCloseCertification = useCallback(() => {
     setActiveCertification(null);
+    const trigger = modalTriggerRef.current;
+    modalTriggerRef.current = null;
+    restoreFocus(trigger);
+  }, [restoreFocus]);
+
+  const handleOpenAchievement = useCallback(
+    (
+      achievement: AchievementItem,
+      photoIndex = 0,
+      trigger?: HTMLElement | null,
+    ) => {
+      modalTriggerRef.current =
+        trigger !== undefined
+          ? trigger
+          : document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      setActiveProject(null);
+      setActiveCertification(null);
+      setActiveAchievementPhotoIndex(photoIndex);
+      setActiveAchievement(achievement);
+    },
+    [],
+  );
+
+  const handleCloseAchievement = useCallback(() => {
+    setActiveAchievement(null);
     const trigger = modalTriggerRef.current;
     modalTriggerRef.current = null;
     restoreFocus(trigger);
@@ -96,6 +131,7 @@ export function App() {
         : null);
     setActiveProject(null);
     setActiveCertification(null);
+    setActiveAchievement(null);
     setPaletteOpen(true);
   }, []);
 
@@ -205,7 +241,10 @@ export function App() {
 
         <AboutSection previewMode={previewMode} />
 
-        <ExperienceSection previewMode={previewMode} />
+        <ExperienceSection
+          previewMode={previewMode}
+          onSelectAchievement={handleOpenAchievement}
+        />
 
         <CertificationsSection
           previewMode={previewMode}
@@ -238,6 +277,12 @@ export function App() {
         certification={activeCertification}
         previewMode={previewMode}
         onClose={handleCloseCertification}
+      />
+
+      <AchievementModal
+        achievement={activeAchievement}
+        initialPhotoIndex={activeAchievementPhotoIndex}
+        onClose={handleCloseAchievement}
       />
 
       <CommandPalette

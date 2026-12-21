@@ -97,13 +97,25 @@ export interface ExperienceItem {
   isPlaceholder: boolean;
 }
 
+export interface AchievementPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface AchievementItem {
   id: string;
   title: string;
   issuer: string;
   year: string;
+  date?: string;
+  venue?: string;
+  badge?: string;
   detail: string;
   imageUrl?: string;
+  gallery?: AchievementPhoto[];
+  team?: string[];
+  coach?: string;
   isPlaceholder: boolean;
 }
 
@@ -478,21 +490,54 @@ export const PORTFOLIO: PortfolioData = {
 
   achievements: [
     {
+      id: 'ach-it-olympiad-2026',
+      title: 'Champion — Game Pitching Competition',
+      issuer: 'IT Olympiad 2026 · PSITE Region XI',
+      year: '2026',
+      date: 'October 16, 2026',
+      venue: 'Ateneo de Davao University',
+      badge: 'Champion · 1st Place',
+      imageUrl: '/achievements/it-olympiad-2026/01-champion-banner.jpg',
+      gallery: [
+        {
+          src: '/achievements/it-olympiad-2026/01-champion-banner.jpg',
+          alt: 'UM Digos College team holding IT Olympiad 2026 Game Pitching Champion certificates and medals',
+          caption: 'Official Champion recognition — Game Pitching, IT Olympiad 2026',
+        },
+        {
+          src: '/achievements/it-olympiad-2026/02-team-medals.jpg',
+          alt: 'Jhuvanie Cagampang, Andrei Rafael Cataluña, and Jireh Bernales celebrating with Champion medals and certificates',
+          caption: 'Celebrating with teammates Andrei Rafael Cataluña & Jireh Bernales',
+        },
+        {
+          src: '/achievements/it-olympiad-2026/03-prep-session.jpg',
+          alt: 'Team preparing the game pitching deck and demo on laptops before presenting',
+          caption: 'Final pitch deck & demo prep before presenting',
+        },
+        {
+          src: '/achievements/it-olympiad-2026/04-addu-venue.jpg',
+          alt: 'Ateneo de Davao University campus facade hosting IT Olympiad 2026',
+          caption: 'Venue — Ateneo de Davao University (October 16, 2026)',
+        },
+        {
+          src: '/achievements/it-olympiad-2026/05-competition-tag.jpg',
+          alt: 'Game App Pitching Competition event tag held before entering the competition hall',
+          caption: 'Game App Pitching Competition entry pass',
+        },
+      ],
+      team: ['Jhuvanie Cagampang', 'Andrei Rafael Cataluña', 'Jireh Bernales'],
+      coach: 'John Raven Manulat',
+      detail:
+        'Proud to share that our team was named Champion in the Game Pitching Competition at the IT Olympiad 2026, held on October 16, 2026, at Ateneo de Davao University. Grateful to my teammates, Andrei Rafael Cataluña and Jireh Bernales, our coach, John Raven Manulat, and UM Digos College for the opportunity and support. This achievement inspires us to continue learning, innovating, and growing as future IT professionals.',
+      isPlaceholder: false,
+    },
+    {
       id: 'ach-slot-dean',
       title: "Dean's List / Academic Distinction (Editable Slot)",
       issuer: 'University of Mindanao Digos City',
       year: '2026',
       detail:
         'Replace with your verified semester honor, GPA standing, or academic scholarship.',
-      isPlaceholder: true,
-    },
-    {
-      id: 'ach-slot-hackathon',
-      title: 'Hackathon / Coding Competition Finalist (Editable Slot)',
-      issuer: 'Regional Tech Event',
-      year: '2026',
-      detail:
-        'Add placement, team role, and prototype built during a campus or regional competition.',
       isPlaceholder: true,
     },
     {

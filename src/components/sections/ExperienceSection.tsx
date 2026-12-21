@@ -1,7 +1,13 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { ArrowDownRight, Award, Trophy } from 'lucide-react';
-import { PORTFOLIO } from '../../data/portfolio';
+import {
+  ArrowDownRight,
+  Award,
+  Images,
+  MapPin,
+  Trophy,
+} from 'lucide-react';
+import { PORTFOLIO, type AchievementItem } from '../../data/portfolio';
 import {
   SCROLL_VIEWPORT,
   scrollStaggerContainerVariants,
@@ -20,9 +26,17 @@ import {
 
 interface ExperienceSectionProps {
   previewMode: boolean;
+  onSelectAchievement?: (
+    achievement: AchievementItem,
+    photoIndex: number,
+    trigger: HTMLElement | null,
+  ) => void;
 }
 
-export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
+export function ExperienceSection({
+  previewMode,
+  onSelectAchievement,
+}: ExperienceSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -93,7 +107,30 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div ref={timelineRef} className="relative lg:col-span-8">
+              {visibleExperience.length === 0 ? (
+                <div className="lg:col-span-7">
+                  <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8">
+                    <div className="space-y-1.5">
+                      <p className="font-display text-lg font-semibold text-text-primary">
+                        Experience entries updating for this UM Digos term
+                      </p>
+                      <p className="max-w-[56ch] text-sm leading-[1.6] text-text-secondary">
+                        Internship and campus experience logs are being updated.
+                        Explore shipped engineering work in Projects or inspect
+                        our IT Olympiad 2026 Champion win beside this panel.
+                      </p>
+                    </div>
+                    <a
+                      href="#projects"
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-tier-flagship-bg px-4 py-2 text-sm font-semibold text-tier-flagship-ink transition-colors hover:bg-tier-flagship-hover"
+                    >
+                      <span>Jump to Projects</span>
+                      <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div ref={timelineRef} className="relative lg:col-span-7">
                 {/* Base hairline track aligned dot-center to dot-center (x = 6px, starts at first dot y = 30px) */}
                 <span
                   aria-hidden="true"
@@ -190,74 +227,182 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                     </motion.li>
                   ))}
                 </motion.ol>
-              </div>
+                </div>
+              )}
 
-              <ScrollDepthColumn offset={24} className="lg:col-span-4">
+              <ScrollDepthColumn offset={24} className="lg:col-span-5">
                 <aside
                   aria-label="Achievements and honors"
                   className="rounded-2xl border border-border-subtle bg-surface p-6"
                 >
-                <div className="mb-5 flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-tier-featured-border/40 bg-tier-featured-tint text-tier-featured-tint-ink">
-                    <Trophy className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                    Achievements &amp; Honors
-                  </h3>
-                </div>
+                  <div className="mb-5 flex items-center gap-2.5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-tier-featured-border/40 bg-tier-featured-tint text-tier-featured-tint-ink">
+                      <Trophy className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                      Achievements &amp; Honors
+                    </h3>
+                  </div>
 
-                <motion.ul
-                  variants={scrollStaggerContainerVariants}
-                  initial={shouldReduceMotion ? 'visible' : 'hidden'}
-                  whileInView="visible"
-                  viewport={SCROLL_VIEWPORT}
-                  className="space-y-4"
-                >
-                  {visibleAchievements.map((achievement) => (
-                    <motion.li
-                      key={achievement.id}
-                      variants={scrollStaggerItemVariants}
-                      className={`rounded-xl border bg-canvas p-4 transition-colors hover:border-border-hover ${
-                        achievement.isPlaceholder
-                          ? 'border-dashed border-tier-placeholder-border'
-                          : 'border-border-subtle'
-                      }`}
-                    >
-                      <AchievementVisualBanner
-                        id={achievement.id}
-                        title={achievement.title}
-                        imageUrl={achievement.imageUrl}
-                      />
+                  <motion.ul
+                    variants={scrollStaggerContainerVariants}
+                    initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                    whileInView="visible"
+                    viewport={SCROLL_VIEWPORT}
+                    className="space-y-4"
+                  >
+                    {visibleAchievements.map((achievement) => {
+                      const hasGallery = Boolean(
+                        achievement.gallery && achievement.gallery.length > 0,
+                      );
+                      return (
+                        <motion.li
+                          key={achievement.id}
+                          variants={scrollStaggerItemVariants}
+                          className={`group rounded-xl border bg-canvas p-4 transition-colors hover:border-border-hover ${
+                            achievement.isPlaceholder
+                              ? 'border-dashed border-tier-placeholder-border'
+                              : 'border-tier-featured-border/45 shadow-card'
+                          }`}
+                        >
+                          {hasGallery ? (
+                            <button
+                              type="button"
+                              onClick={(event) =>
+                                onSelectAchievement?.(
+                                  achievement,
+                                  0,
+                                  event.currentTarget,
+                                )
+                              }
+                              aria-label={`Open ${achievement.title} photo gallery (${achievement.gallery?.length ?? 0} photos)`}
+                              className="relative block w-full text-left focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                            >
+                              <AchievementVisualBanner
+                                id={achievement.id}
+                                title={achievement.title}
+                                imageUrl={achievement.imageUrl}
+                              />
+                            </button>
+                          ) : (
+                            <AchievementVisualBanner
+                              id={achievement.id}
+                              title={achievement.title}
+                              imageUrl={achievement.imageUrl}
+                            />
+                          )}
 
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2 py-0.5 text-tier-featured-tint-ink">
-                          <Award
-                            className="h-3.5 w-3.5 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span className="font-mono text-[12px] font-medium">
-                            {achievement.year}
-                          </span>
-                        </div>
-                        {achievement.isPlaceholder && (
-                          <PlaceholderHint
-                            text="Draft"
-                            previewMode={previewMode}
-                          />
-                        )}
-                      </div>
-                      <h4 className="mt-2 font-display text-[0.9375rem] font-semibold text-text-primary">
-                        {achievement.title}
-                      </h4>
-                      <p className="mt-0.5 text-xs font-medium text-text-muted">
-                        {achievement.issuer}
-                      </p>
-                      <p className="mt-2 text-sm leading-[1.55] text-text-secondary">
-                        {achievement.detail}
-                      </p>
-                    </motion.li>
-                  ))}
-                </motion.ul>
+                          {hasGallery && achievement.gallery && (
+                            <div className="mb-3 grid grid-cols-5 gap-1.5">
+                              {achievement.gallery.map((photo, photoIdx) => (
+                                <button
+                                  key={photo.src}
+                                  type="button"
+                                  onClick={(event) =>
+                                    onSelectAchievement?.(
+                                      achievement,
+                                      photoIdx,
+                                      event.currentTarget,
+                                    )
+                                  }
+                                  aria-label={`Inspect photo ${photoIdx + 1}: ${photo.caption}`}
+                                  className="aspect-square overflow-hidden rounded-md border border-border-subtle bg-surface transition-all hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                                >
+                                  <img
+                                    src={photo.src}
+                                    alt=""
+                                    aria-hidden="true"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover object-top"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2 py-0.5 text-tier-featured-tint-ink">
+                              <Award
+                                className="h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span className="font-mono text-[12px] font-semibold">
+                                {achievement.badge ?? achievement.year}
+                              </span>
+                            </div>
+                            {achievement.isPlaceholder ? (
+                              <PlaceholderHint
+                                text="Draft"
+                                previewMode={previewMode}
+                              />
+                            ) : (
+                              achievement.date && (
+                                <span className="font-mono text-[11px] text-text-muted">
+                                  {achievement.date}
+                                </span>
+                              )
+                            )}
+                          </div>
+
+                          <h4 className="mt-2.5 font-display text-base font-semibold text-text-primary">
+                            {achievement.title}
+                          </h4>
+                          <p className="mt-0.5 text-xs font-medium text-tier-flagship-text">
+                            {achievement.issuer}
+                          </p>
+                          {achievement.venue && (
+                            <p className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-text-muted">
+                              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>{achievement.venue}</span>
+                            </p>
+                          )}
+
+                          <p className="mt-2.5 text-sm leading-[1.6] text-text-secondary">
+                            {achievement.detail}
+                          </p>
+
+                          {(achievement.team || achievement.coach) && (
+                            <div className="mt-3 space-y-1 border-t border-border-subtle pt-3 text-xs text-text-muted">
+                              {achievement.team && (
+                                <p>
+                                  <span className="font-semibold text-text-secondary">
+                                    Team:
+                                  </span>{' '}
+                                  {achievement.team.join(', ')}
+                                </p>
+                              )}
+                              {achievement.coach && (
+                                <p>
+                                  <span className="font-semibold text-text-secondary">
+                                    Coach:
+                                  </span>{' '}
+                                  {achievement.coach}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {hasGallery && (
+                            <button
+                              type="button"
+                              onClick={(event) =>
+                                onSelectAchievement?.(
+                                  achievement,
+                                  0,
+                                  event.currentTarget,
+                                )
+                              }
+                              className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary transition-colors hover:border-tier-flagship-bg hover:text-tier-flagship-text"
+                            >
+                              <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Open Photo Gallery ({achievement.gallery?.length})</span>
+                            </button>
+                          )}
+                        </motion.li>
+                      );
+                    })}
+                  </motion.ul>
                 </aside>
               </ScrollDepthColumn>
             </div>

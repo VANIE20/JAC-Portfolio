@@ -141,14 +141,25 @@ test('techStack contains 35 items (including DB/Cloud & Orca/AI LLMs, excluding 
   }
 });
 
-test('placeholder sections use strictly clean dummy entries with zero SEFMAS references', () => {
+test('achievements include verified IT Olympiad 2026 Champion with 5 gallery photos while placeholder sections remain clean (zero SEFMAS)', () => {
   assert.ok(PORTFOLIO.experience.length >= 3);
   assert.ok(PORTFOLIO.achievements.length >= 3);
   assert.ok(PORTFOLIO.certifications.length >= 4);
   assert.ok(PORTFOLIO.contributions.length >= 4);
 
+  const olympiad = PORTFOLIO.achievements.find(
+    (item) => item.id === 'ach-it-olympiad-2026',
+  );
+  assert.ok(olympiad, 'IT Olympiad 2026 Champion achievement must exist');
+  assert.equal(olympiad.isPlaceholder, false);
+  assert.equal(olympiad.venue, 'Ateneo de Davao University');
+  assert.equal(olympiad.date, 'October 16, 2026');
+  assert.equal(olympiad.gallery?.length, 5);
+  assert.ok(olympiad.team?.includes('Andrei Rafael Cataluña'));
+  assert.ok(olympiad.team?.includes('Jireh Bernales'));
+  assert.equal(olympiad.coach, 'John Raven Manulat');
+
   assert.ok(PORTFOLIO.experience.every((item) => item.isPlaceholder));
-  assert.ok(PORTFOLIO.achievements.every((item) => item.isPlaceholder));
   assert.ok(PORTFOLIO.certifications.every((item) => item.isPlaceholder));
   assert.ok(PORTFOLIO.contributions.every((item) => item.isPlaceholder));
 
