@@ -120,9 +120,21 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                     {PORTFOLIO.profile.institution}
                   </h3>
                   <p className="text-sm font-medium text-text-secondary">
-                    Student Developer · {PORTFOLIO.profile.location}
+                    {PORTFOLIO.profile.yearLevel} · {PORTFOLIO.profile.location}
                   </p>
                 </div>
+              </div>
+
+              <div className="space-y-1.5 rounded-xl border border-border-subtle bg-canvas/80 p-3.5">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
+                  Senior High School Graduate
+                </p>
+                <p className="text-sm font-semibold text-text-primary">
+                  {PORTFOLIO.profile.highSchool}
+                </p>
+                <p className="font-mono text-[11px] text-text-muted">
+                  With Honors · ICT / Computer Systems Servicing
+                </p>
               </div>
 
               <div className="space-y-2">
@@ -142,11 +154,19 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </div>
 
               {(!PORTFOLIO.about.courseworkIsPlaceholder || !previewMode) && (
-                <div className="space-y-2 rounded-xl border border-dashed border-tier-placeholder-border bg-canvas/80 p-4">
-                  <PlaceholderHint
-                    text="Editable coursework note"
-                    previewMode={previewMode}
-                  />
+                <div
+                  className={`space-y-2 rounded-xl border bg-canvas/80 p-4 ${
+                    PORTFOLIO.about.courseworkIsPlaceholder
+                      ? 'border-dashed border-tier-placeholder-border'
+                      : 'border-border-subtle'
+                  }`}
+                >
+                  {PORTFOLIO.about.courseworkIsPlaceholder && (
+                    <PlaceholderHint
+                      text="Editable coursework note"
+                      previewMode={previewMode}
+                    />
+                  )}
                   <p className="text-sm leading-[1.6] text-text-secondary">
                     {PORTFOLIO.about.courseworkNote}
                   </p>

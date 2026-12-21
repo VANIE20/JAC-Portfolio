@@ -243,6 +243,7 @@ export interface PortfolioData {
     country: string;
     city: string;
     yearLevel: string;
+    highSchool: string;
     phone: string;
     phoneHref: string;
     roleTag: string;
@@ -429,6 +430,7 @@ export const PORTFOLIO: PortfolioData = {
     country: 'Philippines',
     city: 'Matanao, Davao del Sur',
     yearLevel: '3rd Year College · UMDC',
+    highSchool: 'Matanao National High School',
     phone: '0965 529 7933',
     phoneHref: 'tel:+639655297933',
     roleTag: 'Full-Stack',
@@ -504,12 +506,12 @@ export const PORTFOLIO: PortfolioData = {
 
   about: {
     paragraphs: [
-      'I am Jhuvanie A. Cagampang, a 3rd Year College student developer at University of Mindanao Digos College (UMDC) from Matanao, Davao del Sur. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a live gym management system, a tournament bracket platform for local organizers, or a hardware-safe Windows utility.',
+      'I am Jhuvanie A. Cagampang, a 3rd Year College student developer at University of Mindanao Digos College (UMDC) and proud Senior High School graduate of Matanao National High School (With Honors, ICT/CSS) from Matanao, Davao del Sur. I enjoy building software that feels crisp, fast, and genuinely useful—whether that is a live gym management system, a tournament bracket platform for local organizers, or a hardware-safe Windows utility.',
       'My approach favors clear data structures, strict TypeScript boundaries, and interfaces that respect keyboard users and mobile screens equally. I care about shipping practical tools that hold up in real campus and community environments.',
     ],
     focusPillars: ['Full-Stack Web', 'React & TypeScript', 'Windows Systems'],
     courseworkNote:
-      '3rd Year College Student — University of Mindanao Digos College (UMDC), focused on full-stack web engineering, database systems, and computer systems servicing.',
+      'Focused on full-stack web engineering, database systems, and computer systems servicing—building on a Senior High School ICT/CSS foundation at Matanao National High School.',
     courseworkIsPlaceholder: false,
   },
 
@@ -574,7 +576,7 @@ export const PORTFOLIO: PortfolioData = {
         'Diagnosed and serviced office desktop workstations inside the ICT Section, covering hardware disassembly, drive/motherboard checks, and BIOS boot troubleshooting.',
         'Configured enterprise networking hardware including Ubiquiti UniFi wireless access points, PoE injectors, fiber media converters, and 24-port TP-Link Ethernet switches.',
         'Executed structured LAN cabling—overhead UTP cable routing, RJ45 crimping and continuity testing, and Dell desktop setup across cooperative offices.',
-        'Awarded the DepEd Best in Immersion (ICT/CSS) medal for strong hands-on technical performance and reliability.',
+        'Awarded the DepEd Best in Immersion (ICT/CSS) medal at Matanao National High School for strong hands-on technical performance and reliability.',
       ],
       gallery: [
         {
@@ -677,9 +679,9 @@ export const PORTFOLIO: PortfolioData = {
     {
       id: 'ach-best-in-immersion-ict-css',
       title: 'Best in Immersion (ICT / CSS) & With Honors',
-      issuer: 'Kagawaran ng Edukasyon (DepEd) · Senior High School',
+      issuer: 'Matanao National High School · DepEd',
       year: 'SHS Honors',
-      venue: 'DASURECO — ICT Section',
+      venue: 'Matanao National High School · DASURECO ICT Section',
       badge: '2× DepEd Medals',
       imageUrl: '/achievements/best-in-immersion-ict-css.jpg',
       awards: ['Best in Immersion — ICT/CSS', 'With Honors'],
@@ -688,16 +690,17 @@ export const PORTFOLIO: PortfolioData = {
           src: '/achievements/best-in-immersion-ict-css.jpg',
           alt: 'Department of Education gold medal engraved Best in Immersion ICT/CSS',
           caption:
-            'DepEd Medal — Best in Immersion (ICT / Computer Systems Servicing)',
+            'DepEd Medal — Best in Immersion (ICT / Computer Systems Servicing), Matanao National High School',
         },
         {
           src: '/achievements/with-honors-medal.jpg',
           alt: 'Department of Education medal engraved With Honors',
-          caption: 'DepEd Academic Distinction Medal — With Honors (Senior High School)',
+          caption:
+            'DepEd Academic Distinction Medal — With Honors, Matanao National High School',
         },
       ],
       detail:
-        'Graduated Senior High School With Honors and earned the Department of Education (DepEd) Best in Immersion medal in ICT / Computer Systems Servicing (CSS) for strong hands-on technical performance during work immersion at the DASURECO ICT Section.',
+        'Graduated Senior High School With Honors from Matanao National High School and earned the Department of Education (DepEd) Best in Immersion medal in ICT / Computer Systems Servicing (CSS) for strong hands-on technical performance during work immersion at the DASURECO ICT Section.',
       isPlaceholder: false,
     },
     {

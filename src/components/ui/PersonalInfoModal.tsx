@@ -234,10 +234,13 @@ export function PersonalInfoModal({
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Current School</span>
+                    <span>Education</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
                     {PORTFOLIO.profile.yearLevel}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-text-muted">
+                    SHS: {PORTFOLIO.profile.highSchool}
                   </p>
                 </div>
               </div>
