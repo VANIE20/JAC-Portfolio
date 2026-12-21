@@ -267,7 +267,11 @@ export function ProjectModal({
                       : `${project.title} — official brand banner`}
                   </p>
 
-                  <div className="grid grid-cols-5 gap-2">
+                  <div
+                    className={`grid gap-2 ${
+                      totalSlides > 5 ? 'grid-cols-4' : 'grid-cols-5'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => setMediaIndex(0)}
@@ -278,7 +282,7 @@ export function ProjectModal({
                           ? { backgroundColor: project.coverBg }
                           : undefined
                       }
-                      className={`relative h-14 overflow-hidden rounded-lg border bg-canvas p-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
+                      className={`relative h-14 cursor-pointer overflow-hidden rounded-lg border bg-canvas p-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
                         clampedIndex === 0
                           ? 'border-tier-flagship-bg ring-2 ring-tier-flagship-bg/40'
                           : 'border-border-subtle opacity-75 hover:opacity-100'
@@ -300,9 +304,9 @@ export function ProjectModal({
                           key={photo.src}
                           type="button"
                           onClick={() => setMediaIndex(slideIdx)}
-                          aria-label={`View deployment photo ${idx + 1}: ${photo.caption}`}
+                          aria-label={`View ${project.title} photo ${idx + 1}: ${photo.caption}`}
                           aria-current={isActive ? 'true' : undefined}
-                          className={`relative h-14 overflow-hidden rounded-lg border bg-canvas transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
+                          className={`relative h-14 cursor-pointer overflow-hidden rounded-lg border bg-canvas transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg ${
                             isActive
                               ? 'border-tier-flagship-bg ring-2 ring-tier-flagship-bg/40'
                               : 'border-border-subtle opacity-75 hover:opacity-100'
@@ -311,7 +315,7 @@ export function ProjectModal({
                           <img
                             src={photo.src}
                             alt={photo.alt}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover object-center"
                           />
                         </button>
                       );

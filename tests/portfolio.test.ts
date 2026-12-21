@@ -94,7 +94,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const shipped = PORTFOLIO.projects.filter((project) => !project.isPlaceholder);
   const placeholders = PORTFOLIO.projects.filter((project) => project.isPlaceholder);
 
-  assert.equal(shipped.length, 4);
+  assert.equal(shipped.length, 5);
   assert.equal(placeholders.length, 2);
 
   const sigla = PORTFOLIO.projects.find((project) => project.id === 'sigla-gymko');
@@ -121,7 +121,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const personalShipped = shipped.filter((p) => p.group === 'personal-school');
   assert.deepEqual(
     personalShipped.map((p) => p.id),
-    ['rivalry', 'perf-diagnostics-monitor', 'sk-tourna'],
+    ['rivalry', 'eduwallet', 'perf-diagnostics-monitor', 'sk-tourna'],
   );
   assert.equal(personalShipped[0]?.coverImage, '/Rivalry.jpg');
   assert.deepEqual(
@@ -132,9 +132,20 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
       ['Other', 0.8],
     ],
   );
-  assert.equal(personalShipped[1]?.coverImage, '/PDM.jpg');
+  assert.equal(personalShipped[1]?.coverImage, '/projects/eduwallet/cover.jpg');
+  assert.equal(personalShipped[1]?.category, 'Mobile Apps');
+  assert.equal(personalShipped[1]?.team?.length, 3);
+  assert.equal(personalShipped[1]?.gallery?.length, 7);
   assert.deepEqual(
     personalShipped[1]?.languages?.map((l) => [l.name, l.percentage]),
+    [
+      ['TypeScript', 97.2],
+      ['PLpgSQL', 2.8],
+    ],
+  );
+  assert.equal(personalShipped[2]?.coverImage, '/PDM.jpg');
+  assert.deepEqual(
+    personalShipped[2]?.languages?.map((l) => [l.name, l.percentage]),
     [
       ['C#', 74.7],
       ['PowerShell', 16.6],
@@ -142,9 +153,9 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
       ['Other', 0.8],
     ],
   );
-  assert.equal(personalShipped[2]?.coverImage, '/SK-Tourna.jpg');
+  assert.equal(personalShipped[3]?.coverImage, '/SK-Tourna.jpg');
   assert.deepEqual(
-    personalShipped[2]?.languages?.map((l) => [l.name, l.percentage]),
+    personalShipped[3]?.languages?.map((l) => [l.name, l.percentage]),
     [
       ['JavaScript', 65.5],
       ['CSS', 34.2],
@@ -165,8 +176,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   const flagships = PORTFOLIO.projects.filter(
     (project) => project.tier === 'flagship',
   );
-  assert.equal(flagships.length, 1);
-  assert.equal(flagships[0]?.id, 'rivalry');
+  assert.equal(flagships.length, 0, 'Flagship badge removed per owner preference');
 
   for (const project of PORTFOLIO.projects) {
     assert.ok(project.title.trim().length > 0);
@@ -346,9 +356,15 @@ test('filterProjects hides placeholders in Preview Mode and yields empty state o
   const allDefault = filterProjects(PORTFOLIO.projects, 'All', false);
   const allPreview = filterProjects(PORTFOLIO.projects, 'All', true);
 
-  assert.equal(allDefault.length, 6);
-  assert.equal(allPreview.length, 4);
+  assert.equal(allDefault.length, 7);
+  assert.equal(allPreview.length, 5);
   assert.ok(allPreview.every((project) => !project.isPlaceholder));
+
+  const mobileApps = filterProjects(PORTFOLIO.projects, 'Mobile Apps', true);
+  assert.deepEqual(
+    mobileApps.map((project) => project.id),
+    ['eduwallet'],
+  );
 
   const draftsDefault = filterProjects(PORTFOLIO.projects, 'Drafts', false);
   const draftsPreview = filterProjects(PORTFOLIO.projects, 'Drafts', true);

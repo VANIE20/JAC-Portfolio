@@ -190,8 +190,8 @@ export function ProjectsSection({
                         Personal &amp; School Projects
                       </h3>
                       <p className="mt-1 text-sm text-text-secondary">
-                        Full-stack web apps, community prototypes, Windows
-                        utilities, and UM Digos academic builds.
+                        Full-stack web &amp; mobile apps, community prototypes,
+                        system utilities, and UM Digos academic builds.
                       </p>
                     </div>
                     <span className="font-mono text-xs font-medium text-text-muted">

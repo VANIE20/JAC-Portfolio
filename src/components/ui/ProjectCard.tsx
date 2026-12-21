@@ -150,29 +150,43 @@ export function ProjectCard({
             <div className="space-y-2 pt-0.5">
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-text-muted">
                 <Images className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Deployment Photos ({project.gallery.length})</span>
+                <span>
+                  {project.galleryLabel ?? 'Deployment Photos'} (
+                  {project.gallery.length})
+                </span>
               </p>
               <div className="grid grid-cols-4 gap-2">
-                {project.gallery.slice(0, 4).map((photo, photoIdx) => (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onSelect(project, event.currentTarget, photoIdx + 1);
-                    }}
-                    aria-label={`View deployment photo ${photoIdx + 1}: ${photo.caption}`}
-                    className="group/thumb relative z-10 h-14 overflow-hidden rounded-lg border border-border-subtle bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/thumb:scale-105 motion-reduce:transition-none"
-                    />
-                  </button>
-                ))}
+                {project.gallery.slice(0, 4).map((photo, photoIdx) => {
+                  const extraCount =
+                    photoIdx === 3 && project.gallery
+                      ? project.gallery.length - 4
+                      : 0;
+                  return (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelect(project, event.currentTarget, photoIdx + 1);
+                      }}
+                      aria-label={`View ${project.title} photo ${photoIdx + 1}: ${photo.caption}`}
+                      className="group/thumb relative z-10 h-14 cursor-pointer overflow-hidden rounded-lg border border-border-subtle bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/thumb:scale-105 motion-reduce:transition-none"
+                      />
+                      {extraCount > 0 && (
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/55 font-mono text-xs font-semibold text-white backdrop-blur-[1px]">
+                          +{extraCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

@@ -23,7 +23,11 @@ export type ImportanceTier =
   | 'placeholder'
   | 'standard';
 
-export type ProjectCategory = 'Web Apps' | 'Systems' | 'Drafts';
+export type ProjectCategory =
+  | 'Web Apps'
+  | 'Mobile Apps'
+  | 'Systems'
+  | 'Drafts';
 
 export type ProjectGroup = 'deployed' | 'personal-school';
 
@@ -190,6 +194,7 @@ export interface ProjectItem {
   team?: ProjectTeamMember[];
   languages?: ProjectLanguageStat[];
   gallery?: AchievementPhoto[];
+  galleryLabel?: string;
   stack: string[];
   highlights: string[];
   architectureNote: string;
@@ -298,6 +303,7 @@ export const NAV_SECTIONS = [
 export const PROJECT_CATEGORIES: readonly ProjectFilter[] = [
   'All',
   'Web Apps',
+  'Mobile Apps',
   'Systems',
   'Drafts',
 ] as const;
@@ -389,6 +395,7 @@ export function resolveTechIconKey(label: string): TechIconKey | null {
     flutter: 'flutter',
     dart: 'dart',
     postgresql: 'postgresql',
+    plpgsql: 'postgresql',
     mysql: 'mysql',
     mongodb: 'mongodb',
     prisma: 'prisma',
@@ -1094,7 +1101,7 @@ export const PORTFOLIO: PortfolioData = {
         'End-to-end tournament operations platform supporting campus/school and barangay/community events with shared React + TypeScript modules, 9 competition formats, live capacity/time-budget readouts, and an interactive MLBB bracket & fixture explorer.',
       group: 'personal-school',
       category: 'Web Apps',
-      tier: 'flagship',
+      tier: 'standard',
       year: '2026',
       role: 'Creator & Frontend Architect',
       languages: [
@@ -1111,6 +1118,92 @@ export const PORTFOLIO: PortfolioData = {
       architectureNote:
         'Shared typed domain modules separate format rules, bracket seeding math, and versioned local persistence from presentation components so public and organizer views stay in sync.',
       coverImage: '/Rivalry.jpg',
+      isPlaceholder: false,
+    },
+    {
+      id: 'eduwallet',
+      title: 'EduWallet',
+      tagline:
+        'Allowance management & smart budgeting mobile app for guardians and students — CodeCraft Expo 2026',
+      summary:
+        'A mobile app project focused on allowance management for guardians and students, built with React Native and Expo—featuring linked Student & Guardian dashboards, real-time expense monitoring, daily spending limits, and savings goals showcased at CodeCraft Expo 2026.',
+      group: 'personal-school',
+      category: 'Mobile Apps',
+      tier: 'standard',
+      year: '2026',
+      role: 'Project Lead & Full-Stack Developer',
+      team: [
+        {
+          name: 'Jhuvanie Cagampang',
+          role: 'Project Lead & Full-Stack Developer',
+        },
+        {
+          name: 'Jireh Bernales',
+          role: 'Quality Assurance',
+        },
+        {
+          name: 'Cliff Keifer Datuin',
+          role: 'Quality Assurance',
+        },
+      ],
+      languages: [
+        { name: 'TypeScript', percentage: 97.2, color: '#3178C6' },
+        { name: 'PLpgSQL', percentage: 2.8, color: '#336791' },
+      ],
+      stack: ['React Native', 'TypeScript', 'Expo', 'PostgreSQL', 'PLpgSQL'],
+      galleryLabel: 'CodeCraft Expo 2026',
+      gallery: [
+        {
+          src: '/projects/eduwallet/02-codecraft-certificate.jpg',
+          alt: 'Official CodeCraft Expo 2026 Certificate of Participation presented to Jhuvanie A. Cagampang on May 28, 2026 at UM Digos College',
+          caption:
+            'CodeCraft Expo 2026 Certificate of Participation — May 28, 2026 at Dr. Luisa E. Tinio Gymnasium, UM Digos College',
+        },
+        {
+          src: '/projects/eduwallet/03-team-expo-standee.jpg',
+          alt: 'Jhuvanie Cagampang, Jireh Bernales, and Cliff Keifer Datuin standing beside the EduWallet standee at CodeCraft Expo 2026',
+          caption:
+            'EduWallet project team — Jhuvanie Cagampang, Jireh Bernales & Cliff Keifer Datuin at CodeCraft Expo 2026',
+        },
+        {
+          src: '/projects/eduwallet/01-eduwallet-poster.jpg',
+          alt: 'Full EduWallet promotional poster detailing Student and Guardian dashboards, walkthrough steps, and Expo download',
+          caption:
+            'Official EduWallet poster showcasing Student & Guardian dashboards, budgeting walkthrough, and Expo build',
+        },
+        {
+          src: '/projects/eduwallet/05-jhuvanie-standee.jpg',
+          alt: 'Jhuvanie Cagampang smiling beside the EduWallet standee at Dr. Luisa E. Tinio Gymnasium',
+          caption:
+            'Presenting EduWallet at Dr. Luisa E. Tinio Gymnasium, UM Digos College',
+        },
+        {
+          src: '/projects/eduwallet/04-team-thumbs-up.jpg',
+          alt: 'EduWallet team giving thumbs-up beside the promotional standee during CodeCraft Expo 2026',
+          caption:
+            'Team showcase photo beside the EduWallet display banner during CodeCraft Expo 2026',
+        },
+        {
+          src: '/projects/eduwallet/06-team-selfie.jpg',
+          alt: 'Team selfie of Jhuvanie Cagampang, Jireh Bernales, and Cliff Keifer Datuin inside the expo gymnasium',
+          caption:
+            'Behind-the-scenes team selfie at Dr. Luisa E. Tinio Gymnasium during CodeCraft Expo 2026',
+        },
+        {
+          src: '/projects/eduwallet/07-expo-showcase.jpg',
+          alt: 'Jhuvanie standing beside the EduWallet showcase booth during CodeCraft Expo 2026',
+          caption:
+            'CodeCraft Expo 2026 exhibition floor showcasing student-built software projects',
+        },
+      ],
+      highlights: [
+        'Built linked Student and Guardian dashboards in React Native and Expo for allowance deposits, scheduled sends, daily spending limits, and savings goals.',
+        'Engineered 97.2% TypeScript application modules backed by PLpgSQL database routines ensuring safe balance updates and transaction history.',
+        'Showcased live at CodeCraft Expo 2026 (May 28, 2026, UM Digos College) with QA teammates Jireh Bernales and Cliff Keifer Datuin.',
+      ],
+      architectureNote:
+        'Cross-platform React Native + Expo mobile architecture written in strict TypeScript (97.2%) separating Student and Guardian roles, paired with PostgreSQL PLpgSQL functions (2.8%) enforcing allowance limits and balance consistency.',
+      coverImage: '/projects/eduwallet/cover.jpg',
       isPlaceholder: false,
     },
     {
