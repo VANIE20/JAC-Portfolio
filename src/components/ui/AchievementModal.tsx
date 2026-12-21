@@ -246,8 +246,16 @@ export function AchievementModal({
                 {hasMultiplePhotos && (
                   <div
                     role="tablist"
-                    aria-label="Achievement photo gallery thumbnails"
-                    className="grid grid-cols-5 gap-2"
+                    aria-label="Photo gallery thumbnails"
+                    className={`grid gap-2 ${
+                      photos.length === 2
+                        ? 'grid-cols-2'
+                        : photos.length === 3
+                          ? 'grid-cols-3'
+                          : photos.length === 4
+                            ? 'grid-cols-4'
+                            : 'grid-cols-5'
+                    }`}
                   >
                     {photos.map((photo, idx) => {
                       const isActive = idx === photoIndex;

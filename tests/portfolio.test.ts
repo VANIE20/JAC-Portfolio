@@ -214,7 +214,14 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(tesdaCert.badgeImage, '/certifications/tesda-logo.svg');
   assert.equal(tesdaCert.referencePhotos?.length, 2);
 
-  assert.ok(PORTFOLIO.contributions.every((item) => item.isPlaceholder));
+  const matanao = PORTFOLIO.contributions.find(
+    (item) => item.id === 'contrib-mutya-ng-matanao-2023',
+  );
+  assert.ok(matanao, 'Mutya ng Matanao 2023 contribution must exist');
+  assert.equal(matanao.isPlaceholder, false);
+  assert.equal(matanao.category, 'Community');
+  assert.equal(matanao.year, '2023');
+  assert.equal(matanao.gallery?.length, 3);
 
   const serialized = JSON.stringify({
     experience: PORTFOLIO.experience,

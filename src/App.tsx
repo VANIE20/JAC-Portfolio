@@ -251,7 +251,10 @@ export function App() {
           onSelectCertification={handleOpenCertification}
         />
 
-        <ContributionsSection previewMode={previewMode} />
+        <ContributionsSection
+          previewMode={previewMode}
+          onSelectContribution={handleOpenAchievement}
+        />
 
         <ProjectsSection
           previewMode={previewMode}

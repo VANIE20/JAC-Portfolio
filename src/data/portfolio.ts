@@ -153,8 +153,11 @@ export interface ContributionItem {
   target: string;
   category: 'Frontend' | 'Tooling' | 'Docs' | 'Community';
   year: string;
+  venue?: string;
   summary: string;
+  bullets?: string[];
   logoUrl?: string;
+  gallery?: AchievementPhoto[];
   href?: string;
   isPlaceholder: boolean;
 }
@@ -727,6 +730,42 @@ export const PORTFOLIO: PortfolioData = {
 
   contributions: [
     {
+      id: 'contrib-mutya-ng-matanao-2023',
+      title: 'Mutya ng Matanao 2023 — Live Judging & Tabulation System',
+      target: '66th Araw ng Matanao · Municipality of Matanao',
+      category: 'Community',
+      year: '2023',
+      venue: 'Matanao Municipal Gymnasium, Davao del Sur',
+      summary:
+        "Programmed, configured, and deployed the custom pageant scoring and tabulation software across multiple judges' laptops for Mutya ng Matanao 2023 during the 66th Araw ng Matanao celebration, supporting real-time scoring live at the municipal gymnasium.",
+      bullets: [
+        "Programmed and loaded the custom Mutya ng Matanao 2023 splash screen and criteria scoring interface across the judges' laptops.",
+        'Configured multi-laptop workstation sync and pre-event testing ahead of coronation night.',
+        "Operated live event technical support across all judges' tables at Matanao Municipal Gymnasium during the 66th Araw ng Matanao.",
+      ],
+      gallery: [
+        {
+          src: '/contributions/mutya-ng-matanao-2023/01-tabulation-splash.jpg',
+          alt: 'Three blue DepEd laptops running the custom 66th Araw ng Matanao — Mutya ng Matanao 2023 tabulation splash screen',
+          caption:
+            'Programming and testing the Mutya ng Matanao 2023 splash screen across judges’ laptops',
+        },
+        {
+          src: '/contributions/mutya-ng-matanao-2023/02-scoring-workstations.jpg',
+          alt: 'Row of five configured laptops displaying the Mutya ng Matanao 2023 scoring interface',
+          caption:
+            'Multi-laptop judging & scoring workstation setup prior to deployment',
+        },
+        {
+          src: '/contributions/mutya-ng-matanao-2023/03-live-gymnasium-event.jpg',
+          alt: 'Live coronation night at Matanao Municipal Gymnasium with judging laptops deployed across all judges tables',
+          caption:
+            'Live deployment across all judges’ tables at Matanao Municipal Gymnasium (66th Araw ng Matanao)',
+        },
+      ],
+      isPlaceholder: false,
+    },
+    {
       id: 'contrib-slot-ui',
       title: 'Accessible React Component Fixes (Editable Slot)',
       target: 'open-source/ui-primitives',
@@ -754,16 +793,6 @@ export const PORTFOLIO: PortfolioData = {
       year: '2026',
       summary:
         'Placeholder entry for student setup guides, Git workflow notes, or API documentation clarifications.',
-      isPlaceholder: true,
-    },
-    {
-      id: 'contrib-slot-community',
-      title: 'UM Digos Peer Study & Code Review Sessions (Editable Slot)',
-      target: 'UM Digos Developer Community',
-      category: 'Community',
-      year: '2026',
-      summary:
-        'Placeholder entry for mentoring peers on React fundamentals, responsive CSS, and Git collaboration.',
       isPlaceholder: true,
     },
   ],
