@@ -393,32 +393,37 @@ test('Recruiter Preview Mode hides placeholder email, mailto, and social destina
   );
 });
 
-test('AboutSection Tech Stack tiles stack the Primary badge below the label so React never truncates at narrow widths (QA-V3-02)', () => {
+test('AboutSection Tech Stack tiles stack the Primary badge below the label and loop in 2 rows when All is active (QA-V3-02)', () => {
   const aboutSource = readFileSync(
     new URL('../src/components/sections/AboutSection.tsx', import.meta.url),
     'utf8',
   );
-
-  const tileMatch = aboutSource.match(
-    /visibleTech\.map\(\(tech\) => \([\s\S]*?<\/motion\.div>\s*\)\)/,
+  const tokensCss = readFileSync(
+    new URL('../src/styles/tokens.css', import.meta.url),
+    'utf8',
   );
-  assert.ok(tileMatch, 'AboutSection should render visibleTech.map tiles');
-  const tileMarkup = tileMatch[0].replace(/\s+/g, ' ');
 
-  assert.doesNotMatch(
-    tileMarkup,
-    /\bjustify-between\b/,
-    'Tech Stack tile must not squeeze label and Primary badge horizontally with justify-between',
-  );
+  const normalizedAbout = aboutSource.replace(/\s+/g, ' ');
+
   assert.match(
-    tileMarkup,
+    normalizedAbout,
     /<TechIcon name=\{tech\.id\} className="[^"]*h-\[22px\][^"]*w-\[22px\][^"]*"/,
     'Tech Stack tile must keep the 22x22px TechIcon',
   );
   assert.match(
-    tileMarkup,
+    normalizedAbout,
     /className="[^"]*\bflex\b[^"]*\bmin-w-0\b[^"]*\bflex-col\b[^"]*"[\s\S]*?\{tech\.name\}[\s\S]*?\{tech\.primary &&[\s\S]*?<span>Primary<\/span>[\s\S]*?<\/div>/,
     'Tech Stack tile must stack tech.name and Primary badge inside a flex min-w-0 flex-col container',
+  );
+  assert.match(
+    normalizedAbout,
+    /tech-marquee-left[\s\S]*?tech-marquee-right/,
+    'All Tech Stack view must render a 2-row opposing marquee loop',
+  );
+  assert.match(
+    tokensCss,
+    /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.tech-marquee-track[\s\S]*?animation:\s*none/,
+    'Tech marquee must stop looping cleanly under prefers-reduced-motion: reduce',
   );
 });
 

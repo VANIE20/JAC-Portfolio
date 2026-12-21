@@ -6,6 +6,7 @@ import {
   TECH_CATEGORIES,
   filterTechStack,
   type TechFilter,
+  type TechStackItem,
 } from '../../data/portfolio';
 import {
   SCROLL_VIEWPORT,
@@ -30,6 +31,41 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
     () => filterTechStack(PORTFOLIO.techStack, activeCategory),
     [activeCategory],
   );
+
+  const isMarqueeAll = activeCategory === 'All';
+  const [rowOneTech, rowTwoTech] = useMemo(() => {
+    const splitIndex = Math.ceil(visibleTech.length / 2);
+    return [visibleTech.slice(0, splitIndex), visibleTech.slice(splitIndex)];
+  }, [visibleTech]);
+
+  const renderTileInner = (tech: TechStackItem) => (
+    <>
+      <TechIcon name={tech.id} className="h-[22px] w-[22px] shrink-0" />
+      <div className="flex min-w-0 flex-col">
+        <span className="truncate text-sm font-medium leading-tight text-text-primary">
+          {tech.name}
+        </span>
+        {tech.primary && (
+          <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-tier-flagship-tint-ink">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-tier-flagship-text"
+            />
+            <span>Primary</span>
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  const getTileClass = (tech: TechStackItem, isLoopTile = false) =>
+    `flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
+      isLoopTile ? 'shrink-0 min-w-[168px]' : ''
+    } ${
+      tech.primary
+        ? 'border-tier-flagship-border bg-tier-flagship-tint/40 hover:border-tier-flagship-bg/60'
+        : 'border-border-subtle bg-surface hover:border-border-hover'
+    }`;
 
   return (
     <section
@@ -167,48 +203,84 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </div>
             </div>
 
-            <motion.div
-              variants={scrollStaggerContainerVariants}
-              initial={shouldReduceMotion ? 'visible' : 'hidden'}
-              whileInView="visible"
-              viewport={SCROLL_VIEWPORT}
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
-            >
-              <AnimatePresence mode="popLayout">
-                {visibleTech.map((tech) => (
-                  <motion.div
-                    key={tech.id}
-                    layout="position"
-                    variants={cardVariants}
-                    exit="exit"
-                    className={`flex min-h-[50px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
-                      tech.primary
-                        ? 'border-tier-flagship-border bg-tier-flagship-tint/40 hover:border-tier-flagship-bg/60'
-                        : 'border-border-subtle bg-surface hover:border-border-hover'
-                    }`}
+            {isMarqueeAll ? (
+              <div
+                aria-label="All 37 technologies in a 2-row looping showcase"
+                className="space-y-3"
+              >
+                {[
+                  {
+                    key: 'row-1',
+                    items: rowOneTech,
+                    directionClass: 'tech-marquee-left',
+                  },
+                  {
+                    key: 'row-2',
+                    items: rowTwoTech,
+                    directionClass: 'tech-marquee-right',
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.key}
+                    className="tech-marquee-viewport no-scrollbar py-0.5"
                   >
-                    <TechIcon
-                      name={tech.id}
-                      className="h-[22px] w-[22px] shrink-0"
-                    />
-                    <div className="flex min-w-0 flex-col">
-                      <span className="truncate text-sm font-medium leading-tight text-text-primary">
-                        {tech.name}
-                      </span>
-                      {tech.primary && (
-                        <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-md bg-tier-flagship-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-tier-flagship-tint-ink">
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-tier-flagship-text"
-                          />
-                          <span>Primary</span>
-                        </span>
-                      )}
+                    <div
+                      className={`tech-marquee-track ${row.directionClass}`}
+                    >
+                      <div className="flex shrink-0 items-stretch gap-3 pr-3">
+                        {row.items.map((tech) => (
+                          <div
+                            key={tech.id}
+                            className={getTileClass(tech, true)}
+                          >
+                            {renderTileInner(tech)}
+                          </div>
+                        ))}
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="tech-marquee-duplicate flex shrink-0 items-stretch gap-3 pr-3"
+                      >
+                        {row.items.map((tech) => (
+                          <div
+                            key={`${tech.id}-dup`}
+                            className={getTileClass(tech, true)}
+                          >
+                            {renderTileInner(tech)}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
-              </AnimatePresence>
-            </motion.div>
+                <p className="font-mono text-[11px] text-text-muted">
+                  2-row continuous loop · hover any row to pause, or select a
+                  category above for a full static grid
+                </p>
+              </div>
+            ) : (
+              <motion.div
+                variants={scrollStaggerContainerVariants}
+                initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                whileInView="visible"
+                viewport={SCROLL_VIEWPORT}
+                className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+              >
+                <AnimatePresence mode="popLayout">
+                  {visibleTech.map((tech) => (
+                    <motion.div
+                      key={tech.id}
+                      layout="position"
+                      variants={cardVariants}
+                      exit="exit"
+                      className={getTileClass(tech)}
+                    >
+                      {renderTileInner(tech)}
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            )}
           </div>
         </ScrollBand>
       </div>
