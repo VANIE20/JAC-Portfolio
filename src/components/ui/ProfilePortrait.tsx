@@ -102,13 +102,13 @@ export function ProfilePortrait({ previewMode }: ProfilePortraitProps) {
 
   return (
     <figure className="relative mx-auto flex w-full max-w-[300px] flex-col items-center justify-end md:ml-auto md:mr-0 md:max-w-[320px] lg:max-w-[430px]">
-      {/* Radial Studio Spotlight Backdrop */}
+      {/* Radial Studio Spotlight Backdrop — closest-side avoids any hard rectangular box edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0"
+        className="pointer-events-none absolute -inset-x-20 -top-24 bottom-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 44%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 38%, var(--studio-spot-edge) 72%)',
+            'radial-gradient(closest-side at 50% 52%, var(--studio-spot-core) 0%, var(--studio-spot-mid) 46%, transparent 100%)',
         }}
       />
 

@@ -6,6 +6,7 @@ import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
 import { PlaceholderHint } from './PlaceholderHint';
 import { TechIcon } from './TechIcon';
+import { ProjectVisualCover } from './VisualArtwork';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -144,6 +145,19 @@ export function ProjectModal({
             </div>
 
             <div className="mt-6 space-y-6">
+              <div className="overflow-hidden rounded-xl border border-border-subtle">
+                <ProjectVisualCover
+                  projectId={project.id}
+                  title={project.title}
+                  coverImage={project.coverImage}
+                  logoUrl={project.logoUrl}
+                  isFlagship={project.tier === 'flagship'}
+                  isPlaceholder={Boolean(project.isPlaceholder)}
+                  previewMode={previewMode}
+                  compact
+                />
+              </div>
+
               {project.placeholderHint && (
                 <PlaceholderHint
                   text={project.placeholderHint}

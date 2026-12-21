@@ -407,3 +407,52 @@ test('AboutSection Tech Stack tiles stack the Primary badge below the label so R
     'Tech Stack tile must stack tech.name and Primary badge inside a flex min-w-0 flex-col container',
   );
 });
+
+test('Hero uses balanced centered spacing, closest-side portrait spotlight, and scroll animations + section visuals exist', () => {
+  const heroSource = readFileSync(
+    new URL('../src/components/sections/HeroSection.tsx', import.meta.url),
+    'utf8',
+  );
+  const portraitSource = readFileSync(
+    new URL('../src/components/ui/ProfilePortrait.tsx', import.meta.url),
+    'utf8',
+  );
+  const projectCardSource = readFileSync(
+    new URL('../src/components/ui/ProjectCard.tsx', import.meta.url),
+    'utf8',
+  );
+  const contribSource = readFileSync(
+    new URL('../src/components/sections/ContributionsSection.tsx', import.meta.url),
+    'utf8',
+  );
+  const certsSource = readFileSync(
+    new URL('../src/components/sections/CertificationsSection.tsx', import.meta.url),
+    'utf8',
+  );
+  const expSource = readFileSync(
+    new URL('../src/components/sections/ExperienceSection.tsx', import.meta.url),
+    'utf8',
+  );
+
+  // Hero must not push content all the way down an unconstrained 100svh screen
+  assert.doesNotMatch(
+    heroSource,
+    /lg:min-h-\[calc\(100svh-4rem\)\]\s+lg:items-end/,
+    'Hero should center content in a clamped stage height instead of pushing copy to the bottom edge',
+  );
+  assert.match(heroSource, /useScroll\(/, 'Hero should wire smooth scroll parallax');
+
+  // Portrait spotlight must use closest-side so radial falloff never clips into a square box edge
+  assert.match(
+    portraitSource,
+    /closest-side/,
+    'ProfilePortrait radial spotlight should use closest-side for seamless falloff',
+  );
+
+  // Bespoke visual artwork & logo marks integrated across Projects, Contributions, Certifications, Experience & Achievements
+  assert.match(projectCardSource, /<ProjectVisualCover/, 'ProjectCard must render ProjectVisualCover');
+  assert.match(contribSource, /<ContributionLogo/, 'ContributionsSection must render ContributionLogo');
+  assert.match(certsSource, /<CertificationVisualHeader/, 'CertificationsSection must render CertificationVisualHeader');
+  assert.match(expSource, /<OrganizationLogo/, 'ExperienceSection must render OrganizationLogo');
+  assert.match(expSource, /<AchievementVisualBanner/, 'ExperienceSection must render AchievementVisualBanner');
+});

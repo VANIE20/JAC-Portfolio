@@ -1,4 +1,11 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
@@ -21,23 +28,34 @@ export function HeroSection({
   onCopyEmail,
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 16]);
   const hidePlaceholderEmail =
     previewMode && PORTFOLIO.profile.emailIsPlaceholder;
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-10 pb-0 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-end lg:pt-12"
+      className="scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-8 pb-0 md:pt-10 lg:flex lg:min-h-[clamp(520px,calc(100svh-4rem),640px)] lg:items-stretch lg:pt-6"
     >
-      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={heroContainerVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           animate="visible"
-          className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-8 lg:gap-12"
+          className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12"
         >
-          <div className="space-y-6 pb-4 md:col-span-7 md:pb-14 lg:pb-20">
+          <motion.div
+            style={shouldReduceMotion ? undefined : { y: copyParallaxY }}
+            className="space-y-6 pb-2 md:col-span-7 md:py-8 lg:py-10"
+          >
             {PORTFOLIO.profile.availability.active && (
               <motion.div variants={heroItemVariants}>
                 <span className="inline-flex items-center gap-2 font-mono text-[12px] text-text-muted">
@@ -165,10 +183,11 @@ export function HeroSection({
                 </div>
               ))}
             </motion.dl>
-          </div>
+          </motion.div>
 
           <motion.div
             variants={heroItemVariants}
+            style={shouldReduceMotion ? undefined : { y: portraitParallaxY }}
             className="self-end md:col-span-5"
           >
             <ProfilePortrait previewMode={previewMode} />

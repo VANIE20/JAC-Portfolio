@@ -16,7 +16,14 @@ import {
   type ContactTopic,
   type SocialChannelId,
 } from '../../data/portfolio';
-import { DURATIONS, EASE_CRISP, sectionRevealVariants } from '../../lib/motion';
+import {
+  DURATIONS,
+  EASE_CRISP,
+  SCROLL_VIEWPORT,
+  scrollSlideLeftVariants,
+  scrollSlideRightVariants,
+  sectionRevealVariants,
+} from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 
 interface ContactSectionProps {
@@ -164,14 +171,14 @@ export function ContactSection({
     <section
       id="contacts"
       aria-labelledby="contacts-heading"
-      className="scroll-mt-20 py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -191,7 +198,13 @@ export function ContactSection({
 
           <div className="grid grid-cols-1 gap-10 rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-12 lg:p-10">
             {/* Left Column: Live PH Clock, Direct Email, Social Channels */}
-            <div className="space-y-4 lg:col-span-5">
+            <motion.div
+              variants={scrollSlideLeftVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="space-y-4 lg:col-span-5"
+            >
               <div className="rounded-2xl border border-border-subtle bg-canvas p-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary">
@@ -343,10 +356,16 @@ export function ContactSection({
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Column: Validated Topic-Pill Contact Form */}
-            <div className="lg:col-span-7">
+            <motion.div
+              variants={scrollSlideRightVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="lg:col-span-7"
+            >
               {submitted ? (
                 <div
                   role="status"
@@ -600,7 +619,7 @@ export function ContactSection({
                   </div>
                 </form>
               )}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

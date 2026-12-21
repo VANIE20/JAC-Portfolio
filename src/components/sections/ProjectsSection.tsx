@@ -7,7 +7,7 @@ import {
   type ProjectFilter,
   type ProjectItem,
 } from '../../data/portfolio';
-import { sectionRevealVariants } from '../../lib/motion';
+import { SCROLL_VIEWPORT, sectionRevealVariants } from '../../lib/motion';
 import { ProjectCard } from '../ui/ProjectCard';
 
 interface ProjectsSectionProps {
@@ -55,14 +55,14 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 flex flex-col gap-6 lg:mb-12 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2">

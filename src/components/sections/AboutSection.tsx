@@ -7,7 +7,14 @@ import {
   filterTechStack,
   type TechFilter,
 } from '../../data/portfolio';
-import { cardVariants, sectionRevealVariants } from '../../lib/motion';
+import {
+  SCROLL_VIEWPORT,
+  cardVariants,
+  scrollSlideLeftVariants,
+  scrollSlideRightVariants,
+  scrollStaggerContainerVariants,
+  sectionRevealVariants,
+} from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { TechIcon } from '../ui/TechIcon';
 
@@ -28,14 +35,14 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -50,15 +57,25 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
           </div>
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="space-y-4 text-base leading-[1.65] text-text-secondary lg:col-span-7 lg:text-[1.0625rem]">
+            <motion.div
+              variants={scrollSlideLeftVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="space-y-4 text-base leading-[1.65] text-text-secondary lg:col-span-7 lg:text-[1.0625rem]"
+            >
               {PORTFOLIO.about.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="max-w-[65ch]">
                   {paragraph}
                 </p>
               ))}
-            </div>
+            </motion.div>
 
-            <aside
+            <motion.aside
+              variants={scrollSlideRightVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
               aria-label="Education and engineering focus"
               className="space-y-5 rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7 lg:col-span-5"
             >
@@ -103,7 +120,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                   </p>
                 </div>
               )}
-            </aside>
+            </motion.aside>
           </div>
 
           <div className="mt-14 space-y-6">
@@ -153,15 +170,19 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <motion.div
+              variants={scrollStaggerContainerVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+            >
               <AnimatePresence mode="popLayout">
                 {visibleTech.map((tech) => (
                   <motion.div
                     key={tech.id}
                     layout="position"
                     variants={cardVariants}
-                    initial="hidden"
-                    animate="visible"
                     exit="exit"
                     className={`flex min-h-[50px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
                       tech.primary
@@ -190,7 +211,7 @@ export function AboutSection({ previewMode }: AboutSectionProps) {
                   </motion.div>
                 ))}
               </AnimatePresence>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

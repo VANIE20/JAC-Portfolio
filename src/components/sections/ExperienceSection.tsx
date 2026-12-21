@@ -1,8 +1,18 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowDownRight, Award, Trophy } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
-import { sectionRevealVariants } from '../../lib/motion';
+import {
+  SCROLL_VIEWPORT,
+  scrollStaggerContainerVariants,
+  scrollStaggerItemVariants,
+  sectionRevealVariants,
+} from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
+import {
+  AchievementVisualBanner,
+  OrganizationLogo,
+} from '../ui/VisualArtwork';
 
 interface ExperienceSectionProps {
   previewMode: boolean;
@@ -10,6 +20,16 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const visibleExperience = previewMode
     ? PORTFOLIO.experience.filter((item) => !item.isPlaceholder)
@@ -26,14 +46,14 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -74,10 +94,36 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <ol className="space-y-6 border-l border-border-subtle pl-4 sm:pl-6">
+              <div ref={timelineRef} className="relative lg:col-span-8">
+                {/* Base hairline track */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-border-subtle"
+                />
+                {/* Scroll-driven Cobalt progress fill */}
+                <motion.span
+                  aria-hidden="true"
+                  style={
+                    shouldReduceMotion
+                      ? { scaleY: 1, originY: 0 }
+                      : { scaleY: lineScaleY, originY: 0 }
+                  }
+                  className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] -translate-x-[0.5px] bg-tier-flagship-bg"
+                />
+
+                <motion.ol
+                  variants={scrollStaggerContainerVariants}
+                  initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                  whileInView="visible"
+                  viewport={SCROLL_VIEWPORT}
+                  className="space-y-6 pl-4 sm:pl-6"
+                >
                   {visibleExperience.map((item, index) => (
-                    <li key={item.id} className="relative">
+                    <motion.li
+                      key={item.id}
+                      variants={scrollStaggerItemVariants}
+                      className="relative"
+                    >
                       <span
                         aria-hidden="true"
                         className={`absolute -left-[21px] top-6 h-2.5 w-2.5 rounded-full border-2 border-canvas sm:-left-[29px] ${
@@ -87,27 +133,37 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                         }`}
                       />
                       <article
-                        className={`rounded-2xl border bg-surface p-6 shadow-card ${
+                        className={`rounded-2xl border bg-surface p-6 shadow-card transition-colors hover:border-border-hover ${
                           item.isPlaceholder
                             ? 'border-dashed border-tier-placeholder-border'
                             : 'border-border-subtle'
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[13px] font-medium text-text-muted">
-                            {item.period}
-                          </span>
-                          <span className="font-mono text-[12px] text-text-muted">
-                            {item.location}
-                          </span>
-                        </div>
+                        <div className="flex items-start gap-4">
+                          <OrganizationLogo
+                            id={item.id}
+                            organization={item.organization}
+                            logoUrl={item.logoUrl}
+                          />
 
-                        <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                          {item.role}
-                        </h3>
-                        <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
-                          {item.organization}
-                        </p>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono text-[13px] font-medium text-text-muted">
+                                {item.period}
+                              </span>
+                              <span className="font-mono text-[12px] text-text-muted">
+                                {item.location}
+                              </span>
+                            </div>
+
+                            <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                              {item.role}
+                            </h3>
+                            <p className="mt-0.5 text-sm font-medium text-tier-flagship-text">
+                              {item.organization}
+                            </p>
+                          </div>
+                        </div>
 
                         <ul className="mt-4 space-y-2 text-[0.9375rem] leading-[1.6] text-text-secondary">
                           {item.bullets.map((bullet) => (
@@ -130,9 +186,9 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                           </div>
                         )}
                       </article>
-                    </li>
+                    </motion.li>
                   ))}
-                </ol>
+                </motion.ol>
               </div>
 
               <aside
@@ -148,19 +204,35 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                   </h3>
                 </div>
 
-                <ul className="space-y-4">
+                <motion.ul
+                  variants={scrollStaggerContainerVariants}
+                  initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                  whileInView="visible"
+                  viewport={SCROLL_VIEWPORT}
+                  className="space-y-4"
+                >
                   {visibleAchievements.map((achievement) => (
-                    <li
+                    <motion.li
                       key={achievement.id}
-                      className={`rounded-xl border bg-canvas p-4 ${
+                      variants={scrollStaggerItemVariants}
+                      className={`rounded-xl border bg-canvas p-4 transition-colors hover:border-border-hover ${
                         achievement.isPlaceholder
                           ? 'border-dashed border-tier-placeholder-border'
                           : 'border-border-subtle'
                       }`}
                     >
+                      <AchievementVisualBanner
+                        id={achievement.id}
+                        title={achievement.title}
+                        imageUrl={achievement.imageUrl}
+                      />
+
                       <div className="flex items-start justify-between gap-2">
                         <div className="inline-flex items-center gap-1.5 rounded-md border border-tier-featured-border/40 bg-tier-featured-tint px-2 py-0.5 text-tier-featured-tint-ink">
-                          <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <Award
+                            className="h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
                           <span className="font-mono text-[12px] font-medium">
                             {achievement.year}
                           </span>
@@ -181,9 +253,9 @@ export function ExperienceSection({ previewMode }: ExperienceSectionProps) {
                       <p className="mt-2 text-sm leading-[1.55] text-text-secondary">
                         {achievement.detail}
                       </p>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </aside>
             </div>
           )}

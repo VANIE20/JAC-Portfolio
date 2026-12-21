@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Eye, EyeOff, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { NAV_SECTIONS, PORTFOLIO } from '../../data/portfolio';
 import type { Theme } from '../../lib/theme';
-import { DURATIONS, EASE_CRISP } from '../../lib/motion';
+import { DURATIONS, EASE_CRISP, SPRING_TIGHT } from '../../lib/motion';
 import { ScrollProgress } from './ScrollProgress';
 
 interface HeaderProps {
@@ -80,7 +80,9 @@ export function Header({
               >
                 <span>{section.label}</span>
                 {isActive && (
-                  <span
+                  <motion.span
+                    layoutId={shouldReduceMotion ? undefined : 'header-active-nav'}
+                    transition={SPRING_TIGHT}
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-tier-flagship-text"
                   />

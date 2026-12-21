@@ -1,10 +1,11 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { resolveTechIconKey, type ProjectItem } from '../../data/portfolio';
 import { cardVariants } from '../../lib/motion';
 import { TierBadge } from './TierBadge';
 import { PlaceholderHint } from './PlaceholderHint';
 import { TechIcon } from './TechIcon';
+import { ProjectVisualCover } from './VisualArtwork';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -21,13 +22,15 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const isPlaceholder = Boolean(project.isPlaceholder);
   const isFlagship = project.tier === 'flagship';
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <motion.article
       layout="position"
       variants={cardVariants}
-      initial="hidden"
-      animate="visible"
+      initial={shouldReduceMotion ? 'visible' : 'hidden'}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.08 }}
       exit="exit"
       className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors duration-150 ${
         isPlaceholder
@@ -39,13 +42,21 @@ export function ProjectCard({
     >
       {/* Crisp top Cobalt accent bar for Flagship project only */}
       {isFlagship && (
-        <div
-          aria-hidden="true"
-          className="h-1 w-full bg-tier-flagship-bg"
-        />
+        <div aria-hidden="true" className="h-1 w-full bg-tier-flagship-bg" />
       )}
 
-      <div className="flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
+      {/* Bespoke Studio Visual Cover & Project Brand Logo */}
+      <ProjectVisualCover
+        projectId={project.id}
+        title={project.title}
+        coverImage={project.coverImage}
+        logoUrl={project.logoUrl}
+        isFlagship={isFlagship}
+        isPlaceholder={isPlaceholder}
+        previewMode={previewMode}
+      />
+
+      <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
         <div className="space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">

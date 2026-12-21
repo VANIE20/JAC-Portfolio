@@ -1,9 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO, type CertificationItem } from '../../data/portfolio';
-import { sectionRevealVariants } from '../../lib/motion';
+import {
+  SCROLL_VIEWPORT,
+  scrollStaggerContainerVariants,
+  scrollStaggerItemVariants,
+  sectionRevealVariants,
+} from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
 import { TechIcon } from '../ui/TechIcon';
+import { CertificationVisualHeader } from '../ui/VisualArtwork';
 
 interface CertificationsSectionProps {
   previewMode: boolean;
@@ -27,14 +33,14 @@ export function CertificationsSection({
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -72,78 +78,88 @@ export function CertificationsSection({
               </a>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <motion.div
+              variants={scrollStaggerContainerVariants}
+              initial={shouldReduceMotion ? 'visible' : 'hidden'}
+              whileInView="visible"
+              viewport={SCROLL_VIEWPORT}
+              className="grid grid-cols-1 gap-5 md:grid-cols-2"
+            >
               {visibleCerts.map((cert) => (
-                <article
+                <motion.article
                   key={cert.id}
-                  className={`flex flex-col justify-between gap-5 rounded-2xl border bg-surface p-6 shadow-card transition-colors ${
+                  variants={scrollStaggerItemVariants}
+                  className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-surface shadow-card transition-colors ${
                     cert.isPlaceholder
                       ? 'border-dashed border-tier-placeholder-border'
                       : 'border-border-subtle hover:border-border-hover'
                   }`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
-                        <BadgeCheck className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="flex flex-wrap items-center gap-2">
+                  <CertificationVisualHeader
+                    id={cert.id}
+                    issuer={cert.issuer}
+                    badgeImage={cert.badgeImage}
+                  />
+
+                  <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[13px] text-text-muted">
+                          {cert.date}
+                        </span>
                         {cert.isPlaceholder && (
                           <PlaceholderHint
                             text="Editable Slot"
                             previewMode={previewMode}
                           />
                         )}
-                        <span className="font-mono text-[13px] text-text-muted">
-                          {cert.date}
-                        </span>
                       </div>
+
+                      <div>
+                        <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
+                          {cert.title}
+                        </h3>
+                        <p className="mt-1 text-sm font-medium text-text-secondary">
+                          {cert.issuer}
+                        </p>
+                      </div>
+
+                      <ul
+                        className="flex flex-wrap gap-1.5"
+                        aria-label={`${cert.title} covered skills`}
+                      >
+                        {cert.skills.map((skillKey) => (
+                          <li
+                            key={skillKey}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2 py-1 font-mono text-[11px] font-medium text-text-secondary"
+                          >
+                            <TechIcon name={skillKey} className="h-3.5 w-3.5" />
+                            <span>{skillKey}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-[-0.015em] text-text-primary">
-                        {cert.title}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-text-secondary">
-                        {cert.issuer}
-                      </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+                      <span className="font-mono text-[12px] text-text-muted">
+                        ID: {cert.credentialId}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={(event) =>
+                          onSelectCertification(cert, event.currentTarget)
+                        }
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
+                      >
+                        <span>View Details</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
-
-                    <ul
-                      className="flex flex-wrap gap-1.5"
-                      aria-label={`${cert.title} covered skills`}
-                    >
-                      {cert.skills.map((skillKey) => (
-                        <li
-                          key={skillKey}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-2 py-1 font-mono text-[11px] font-medium text-text-secondary"
-                        >
-                          <TechIcon name={skillKey} className="h-3.5 w-3.5" />
-                          <span>{skillKey}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
-                    <span className="font-mono text-[12px] text-text-muted">
-                      ID: {cert.credentialId}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={(event) =>
-                        onSelectCertification(cert, event.currentTarget)
-                      }
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-3.5 py-1.5 text-sm font-semibold text-text-primary transition-colors hover:border-border-hover"
-                    >
-                      <span>View Details</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           )}
         </motion.div>
       </div>

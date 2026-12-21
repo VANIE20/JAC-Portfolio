@@ -83,6 +83,7 @@ export interface ExperienceItem {
   period: string;
   location: string;
   bullets: string[];
+  logoUrl?: string;
   isPlaceholder: boolean;
 }
 
@@ -92,6 +93,7 @@ export interface AchievementItem {
   issuer: string;
   year: string;
   detail: string;
+  imageUrl?: string;
   isPlaceholder: boolean;
 }
 
@@ -103,6 +105,7 @@ export interface CertificationItem {
   credentialId: string;
   summary: string;
   skills: TechIconKey[];
+  badgeImage?: string;
   verifyUrl?: string;
   isPlaceholder: boolean;
 }
@@ -114,6 +117,7 @@ export interface ContributionItem {
   category: 'Frontend' | 'Tooling' | 'Docs' | 'Community';
   year: string;
   summary: string;
+  logoUrl?: string;
   href?: string;
   isPlaceholder: boolean;
 }
@@ -130,6 +134,8 @@ export interface ProjectItem {
   stack: string[];
   highlights: string[];
   architectureNote: string;
+  coverImage?: string;
+  logoUrl?: string;
   liveUrl?: string;
   repoUrl?: string;
   isPlaceholder?: boolean;

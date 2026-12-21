@@ -1,34 +1,17 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO } from '../../data/portfolio';
 import {
-  ArrowUpRight,
-  BookOpen,
-  Code2,
-  GitPullRequest,
-  Users,
-} from 'lucide-react';
-import { PORTFOLIO, type ContributionItem } from '../../data/portfolio';
-import { sectionRevealVariants } from '../../lib/motion';
+  SCROLL_VIEWPORT,
+  scrollStaggerContainerVariants,
+  scrollStaggerItemVariants,
+  sectionRevealVariants,
+} from '../../lib/motion';
 import { PlaceholderHint } from '../ui/PlaceholderHint';
+import { ContributionLogo } from '../ui/VisualArtwork';
 
 interface ContributionsSectionProps {
   previewMode: boolean;
-}
-
-function ContributionIcon({
-  category,
-}: {
-  category: ContributionItem['category'];
-}) {
-  switch (category) {
-    case 'Frontend':
-      return <GitPullRequest className="h-4 w-4" aria-hidden="true" />;
-    case 'Tooling':
-      return <Code2 className="h-4 w-4" aria-hidden="true" />;
-    case 'Docs':
-      return <BookOpen className="h-4 w-4" aria-hidden="true" />;
-    case 'Community':
-      return <Users className="h-4 w-4" aria-hidden="true" />;
-  }
 }
 
 export function ContributionsSection({
@@ -44,14 +27,14 @@ export function ContributionsSection({
     <section
       id="contributions"
       aria-labelledby="contributions-heading"
-      className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 overflow-x-clip border-b border-border-subtle py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionRevealVariants}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={SCROLL_VIEWPORT}
         >
           <div className="mb-10 lg:mb-12">
             <p className="font-mono text-[13px] font-medium uppercase tracking-[0.10em] text-tier-flagship-text">
@@ -78,16 +61,25 @@ export function ContributionsSection({
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-border-subtle">
+              <motion.ul
+                variants={scrollStaggerContainerVariants}
+                initial={shouldReduceMotion ? 'visible' : 'hidden'}
+                whileInView="visible"
+                viewport={SCROLL_VIEWPORT}
+                className="divide-y divide-border-subtle"
+              >
                 {visibleContributions.map((item) => (
-                  <li
+                  <motion.li
                     key={item.id}
+                    variants={scrollStaggerItemVariants}
                     className="flex flex-col gap-4 p-6 transition-colors hover:bg-subtle/40 md:flex-row md:items-center md:justify-between"
                   >
-                    <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-text-primary">
-                        <ContributionIcon category={item.category} />
-                      </span>
+                    <div className="flex items-start gap-4">
+                      <ContributionLogo
+                        id={item.id}
+                        target={item.target}
+                        logoUrl={item.logoUrl}
+                      />
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                           <h3 className="text-base font-semibold tracking-[-0.015em] text-text-primary sm:text-[1.0625rem]">
@@ -103,7 +95,7 @@ export function ContributionsSection({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 pl-12 md:shrink-0 md:pl-0">
+                    <div className="flex flex-wrap items-center gap-2.5 pl-16 md:shrink-0 md:pl-0">
                       <span className="rounded-lg border border-border-subtle bg-subtle px-2.5 py-0.5 font-mono text-[12px] font-medium text-text-secondary">
                         {item.category}
                       </span>
@@ -128,9 +120,9 @@ export function ContributionsSection({
                         />
                       )}
                     </div>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             )}
           </div>
         </motion.div>
