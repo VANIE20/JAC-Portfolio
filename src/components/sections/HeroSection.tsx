@@ -126,7 +126,7 @@ export function HeroSection({
       aria-labelledby="hero-heading"
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={handleHeroMouseLeave}
-      className="relative scroll-mt-16 overflow-x-clip border-b border-border-subtle pt-8 pb-0 md:pt-10 lg:flex lg:min-h-[clamp(520px,calc(100svh-4rem),640px)] lg:items-stretch lg:pt-6"
+      className="relative scroll-mt-20 overflow-x-clip border-b border-border-subtle pt-8 pb-0 md:pt-10 lg:flex lg:min-h-[clamp(520px,calc(100svh-4rem),640px)] lg:items-stretch lg:pt-6"
     >
       {/* Subtle architectural dot grid + interactive cursor-illuminated glow grid */}
       <div

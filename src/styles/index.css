@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-.measure-intro :is(header, #home *) {
+.measure-intro :is(header, #home *, main *) {
   transform: none !important;
 }
 

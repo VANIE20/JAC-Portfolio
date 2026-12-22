@@ -229,7 +229,12 @@ export function App() {
   useLayoutEffect(() => {
     // The intro delays mounting anchor targets until after the browser's initial scroll.
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    if (!id) return;
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   useEffect(() => {

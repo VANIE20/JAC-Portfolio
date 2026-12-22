@@ -44,14 +44,36 @@ function letterTargets(selector: string) {
   return targets;
 }
 
-function mergeLetters(intro: HTMLElement, name: HTMLElement, finish: () => void) {
+function isInViewport(element: HTMLElement | null): element is HTMLElement {
+  if (!element) return false;
+  const rect = element.getBoundingClientRect();
+  return (
+    rect.width > 0 &&
+    rect.height > 0 &&
+    rect.top >= 0 &&
+    rect.bottom <= window.innerHeight &&
+    rect.left >= 0 &&
+    rect.right <= window.innerWidth
+  );
+}
+
+function mergeLetters(
+  intro: HTMLElement,
+  name: HTMLElement | null,
+  heroVisible: boolean,
+  finish: () => void,
+) {
   // Ignore the entrance transforms for one synchronous measurement, before paint.
   document.documentElement.classList.add('measure-intro');
   let greeting, dashboard;
   try {
-    greeting = letterTargets('#hero-name');
+    greeting = heroVisible
+      ? letterTargets('#hero-name')
+      : letterTargets('header a[href="#home"]');
     dashboard = letterTargets(
-      '#hero-heading span, header nav a, header nav a span, #home p, #home a, #home a span, #home dt',
+      heroVisible
+        ? '#hero-heading span, header nav a, header nav a span, #home p, #home a, #home a span, #home dt'
+        : 'header nav a, header nav a span, main h2, main h3, main p, main a, main a span, main button, main dt',
     );
   } finally {
     document.documentElement.classList.remove('measure-intro');
@@ -69,7 +91,13 @@ function mergeLetters(intro: HTMLElement, name: HTMLElement, finish: () => void)
     const x = target ? target.left + target.width / 2 - start.left - start.width / 2 : 0;
     const y = target ? target.top + target.height / 2 - start.top - start.height / 2 : -16;
     // Keep small letters from ballooning over the large hero headline.
-    const scale = target && !isName ? Math.min(target.height, 22) / start.height : 1;
+    const scale = isName
+      ? heroVisible || !target
+        ? 1
+        : Math.min(target.height, 26) / start.height
+      : target
+        ? Math.min(target.height, 22) / start.height
+        : 1;
     const delay = i * stagger;
     animations.push(
       span.animate(
@@ -87,9 +115,14 @@ function mergeLetters(intro: HTMLElement, name: HTMLElement, finish: () => void)
     { duration: travel + (spans.length - 1) * stagger, fill: 'both' },
   );
   backdrop.onfinish = finish;
-  animations.push(backdrop, name.animate([{ opacity: 0 }, { opacity: 1 }], {
-    delay: 815, duration: 140, fill: 'both',
-  }));
+  animations.push(backdrop);
+  if (name) {
+    animations.push(
+      name.animate([{ opacity: 0 }, { opacity: 1 }], {
+        delay: 815, duration: 140, fill: 'both',
+      }),
+    );
+  }
   return () => animations.forEach((animation) => animation.cancel());
 }
 
@@ -112,19 +145,27 @@ export function IntroLoader({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     if (!merging || !intro.current) return;
-    const name = document.getElementById('hero-name');
-    if (!name || window.scrollY > 0 || !Element.prototype.animate) {
+    if (!Element.prototype.animate) {
       setPhase('done');
       return;
     }
+    const heroName = document.getElementById('hero-name');
+    const heroVisible = isInViewport(heroName);
+    const nameTarget = heroVisible
+      ? heroName
+      : document.querySelector<HTMLElement>('header a[href="#home"]');
     const finish = () => setPhase('done');
-    const cancel = mergeLetters(intro.current, name, finish);
+    const startScrollY = window.scrollY;
+    const handleScroll = () => {
+      if (Math.abs(window.scrollY - startScrollY) > 16) finish();
+    };
+    const cancel = mergeLetters(intro.current, nameTarget, heroVisible, finish);
     window.addEventListener('resize', finish);
-    window.addEventListener('scroll', finish);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       cancel();
       window.removeEventListener('resize', finish);
-      window.removeEventListener('scroll', finish);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [merging]);
 

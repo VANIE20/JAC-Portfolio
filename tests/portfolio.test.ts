@@ -752,6 +752,16 @@ test('Welcome intro delays the portfolio entrance until completion or dismissal'
   assert.match(loaderSource, /useReducedMotion\(\)/, 'IntroLoader must skip motion under prefers-reduced-motion');
   assert.match(loaderSource, /Skip Intro/, 'IntroLoader must offer an accessible Skip Intro dismiss control');
   assert.match(loaderSource, /Escape/, 'IntroLoader must allow Escape key dismissal');
+  assert.doesNotMatch(
+    loaderSource,
+    /window\.scrollY\s*>\s*0/,
+    'IntroLoader must not abort letter-merge on subpixel #home scroll or hash anchor loads',
+  );
+  assert.match(
+    loaderSource,
+    /letterTargets\('header a\[href="#home"\]'\)/,
+    'IntroLoader must fall back to the sticky header brand when loaded at a scrolled section hash',
+  );
 });
 
 test('Finalized portfolio locks placeholders hidden, removes preview toggle, and uses text-only Personal Info', () => {
