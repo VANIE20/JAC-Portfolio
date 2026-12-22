@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Eye, EyeOff, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { NAV_SECTIONS, PORTFOLIO } from '../../data/portfolio';
 import type { Theme } from '../../lib/theme';
 import { DURATIONS, EASE_CRISP, SPRING_TIGHT } from '../../lib/motion';
@@ -8,19 +8,15 @@ import { ScrollProgress } from './ScrollProgress';
 
 interface HeaderProps {
   theme: Theme;
-  previewMode: boolean;
   activeSection: string;
   onToggleTheme: () => void;
-  onTogglePreview: () => void;
   onOpenPalette: () => void;
 }
 
 export function Header({
   theme,
-  previewMode,
   activeSection,
   onToggleTheme,
-  onTogglePreview,
   onOpenPalette,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -131,33 +127,6 @@ export function Header({
 
           <button
             type="button"
-            onClick={onTogglePreview}
-            aria-pressed={previewMode}
-            aria-label={
-              previewMode
-                ? 'Disable recruiter preview mode'
-                : 'Enable recruiter preview mode'
-            }
-            title={
-              previewMode
-                ? 'Preview Mode ON — placeholders hidden'
-                : 'Preview Mode OFF — click to hide editable placeholders'
-            }
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-colors lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0 ${
-              previewMode
-                ? 'bg-tier-flagship-tint text-tier-flagship-tint-ink'
-                : 'text-text-secondary hover:bg-subtle hover:text-text-primary'
-            }`}
-          >
-            {previewMode ? (
-              <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
             id="theme-toggle"
             onClick={onToggleTheme}
             aria-pressed={theme === 'dark'}
@@ -251,8 +220,7 @@ export function Header({
               })}
             </nav>
 
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-border-subtle pt-3 font-mono text-[12px] text-text-muted">
-              <span>Preview Mode: {previewMode ? 'ON' : 'OFF'}</span>
+            <div className="mt-3 flex items-center justify-end gap-2 border-t border-border-subtle pt-3 font-mono text-[12px] text-text-muted">
               <span>Theme: {theme === 'dark' ? 'Dark Studio' : 'Light Studio'}</span>
             </div>
           </motion.div>

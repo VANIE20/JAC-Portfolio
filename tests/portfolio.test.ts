@@ -753,3 +753,21 @@ test('Welcome intro delays the portfolio entrance until completion or dismissal'
   assert.match(loaderSource, /Skip Intro/, 'IntroLoader must offer an accessible Skip Intro dismiss control');
   assert.match(loaderSource, /Escape/, 'IntroLoader must allow Escape key dismissal');
 });
+
+test('Finalized portfolio locks placeholders hidden, removes preview toggle, and uses text-only Personal Info', () => {
+  const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const headerSource = readFileSync(new URL('../src/components/layout/Header.tsx', import.meta.url), 'utf8');
+  const paletteSource = readFileSync(new URL('../src/components/ui/CommandPalette.tsx', import.meta.url), 'utf8');
+  const expSource = readFileSync(new URL('../src/components/sections/ExperienceSection.tsx', import.meta.url), 'utf8');
+  const portraitSource = readFileSync(new URL('../src/components/ui/ProfilePortrait.tsx', import.meta.url), 'utf8');
+  const heroSource = readFileSync(new URL('../src/components/sections/HeroSection.tsx', import.meta.url), 'utf8');
+
+  assert.match(appSource, /const previewMode = true;/, 'App must lock previewMode on so placeholders remain hidden');
+  assert.doesNotMatch(appSource, /onTogglePreview|setPreviewMode/, 'App must not expose a preview mode toggle');
+  assert.doesNotMatch(headerSource, /EyeOff|onTogglePreview|Preview Mode:/, 'Header must hide the preview toggle and drawer label');
+  assert.doesNotMatch(paletteSource, /action-preview|onTogglePreview/, 'CommandPalette must omit the preview toggle command');
+  assert.doesNotMatch(expSource, /Preview Mode/, 'ExperienceSection subtitle must not reference toggling Preview Mode');
+  assert.doesNotMatch(portraitSource, /identity-card\.svg/, 'ProfilePortrait Personal Info badge must omit the ID card icon');
+  assert.doesNotMatch(heroSource, /identity-card\.svg/, 'HeroSection mobile Personal Info button must omit the ID card icon');
+  assert.match(portraitSource, /\/profile-icons\/ph\.svg/, 'ProfilePortrait Country badge must retain the Philippine flag');
+});

@@ -28,7 +28,7 @@ const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const activeSection = useActiveSection(NAV_SECTION_IDS);
-  const [previewMode, setPreviewMode] = useState(false);
+  const previewMode = true;
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeProjectPhotoIndex, setActiveProjectPhotoIndex] = useState(0);
   const [activeCertification, setActiveCertification] =
@@ -266,10 +266,8 @@ export function App() {
     <div className="min-h-screen bg-canvas text-text-primary">
       <Header
         theme={theme}
-        previewMode={previewMode}
         activeSection={activeSection}
         onToggleTheme={toggleTheme}
-        onTogglePreview={() => setPreviewMode((prev) => !prev)}
         onOpenPalette={handleOpenPalette}
       />
 
@@ -345,7 +343,6 @@ export function App() {
         theme={theme}
         previewMode={previewMode}
         onToggleTheme={toggleTheme}
-        onTogglePreview={() => setPreviewMode((prev) => !prev)}
         onCopyEmail={handleCopyEmail}
         onNavigateSection={handleNavigateSection}
         onOpenProject={handleOpenProjectFromPalette}

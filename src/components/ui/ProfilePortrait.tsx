@@ -225,7 +225,6 @@ export function ProfilePortrait({
         aria-label="Open Personal Information, Contacts, and Social Links"
         className="group/info absolute bottom-[9%] left-3 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-flagship-border/60 bg-surface/90 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <img src="/profile-icons/identity-card.svg" alt="" className="size-7 -translate-y-1" />
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-flagship-text">
             Personal Info

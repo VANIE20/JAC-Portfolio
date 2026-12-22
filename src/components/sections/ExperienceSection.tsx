@@ -73,8 +73,7 @@ export function ExperienceSection({
             </h2>
             <p className="mt-2.5 max-w-[62ch] text-base text-text-secondary">
               Enterprise work immersion, hands-on technical support, and
-              verified competition honors—toggle Preview Mode anytime for the
-              recruiter-ready view.
+              verified competition honors.
             </p>
           </div>
 

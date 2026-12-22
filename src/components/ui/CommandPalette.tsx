@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   Copy,
-  Eye,
   FolderKanban,
   Moon,
   Search,
@@ -37,7 +36,6 @@ interface CommandPaletteProps {
   theme: Theme;
   previewMode: boolean;
   onToggleTheme: () => void;
-  onTogglePreview: () => void;
   onCopyEmail: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenProject: (project: ProjectItem) => void;
@@ -52,7 +50,6 @@ export function CommandPalette({
   theme,
   previewMode,
   onToggleTheme,
-  onTogglePreview,
   onCopyEmail,
   onNavigateSection,
   onOpenProject,
@@ -122,16 +119,6 @@ export function CommandPalette({
         keywords: 'theme dark light mode appearance toggle',
         onSelect: onToggleTheme,
       },
-      {
-        id: 'action-preview',
-        group: 'Actions',
-        label: previewMode
-          ? 'Disable Preview Mode (Show Drafts & Hints)'
-          : 'Enable Preview Mode (Hide Placeholders)',
-        hint: previewMode ? 'ON' : 'OFF',
-        keywords: 'preview recruiter hide drafts placeholders hints',
-        onSelect: onTogglePreview,
-      },
       ...(hidePlaceholderEmail
         ? []
         : [
@@ -161,7 +148,6 @@ export function CommandPalette({
     onOpenProject,
     onOpenCertification,
     onToggleTheme,
-    onTogglePreview,
     onCopyEmail,
   ]);
 
@@ -381,12 +367,6 @@ export function CommandPalette({
                                   aria-hidden="true"
                                 />
                               ))}
-                            {item.id === 'action-preview' && (
-                              <Eye
-                                className="h-4 w-4 shrink-0 opacity-75"
-                                aria-hidden="true"
-                              />
-                            )}
                             {item.id === 'action-copy-email' && (
                               <Copy
                                 className="h-4 w-4 shrink-0 opacity-75"
