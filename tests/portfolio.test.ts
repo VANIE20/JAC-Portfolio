@@ -28,6 +28,13 @@ test('resolveInitialTheme defaults to Dark Studio for missing or invalid values'
   assert.equal(resolveInitialTheme('', false), 'dark');
 });
 
+test('Theme reveal respects reduced motion and the header shows the name without punctuation', () => {
+  const header = readFileSync(new URL('../src/components/layout/Header.tsx', import.meta.url), 'utf8');
+  const hook = readFileSync(new URL('../src/lib/useTheme.ts', import.meta.url), 'utf8');
+  assert.match(header, /href="#home"[^>]*>\s*\{PORTFOLIO.profile.name\}\s*<\/a>/);
+  assert.match(hook, /!document.startViewTransition[\s\S]*prefers-reduced-motion: reduce/);
+});
+
 test('v3 Studio-Minimalist stylesheets retire all legacy pastel-* tokens', () => {
   const tokensCss = readFileSync(
     new URL('../src/styles/tokens.css', import.meta.url),

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   type Theme,
   persistTheme,
@@ -29,13 +30,21 @@ export function useTheme() {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next: Theme = prev === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      persistTheme(next);
-      return next;
-    });
-  }, []);
+    const toggle = () => setTheme(getHydratedTheme() === 'dark' ? 'light' : 'dark');
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      toggle();
+      return;
+    }
+
+    const button = document.getElementById('theme-toggle')?.getBoundingClientRect();
+    if (button) {
+      document.documentElement.style.setProperty(
+        '--theme-origin',
+        `${button.left + button.width / 2}px ${button.top + button.height / 2}px`,
+      );
+    }
+    document.startViewTransition(() => flushSync(toggle));
+  }, [setTheme]);
 
   return { theme, setTheme, toggleTheme };
 }

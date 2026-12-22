@@ -58,10 +58,9 @@ export function Header({
       <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-2 px-5 sm:px-8 lg:h-16 lg:px-10">
         <a
           href="#home"
-          className="shrink-0 font-display text-[1.0625rem] font-bold uppercase tracking-[0.08em] text-text-primary"
+          className="shrink-0 font-display text-xl leading-none font-bold tracking-[0.055em] text-text-primary uppercase sm:text-2xl"
         >
           {PORTFOLIO.profile.name}
-          <span className="text-tier-flagship-text">.</span>
         </a>
 
         <nav
@@ -159,6 +158,7 @@ export function Header({
 
           <button
             type="button"
+            id="theme-toggle"
             onClick={onToggleTheme}
             aria-pressed={theme === 'dark'}
             aria-label={
@@ -173,11 +173,15 @@ export function Header({
             }
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0"
           >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            <motion.span
+              key={theme}
+              aria-hidden="true"
+              initial={shouldReduceMotion ? false : { rotate: theme === 'dark' ? -90 : 90, scale: 0.8 }}
+              animate={{ rotate: 0, scale: 1 }}
+              transition={{ duration: DURATIONS.reveal, ease: EASE_CRISP }}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </motion.span>
           </button>
 
           <button
