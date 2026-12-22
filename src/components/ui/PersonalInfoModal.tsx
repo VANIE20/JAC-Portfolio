@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
-  Calendar,
   Check,
   Copy,
-  Globe,
   GraduationCap,
   MapPin,
   MessageSquare,
@@ -198,7 +196,7 @@ export function PersonalInfoModal({
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    <img src="/profile-icons/birthday-cake.svg" alt="" className="size-5" />
                     <span>Age</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
@@ -208,7 +206,7 @@ export function PersonalInfoModal({
 
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
-                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                    <img src="/profile-icons/ph.svg" alt="" className="w-5 rounded-sm" />
                     <span>Country</span>
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">

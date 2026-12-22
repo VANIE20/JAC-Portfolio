@@ -503,7 +503,7 @@ test('ProfilePortrait pre-decodes uploads offscreen and handles img onError fall
   );
 
   // Rendered <img> must handle onError to fall back cleanly to the monogram
-  const imgTagMatch = portraitSource.match(/<img[\s\S]*?\/>/);
+  const imgTagMatch = portraitSource.match(/<img\s+src=\{activeSrc\}[^>]*\/>/);
   assert.ok(imgTagMatch, 'ProfilePortrait should render an <img> element');
   assert.match(
     imgTagMatch[0],

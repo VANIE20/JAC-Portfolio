@@ -16,7 +16,6 @@ import {
   Check,
   Copy,
   Sparkles,
-  UserRound,
 } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
@@ -332,7 +331,7 @@ export function HeroSection({
                 onClick={(event) => onOpenPersonalInfo(event.currentTarget)}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:border-tier-flagship-bg/70 hover:text-tier-flagship-text lg:hidden"
               >
-                <UserRound className="h-4 w-4 text-tier-flagship-text" aria-hidden="true" />
+                <img src="/profile-icons/identity-card.svg" alt="" className="size-6 -translate-y-1" />
                 <span>Personal Info</span>
               </button>
 

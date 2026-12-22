@@ -7,14 +7,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Calendar,
-  Globe,
-  RotateCcw,
-  Upload,
-  UserRound,
-} from 'lucide-react';
+import { ArrowUpRight, RotateCcw, Upload } from 'lucide-react';
 import { PORTFOLIO, computeAge } from '../../data/portfolio';
 import { EASE_CRISP } from '../../lib/motion';
 
@@ -174,9 +167,7 @@ export function ProfilePortrait({
         aria-label="Open personal information and contact links"
         className="absolute top-[16%] right-2 z-20 hidden items-center gap-2.5 rounded-xl border border-border-subtle bg-surface/85 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-featured-tint text-tier-featured-tint-ink">
-          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
+        <img src="/profile-icons/birthday-cake.svg" alt="" className="size-7" />
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-text-muted">
             Age
@@ -208,9 +199,7 @@ export function ProfilePortrait({
         aria-label="Country: Philippines — open personal info"
         className="absolute bottom-[29%] -left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-live-border/45 bg-surface/85 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-live-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-live-tint text-tier-live-tint-ink">
-          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
+        <img src="/profile-icons/ph.svg" alt="" className="w-7 rounded-[3px]" />
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-live-tint-ink">
             Country
@@ -237,9 +226,7 @@ export function ProfilePortrait({
         aria-label="Open Personal Information, Contacts, and Social Links"
         className="group/info absolute bottom-[9%] left-3 z-20 hidden items-center gap-2.5 rounded-xl border border-tier-flagship-border/60 bg-surface/90 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-tier-flagship-tint text-tier-flagship-tint-ink">
-          <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
+        <img src="/profile-icons/identity-card.svg" alt="" className="size-7 -translate-y-1" />
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-tier-flagship-text">
             Personal Info
