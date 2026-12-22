@@ -167,7 +167,6 @@ export function ProfilePortrait({
         aria-label="Open personal information and contact links"
         className="absolute top-[16%] right-2 z-20 hidden items-center gap-2.5 rounded-xl border border-border-subtle bg-surface/85 px-3.5 py-2 text-left shadow-card backdrop-blur-md transition-colors hover:border-tier-flagship-bg/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tier-flagship-bg lg:inline-flex"
       >
-        <img src="/profile-icons/birthday-cake.svg" alt="" className="size-7" />
         <span className="flex flex-col leading-tight">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-text-muted">
             Age

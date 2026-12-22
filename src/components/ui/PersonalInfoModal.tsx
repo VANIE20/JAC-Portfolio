@@ -195,9 +195,8 @@ export function PersonalInfoModal({
               {/* Quick Personal Details */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-border-subtle bg-canvas p-3.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
-                    <img src="/profile-icons/birthday-cake.svg" alt="" className="size-5" />
-                    <span>Age</span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-text-muted">
+                    Age
                   </span>
                   <p className="mt-1 text-sm font-semibold text-text-primary">
                     {currentAge} yrs old
