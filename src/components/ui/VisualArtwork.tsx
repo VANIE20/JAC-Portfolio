@@ -19,6 +19,7 @@ export function ProjectLogoMark({
         <img
           src={logoUrl}
           alt={`${title} logo`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-contain"
@@ -161,6 +162,7 @@ export function ProjectVisualCover({
         <img
           src={coverImage}
           alt={`${title} visual preview`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className={`h-full w-full ${
@@ -387,6 +389,7 @@ export function ContributionLogo({
         <img
           src={logoUrl}
           alt={`${target} logo`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-contain"
@@ -470,6 +473,7 @@ export function CertificationVisualHeader({
         <img
           src={certificateImage}
           alt={`${title ?? issuer} certificate`}
+          loading="lazy"
           decoding="async"
           onError={() => setCertImgFailed(true)}
           className="relative z-10 h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
@@ -484,6 +488,7 @@ export function CertificationVisualHeader({
         <img
           src={badgeImage}
           alt={`${issuer} official logo`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="relative z-10 h-full max-h-[144px] w-auto object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none sm:max-h-[152px]"
@@ -509,6 +514,7 @@ export function CertificationVisualHeader({
             <img
               src={badgeImage}
               alt={`${issuer} badge`}
+              loading="lazy"
               decoding="async"
               onError={() => setImgFailed(true)}
               className="h-full w-full object-contain"
@@ -583,6 +589,7 @@ export function AchievementVisualBanner({
         <img
           src={imageUrl}
           alt={`${title} visual`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className={`h-full w-full object-cover ${
@@ -642,6 +649,7 @@ export function OrganizationLogo({
         <img
           src={logoUrl}
           alt={`${organization} logo`}
+          loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-contain"

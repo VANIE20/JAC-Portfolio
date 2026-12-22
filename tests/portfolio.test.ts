@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   THEME_STORAGE_KEY,
@@ -110,7 +110,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
   assert.equal(sigla.tier, 'standard');
   assert.equal(sigla.deployedAt, 'MMA Fitness Gym');
   assert.equal(sigla.deployedDate, 'December 17, 2026');
-  assert.equal(sigla.coverImage, '/SIGLA.png');
+  assert.equal(sigla.coverImage, '/SIGLA.webp');
   assert.equal(sigla.team?.length, 3);
   assert.equal(sigla.gallery?.length, 4);
   assert.deepEqual(
@@ -130,7 +130,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
     personalShipped.map((p) => p.id),
     ['rivalry', 'eduwallet', 'perf-diagnostics-monitor', 'sk-tourna'],
   );
-  assert.equal(personalShipped[0]?.coverImage, '/Rivalry.jpg');
+  assert.equal(personalShipped[0]?.coverImage, '/Rivalry.webp');
   assert.deepEqual(
     personalShipped[0]?.languages?.map((l) => [l.name, l.percentage]),
     [
@@ -139,7 +139,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
       ['Other', 0.8],
     ],
   );
-  assert.equal(personalShipped[1]?.coverImage, '/projects/eduwallet/cover.jpg');
+  assert.equal(personalShipped[1]?.coverImage, '/projects/eduwallet/cover.webp');
   assert.equal(personalShipped[1]?.category, 'Mobile Apps');
   assert.equal(personalShipped[1]?.team?.length, 3);
   assert.equal(personalShipped[1]?.gallery?.length, 7);
@@ -150,7 +150,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
       ['PLpgSQL', 2.8],
     ],
   );
-  assert.equal(personalShipped[2]?.coverImage, '/PDM.jpg');
+  assert.equal(personalShipped[2]?.coverImage, '/PDM.webp');
   assert.deepEqual(
     personalShipped[2]?.languages?.map((l) => [l.name, l.percentage]),
     [
@@ -160,7 +160,7 @@ test('portfolio data preserves real projects, flagship uniqueness, and editable 
       ['Other', 0.8],
     ],
   );
-  assert.equal(personalShipped[3]?.coverImage, '/SK-Tourna.jpg');
+  assert.equal(personalShipped[3]?.coverImage, '/SK-Tourna.webp');
   assert.deepEqual(
     personalShipped[3]?.languages?.map((l) => [l.name, l.percentage]),
     [
@@ -276,7 +276,7 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(bestImmersion.isPlaceholder, false);
   assert.equal(
     bestImmersion.imageUrl,
-    '/achievements/best-in-immersion-ict-css.jpg',
+    '/achievements/best-in-immersion-ict-css.webp',
   );
   assert.equal(bestImmersion.gallery?.length, 2);
   assert.ok(bestImmersion.awards?.includes('With Honors'));
@@ -303,7 +303,7 @@ test('experience, achievements, and certifications include verified entries whil
   assert.equal(aiCert.date, 'September 14, 2026');
   assert.equal(
     aiCert.certificateImage,
-    '/certifications/ched-achieve-ai-literacy-2026.jpg',
+    '/certifications/ched-achieve-ai-literacy-2026.webp',
   );
 
   const tesdaCert = PORTFOLIO.certifications.find(
@@ -740,7 +740,10 @@ test('Welcome intro delays the portfolio entrance until completion or dismissal'
     'utf8',
   );
   assert.match(mainSource, /<IntroLoader>\s*<App \/>\s*<\/IntroLoader>/);
-  assert.match(loaderSource, /onAnimationComplete=.*setPhase\('merging'\)/);
+  assert.match(loaderSource, /onAnimationComplete=\{[\s\S]*?setPhase\('merging'\)/);
+  assert.match(loaderSource, /document\.fonts/, 'IntroLoader must wait for document.fonts readiness');
+  assert.match(loaderSource, /img\.decode\(/, 'IntroLoader must decode critical images before revealing');
+  assert.match(loaderSource, /MAX_WAIT_MS/, 'IntroLoader must enforce a safety timeout cap for slow networks');
   const heroSource = readFileSync(
     new URL('../src/components/sections/HeroSection.tsx', import.meta.url),
     'utf8',
@@ -788,4 +791,48 @@ test('Finalized portfolio locks placeholders hidden, removes preview toggle, and
     'Footer must omit the built-with credit and Ctrl+K hint while keeping the Top button',
   );
   assert.match(footerSource, /<span>Top<\/span>/, 'Footer must retain the Top button');
+});
+
+test('All local portfolio media assets exist on disk as optimized WebP/SVG and use smart loading + cache headers', () => {
+  const localPaths = new Set<string>();
+  const add = (value?: string) => {
+    if (value && value.startsWith('/')) localPaths.add(value);
+  };
+
+  add(PORTFOLIO.profile.avatarUrl);
+  for (const exp of PORTFOLIO.experience) {
+    exp.gallery?.forEach((p) => add(p.src));
+  }
+  for (const ach of PORTFOLIO.achievements) {
+    add(ach.imageUrl);
+    ach.gallery?.forEach((p) => add(p.src));
+  }
+  for (const cert of PORTFOLIO.certifications) {
+    add(cert.certificateImage);
+    add(cert.badgeImage);
+    cert.referencePhotos?.forEach((p) => add(p.src));
+  }
+  for (const contrib of PORTFOLIO.contributions) {
+    contrib.gallery?.forEach((p) => add(p.src));
+  }
+  for (const project of PORTFOLIO.projects) {
+    add(project.coverImage);
+    add(project.logoUrl);
+    project.gallery?.forEach((p) => add(p.src));
+  }
+
+  assert.ok(localPaths.size >= 50, 'Expected at least 50 referenced local portfolio images');
+  for (const rel of localPaths) {
+    const fileUrl = new URL(`../public${rel}`, import.meta.url);
+    assert.ok(existsSync(fileUrl), `Referenced image must exist in public/: ${rel}`);
+    assert.match(rel, /\.(webp|svg)$/i, `Image asset must be optimized WebP or SVG: ${rel}`);
+  }
+
+  const portraitSource = readFileSync(new URL('../src/components/ui/ProfilePortrait.tsx', import.meta.url), 'utf8');
+  const artworkSource = readFileSync(new URL('../src/components/ui/VisualArtwork.tsx', import.meta.url), 'utf8');
+  const vercelJson = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
+
+  assert.match(portraitSource, /fetchPriority="high"/, 'Hero portrait must request high fetchPriority');
+  assert.match(artworkSource, /loading="lazy"/, 'Below-the-fold VisualArtwork images must lazy-load');
+  assert.match(vercelJson, /max-age=31536000,\s*immutable/, 'vercel.json must enable long-term image caching');
 });

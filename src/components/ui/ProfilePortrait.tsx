@@ -261,6 +261,8 @@ export function ProfilePortrait({
               <img
                 src={activeSrc}
                 alt={PORTFOLIO.profile.avatarAlt}
+                loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 onError={handleImageError}
                 className="h-full w-full object-cover object-top drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"

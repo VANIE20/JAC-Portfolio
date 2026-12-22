@@ -11,6 +11,64 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { PORTFOLIO } from '../../data/portfolio';
 import { DURATIONS, EASE_CRISP } from '../../lib/motion';
 
+const MIN_INTRO_MS = 850;
+const MAX_WAIT_MS = 5000;
+
+function collectCriticalAssets(): string[] {
+  const urls = new Set<string>();
+  if (PORTFOLIO.profile.avatarUrl) urls.add(PORTFOLIO.profile.avatarUrl);
+  urls.add('/profile-icons/ph.svg');
+
+  for (const project of PORTFOLIO.projects) {
+    if (!project.isPlaceholder && project.coverImage) {
+      urls.add(project.coverImage);
+    }
+  }
+  for (const achievement of PORTFOLIO.achievements) {
+    if (!achievement.isPlaceholder && achievement.imageUrl) {
+      urls.add(achievement.imageUrl);
+    }
+  }
+  for (const cert of PORTFOLIO.certifications) {
+    if (cert.isPlaceholder) continue;
+    if (cert.certificateImage) urls.add(cert.certificateImage);
+    if (cert.badgeImage) urls.add(cert.badgeImage);
+  }
+
+  return Array.from(urls);
+}
+
+function preloadAndDecodeImage(src: string, pool: HTMLImageElement[]): Promise<void> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    pool.push(img);
+
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+
+    const decodeThenFinish = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(finish, finish);
+      } else {
+        finish();
+      }
+    };
+
+    img.onload = decodeThenFinish;
+    img.onerror = finish;
+    img.src = src;
+
+    if (img.complete && img.naturalWidth > 0) {
+      decodeThenFinish();
+    }
+  });
+}
+
 function letters(text: string) {
   return Array.from(text, (letter, index) => (
     <span key={index} data-letter={letter.toUpperCase()} className="inline-block">
@@ -129,7 +187,10 @@ function mergeLetters(
 export function IntroLoader({ children }: { children: ReactNode }) {
   const shouldReduceMotion = useReducedMotion();
   const [phase, setPhase] = useState<'loading' | 'merging' | 'done'>('loading');
+  const [progress, setProgress] = useState(0.08);
+  const [ready, setReady] = useState(false);
   const intro = useRef<HTMLDivElement>(null);
+  const mergeStartedRef = useRef(false);
   const done = shouldReduceMotion || phase === 'done';
   const merging = phase === 'merging' && !done;
   const dismiss = () => setPhase('done');
@@ -142,6 +203,75 @@ export function IntroLoader({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [done]);
+
+  // Sync loading bar with actual font readiness and decoded critical images.
+  useEffect(() => {
+    if (done || phase !== 'loading') return;
+
+    let cancelled = false;
+    const assets = collectCriticalAssets();
+    const totalTasks = assets.length + 1; // critical images + document.fonts.ready
+    let completed = 0;
+    let assetsReady = false;
+    let minElapsed = false;
+    const decodedPool: HTMLImageElement[] = [];
+
+    const checkReady = () => {
+      if (cancelled) return;
+      if (assetsReady && minElapsed) {
+        setProgress(1);
+        setReady(true);
+      }
+    };
+
+    const bump = () => {
+      if (cancelled) return;
+      completed += 1;
+      setProgress(Math.max(0.08, completed / totalTasks));
+    };
+
+    const fontsTask = document.fonts?.ready
+      ? document.fonts.ready.then(bump, bump)
+      : Promise.resolve().then(bump);
+
+    const imageTasks = assets.map((src) =>
+      preloadAndDecodeImage(src, decodedPool).then(bump),
+    );
+
+    void Promise.all([fontsTask, ...imageTasks]).then(() => {
+      assetsReady = true;
+      checkReady();
+    });
+
+    const minTimer = window.setTimeout(() => {
+      minElapsed = true;
+      checkReady();
+    }, MIN_INTRO_MS);
+
+    const maxTimer = window.setTimeout(() => {
+      if (cancelled) return;
+      setProgress(1);
+      setReady(true);
+    }, MAX_WAIT_MS);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(minTimer);
+      window.clearTimeout(maxTimer);
+    };
+  }, [done, phase]);
+
+  // Failsafe in case a backgrounded tab delays Framer Motion's onAnimationComplete.
+  useEffect(() => {
+    if (!ready || done || phase !== 'loading') return;
+    const failsafe = window.setTimeout(() => {
+      if (!mergeStartedRef.current) {
+        mergeStartedRef.current = true;
+        startTransition(() => setPhase('merging'));
+      }
+    }, 900);
+    return () => window.clearTimeout(failsafe);
+  }, [ready, done, phase]);
 
   useLayoutEffect(() => {
     if (!merging || !intro.current) return;
@@ -170,8 +300,10 @@ export function IntroLoader({ children }: { children: ReactNode }) {
   }, [merging]);
 
   if (!done && PORTFOLIO.profile.avatarUrl) {
-    preload(PORTFOLIO.profile.avatarUrl, { as: 'image' });
+    preload(PORTFOLIO.profile.avatarUrl, { as: 'image', fetchPriority: 'high' });
   }
+
+  const displayProgress = ready ? 1 : Math.min(0.94, Math.max(0.08, progress));
 
   return (
     <>
@@ -199,14 +331,24 @@ export function IntroLoader({ children }: { children: ReactNode }) {
             <div aria-hidden="true" className={`mx-auto mt-8 h-0.5 w-44 overflow-hidden rounded-full bg-border-subtle transition-opacity sm:w-52 ${merging ? 'opacity-0' : ''}`}>
               <motion.div
                 initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 1.3, ease: 'easeInOut' }}
-                onAnimationComplete={() => startTransition(() => setPhase('merging'))}
+                animate={{ scaleX: displayProgress }}
+                transition={{ duration: ready ? 0.28 : 0.22, ease: 'easeOut' }}
+                onAnimationComplete={() => {
+                  if (ready && !mergeStartedRef.current) {
+                    mergeStartedRef.current = true;
+                    startTransition(() => setPhase('merging'));
+                  }
+                }}
                 className="h-full origin-left rounded-full bg-tier-flagship-bg"
               />
             </div>
             <p aria-hidden="true" className="mt-3 text-xs tracking-wide text-text-muted">
               {letters('Loading')}
+              <span
+                className={`ml-1.5 font-mono tabular-nums transition-opacity duration-200 ${merging ? 'opacity-0' : ''}`}
+              >
+                {Math.round(displayProgress * 100)}%
+              </span>
             </p>
           </motion.div>
           <button

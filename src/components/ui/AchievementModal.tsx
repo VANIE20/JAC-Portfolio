@@ -277,6 +277,8 @@ export function AchievementModal({
                             src={photo.src}
                             alt=""
                             aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover object-top"
                           />
                         </button>

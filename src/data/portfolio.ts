@@ -457,8 +457,8 @@ export const PORTFOLIO: PortfolioData = {
     shortInstitution: 'UMDC · 3rd Year College',
     location: 'Matanao, Davao del Sur',
     timezone: 'Asia/Manila',
-    // EDIT: Replace public/jhuvanie-portrait.png anytime to update your Hero studio portrait.
-    avatarUrl: '/jhuvanie-portrait.png',
+    // EDIT: Replace public/jhuvanie-portrait.webp anytime to update your Hero studio portrait.
+    avatarUrl: '/jhuvanie-portrait.webp',
     avatarAlt: 'Studio portrait of Jhuvanie A. Cagampang',
     availability: {
       active: false,
@@ -602,27 +602,27 @@ export const PORTFOLIO: PortfolioData = {
       ],
       gallery: [
         {
-          src: '/experience/dasureco-ojt/01-dasureco-lobby.jpg',
+          src: '/experience/dasureco-ojt/01-dasureco-lobby.webp',
           alt: 'Work immersion team at the DASURECO main lobby in Digos City',
           caption: 'Work immersion team at DASURECO — Davao del Sur Electric Cooperative, Inc.',
         },
         {
-          src: '/experience/dasureco-ojt/02-pc-diagnostics.jpg',
+          src: '/experience/dasureco-ojt/02-pc-diagnostics.webp',
           alt: 'Troubleshooting an open desktop workstation and BIOS boot diagnostics',
           caption: 'Hands-on PC hardware disassembly and BIOS boot diagnostics',
         },
         {
-          src: '/experience/dasureco-ojt/03-ict-section-switch.jpg',
+          src: '/experience/dasureco-ojt/03-ict-section-switch.webp',
           alt: 'Configuring Dell OptiPlex workstations and a 24-port TP-Link switch inside the DASURECO ICT Section',
           caption: 'ICT Section — Dell workstation deployment & 24-port TP-Link switch setup',
         },
         {
-          src: '/experience/dasureco-ojt/04-overhead-cabling.jpg',
+          src: '/experience/dasureco-ojt/04-overhead-cabling.webp',
           alt: 'Routing overhead Ethernet cabling to a wall-mounted network switch and access point',
           caption: 'Overhead LAN cabling and wall-mounted network infrastructure setup',
         },
         {
-          src: '/experience/dasureco-ojt/05-unifi-poe-bench.png',
+          src: '/experience/dasureco-ojt/05-unifi-poe-bench.webp',
           alt: 'Workbench setup with Ubiquiti UniFi access point, PoE injector, fiber media converter, crimper, and LAN tester',
           caption: 'Ubiquiti UniFi AP, PoE injector, fiber media converter & RJ45 crimping/testing bench',
         },
@@ -664,30 +664,30 @@ export const PORTFOLIO: PortfolioData = {
       date: 'October 16, 2026',
       venue: 'Ateneo de Davao University',
       badge: 'Champion · 1st Place',
-      imageUrl: '/achievements/it-olympiad-2026/01-champion-banner.jpg',
+      imageUrl: '/achievements/it-olympiad-2026/01-champion-banner.webp',
       gallery: [
         {
-          src: '/achievements/it-olympiad-2026/01-champion-banner.jpg',
+          src: '/achievements/it-olympiad-2026/01-champion-banner.webp',
           alt: 'UM Digos College team holding IT Olympiad 2026 Game Pitching Champion certificates and medals',
           caption: 'Official Champion recognition — Game Pitching, IT Olympiad 2026',
         },
         {
-          src: '/achievements/it-olympiad-2026/02-team-medals.jpg',
+          src: '/achievements/it-olympiad-2026/02-team-medals.webp',
           alt: 'Jhuvanie Cagampang, Andrei Rafael Cataluña, and Jireh Bernales celebrating with Champion medals and certificates',
           caption: 'Celebrating with teammates Andrei Rafael Cataluña & Jireh Bernales',
         },
         {
-          src: '/achievements/it-olympiad-2026/03-prep-session.jpg',
+          src: '/achievements/it-olympiad-2026/03-prep-session.webp',
           alt: 'Team preparing the game pitching deck and demo on laptops before presenting',
           caption: 'Final pitch deck & demo prep before presenting',
         },
         {
-          src: '/achievements/it-olympiad-2026/04-addu-venue.jpg',
+          src: '/achievements/it-olympiad-2026/04-addu-venue.webp',
           alt: 'Ateneo de Davao University campus facade hosting IT Olympiad 2026',
           caption: 'Venue — Ateneo de Davao University (October 16, 2026)',
         },
         {
-          src: '/achievements/it-olympiad-2026/05-competition-tag.jpg',
+          src: '/achievements/it-olympiad-2026/05-competition-tag.webp',
           alt: 'Game App Pitching Competition event tag held before entering the competition hall',
           caption: 'Game App Pitching Competition entry pass',
         },
@@ -705,17 +705,17 @@ export const PORTFOLIO: PortfolioData = {
       year: 'SHS Honors',
       venue: 'Matanao National High School · DASURECO ICT Section',
       badge: '2× DepEd Medals',
-      imageUrl: '/achievements/best-in-immersion-ict-css.jpg',
+      imageUrl: '/achievements/best-in-immersion-ict-css.webp',
       awards: ['Best in Immersion — ICT/CSS', 'With Honors'],
       gallery: [
         {
-          src: '/achievements/best-in-immersion-ict-css.jpg',
+          src: '/achievements/best-in-immersion-ict-css.webp',
           alt: 'Department of Education gold medal engraved Best in Immersion ICT/CSS',
           caption:
             'DepEd Medal — Best in Immersion (ICT / Computer Systems Servicing), Matanao National High School',
         },
         {
-          src: '/achievements/with-honors-medal.jpg',
+          src: '/achievements/with-honors-medal.webp',
           alt: 'Department of Education medal engraved With Honors',
           caption:
             'DepEd Academic Distinction Medal — With Honors, Matanao National High School',
@@ -733,7 +733,7 @@ export const PORTFOLIO: PortfolioData = {
       date: 'June 29, 2024',
       venue: 'Cor Jesu College Gymnasium, Digos City',
       badge: '4× Best in Category',
-      imageUrl: '/achievements/computer-literacy-2024/01-recognition-day.jpg',
+      imageUrl: '/achievements/computer-literacy-2024/01-recognition-day.webp',
       imagePosition: 'top',
       awards: [
         'Best in Web Design',
@@ -743,28 +743,28 @@ export const PORTFOLIO: PortfolioData = {
       ],
       gallery: [
         {
-          src: '/achievements/computer-literacy-2024/01-recognition-day.jpg',
+          src: '/achievements/computer-literacy-2024/01-recognition-day.webp',
           alt: 'Jhuvanie Cagampang holding Certificates of Completion and Recognition at the 18th Computer Literacy Training Recognition Day',
           caption:
             '18th Computer Literacy Training Recognition Day — June 29, 2024 at Cor Jesu College Gymnasium',
         },
         {
-          src: '/achievements/computer-literacy-2024/02-best-in-web-design.jpg',
+          src: '/achievements/computer-literacy-2024/02-best-in-web-design.webp',
           alt: 'Certificate of Recognition for Best in Web Design awarded to Jhuvanie A. Cagampang on June 29, 2024',
           caption: 'Certificate of Recognition — Best in Web Design',
         },
         {
-          src: '/achievements/computer-literacy-2024/03-best-in-photoshop.jpg',
+          src: '/achievements/computer-literacy-2024/03-best-in-photoshop.webp',
           alt: 'Certificate of Recognition for Best in Photoshop awarded to Jhuvanie A. Cagampang on June 29, 2024',
           caption: 'Certificate of Recognition — Best in Photoshop',
         },
         {
-          src: '/achievements/computer-literacy-2024/04-best-in-cad.jpg',
+          src: '/achievements/computer-literacy-2024/04-best-in-cad.webp',
           alt: 'Certificate of Recognition for Best in Computer Aided-Design awarded to Jhuvanie A. Cagampang on June 29, 2024',
           caption: 'Certificate of Recognition — Best in Computer Aided-Design (CAD)',
         },
         {
-          src: '/achievements/computer-literacy-2024/05-best-in-keyboarding.jpg',
+          src: '/achievements/computer-literacy-2024/05-best-in-keyboarding.webp',
           alt: 'Certificate of Recognition for Best in Keyboarding awarded to Jhuvanie A. Cagampang on June 29, 2024',
           caption: 'Certificate of Recognition — Best in Keyboarding',
         },
@@ -783,7 +783,7 @@ export const PORTFOLIO: PortfolioData = {
       date: 'September 14, 2026',
       credentialId: '730NVAZK0NGGL',
       category: 'Micro-Credential',
-      certificateImage: '/certifications/ched-achieve-ai-literacy-2026.jpg',
+      certificateImage: '/certifications/ched-achieve-ai-literacy-2026.webp',
       summary:
         'Completed the CHED ACHIEVE micro-credentials course offered by Mapúa University in collaboration with Arizona State University, covering foundational AI literacy, critical evaluation of generative AI outputs, and ethical, responsible use of AI in academic and engineering workflows.',
       skills: [],
@@ -806,13 +806,13 @@ export const PORTFOLIO: PortfolioData = {
       badgeImage: '/certifications/tesda-logo.svg',
       referencePhotos: [
         {
-          src: '/certifications/tesda-css-assessment-lab.jpg',
+          src: '/certifications/tesda-css-assessment-lab.webp',
           alt: 'TESDA Computer Systems Servicing NC II practical assessment lab with workstations, routers, switches, and network toolkits',
           caption:
             'CSS NC II practical assessment room — workstations, routers, switches, and networking toolkits',
         },
         {
-          src: '/certifications/tesda-css-assessment-venue.jpg',
+          src: '/certifications/tesda-css-assessment-venue.webp',
           alt: 'TESDA NC II assessment venue campus at night',
           caption: 'Assessment center campus during CSS NC II practical evaluation',
         },
@@ -881,61 +881,61 @@ export const PORTFOLIO: PortfolioData = {
       ],
       gallery: [
         {
-          src: '/contributions/windhalos/06-village-dock.png',
+          src: '/contributions/windhalos/06-village-dock.webp',
           alt: 'Procedurally generated Windhalos waterfront hamlet with a walkable timber fishing dock, lantern post, fisher cottages, and Bell Pavilion',
           caption:
             'Procedural Villages — walkable shoreline timber fishing dock, fisher cottages & Bell Pavilion',
         },
         {
-          src: '/contributions/windhalos/07-village-dusk.png',
+          src: '/contributions/windhalos/07-village-dusk.webp',
           alt: 'Aerial dusk view of a generated Highland Hamlet showing the central Bell Pavilion, glowing hilltop lookout tower, lit lanes, pastures, and wheat fields',
           caption:
             'Procedural Villages — dusk aerial overview with hilltop lookout, lit lanterns, lanes & wheat pastures',
         },
         {
-          src: '/contributions/windhalos/01-weather-preview-shooting-star.png',
+          src: '/contributions/windhalos/01-weather-preview-shooting-star.webp',
           alt: 'Windhalos live Weather Preview panel showing Time, Rain, Mist, Cloud cover sliders and a shooting star crossing the night sky',
           caption:
             'Sky & Weather Dev-Tool — live Weather Preview controls & Shooting Star over the night sky',
         },
         {
-          src: '/contributions/windhalos/02-rain-storm-lake.png',
+          src: '/contributions/windhalos/02-rain-storm-lake.webp',
           alt: 'Wind-driven rain streaks falling over dark storm clouds, mountains, and the Windhalos lake',
           caption:
             'Dynamic Weather — wind-driven rain streaks, storm clouds & raindrop impacts over the valley lake',
         },
         {
-          src: '/contributions/windhalos/08-village-farm.png',
+          src: '/contributions/windhalos/08-village-farm.webp',
           alt: 'Farmer cottage with walkable porch surrounded by rows of golden wind-blown wheat',
           caption:
             'Procedural Villages — farmer cottage with walkable porch beside slope-bounded golden wheat fields',
         },
         {
-          src: '/contributions/windhalos/09-village-market.png',
+          src: '/contributions/windhalos/09-village-market.webp',
           alt: 'Village market stall with goods, wooden bench, cottage, stone wall, and fenced wheat plots',
           caption:
             'Procedural Villages — prosperity-scaled market stall, benches, stone walls & fenced wheat lanes',
         },
         {
-          src: '/contributions/windhalos/10-village-scarecrow.png',
+          src: '/contributions/windhalos/10-village-scarecrow.webp',
           alt: 'Procedural scarecrow standing in a level golden wheat field overlooking the Windhalos bay and mountains',
           caption:
             'Procedural Villages — level-ground scarecrow placement inside wind-blown wheat fields',
         },
         {
-          src: '/contributions/windhalos/03-moonlight-cloud-scattering.png',
+          src: '/contributions/windhalos/03-moonlight-cloud-scattering.webp',
           alt: 'Moonlight softly scattering through thin clouds while dense clouds obscure background stars',
           caption:
             'Sky Shaders — custom cloud.gdshader scattering moonlight through thin clouds with star occlusion',
         },
         {
-          src: '/contributions/windhalos/04-night-starfield-valley.png',
+          src: '/contributions/windhalos/04-night-starfield-valley.webp',
           alt: 'Clear night starfield above glowing lakeside lanterns and the Windhalos bell archway',
           caption:
             'Sky Shaders — TAA-stable night starfield and atmospheric lighting across the lakeside bell shrine',
         },
         {
-          src: '/contributions/windhalos/05-daylight-cycle-garden.png',
+          src: '/contributions/windhalos/05-daylight-cycle-garden.webp',
           alt: 'Daytime sunlight across the Windhalos lakeside garden, maple canopy, and bell archway',
           caption:
             'Dynamic Day-Night Cycle — daytime lakeside garden and red maple canopy',
@@ -959,19 +959,19 @@ export const PORTFOLIO: PortfolioData = {
       ],
       gallery: [
         {
-          src: '/contributions/mutya-ng-matanao-2023/01-tabulation-splash.jpg',
+          src: '/contributions/mutya-ng-matanao-2023/01-tabulation-splash.webp',
           alt: 'Three blue DepEd laptops running the custom 66th Araw ng Matanao — Mutya ng Matanao 2023 tabulation splash screen',
           caption:
             'Programming and testing the Mutya ng Matanao 2023 splash screen across judges’ laptops',
         },
         {
-          src: '/contributions/mutya-ng-matanao-2023/02-scoring-workstations.jpg',
+          src: '/contributions/mutya-ng-matanao-2023/02-scoring-workstations.webp',
           alt: 'Row of five configured laptops displaying the Mutya ng Matanao 2023 scoring interface',
           caption:
             'Multi-laptop judging & scoring workstation setup prior to deployment',
         },
         {
-          src: '/contributions/mutya-ng-matanao-2023/03-live-gymnasium-event.jpg',
+          src: '/contributions/mutya-ng-matanao-2023/03-live-gymnasium-event.webp',
           alt: 'Live coronation night at Matanao Municipal Gymnasium with judging laptops deployed across all judges tables',
           caption:
             'Live deployment across all judges’ tables at Matanao Municipal Gymnasium (66th Araw ng Matanao)',
@@ -1042,25 +1042,25 @@ export const PORTFOLIO: PortfolioData = {
       stack: ['JavaScript', 'PHP', 'C#', 'CSS', 'PowerShell', 'C++'],
       gallery: [
         {
-          src: '/projects/sigla/01-deployment-desk-live.jpg',
+          src: '/projects/sigla/01-deployment-desk-live.webp',
           alt: 'Project team with MMA Fitness Gym owner at the reception desk showing the live SIGLA web app and Certificates of System Deployment',
           caption:
             'Live SIGLA system handover at MMA Fitness Gym reception desk with Certificates of System Deployment (Dec 17, 2026)',
         },
         {
-          src: '/projects/sigla/02-mma-gym-facade.jpg',
+          src: '/projects/sigla/02-mma-gym-facade.webp',
           alt: 'Jireh Bernales, Jeesry Abdon, and Jhuvanie Cagampang holding Certificates of System Deployment outside MMA Fitness Gym',
           caption:
             'Team outside MMA Fitness Gym after official system deployment certification',
         },
         {
-          src: '/projects/sigla/03-certificates-handover.jpg',
+          src: '/projects/sigla/03-certificates-handover.webp',
           alt: 'Team holding signed Certificates of System Deployment alongside MMA Fitness Gym owner Edlyn Udtohan Ramos',
           caption:
             'Signed Certificates of System Deployment for SIGLA (RFID Check-In & Fitness Monitoring)',
         },
         {
-          src: '/projects/sigla/04-deployment-outside.jpg',
+          src: '/projects/sigla/04-deployment-outside.webp',
           alt: 'Candid team photo outside MMA Fitness Gym reviewing their deployment certificates',
           caption:
             'Post-deployment documentation outside MMA Fitness Gym',
@@ -1073,7 +1073,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Combines a JavaScript (51.3%) and CSS (4.1%) web interface with PHP (30.4%) backend endpoints, bridged to RFID check-in hardware via C# (10.3%) and C++ (0.3%) services alongside PowerShell (3.6%) deployment automation.',
-      coverImage: '/SIGLA.png',
+      coverImage: '/SIGLA.webp',
       coverFit: 'contain',
       coverBg: '#0a0709',
       isPlaceholder: false,
@@ -1127,7 +1127,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Shared typed domain modules separate format rules, bracket seeding math, and versioned local persistence from presentation components so public and organizer views stay in sync.',
-      coverImage: '/Rivalry.jpg',
+      coverImage: '/Rivalry.webp',
       isPlaceholder: false,
     },
     {
@@ -1164,43 +1164,43 @@ export const PORTFOLIO: PortfolioData = {
       galleryLabel: 'CodeCraft Expo 2026',
       gallery: [
         {
-          src: '/projects/eduwallet/02-codecraft-certificate.jpg',
+          src: '/projects/eduwallet/02-codecraft-certificate.webp',
           alt: 'Official CodeCraft Expo 2026 Certificate of Participation presented to Jhuvanie A. Cagampang on May 28, 2026 at UM Digos College',
           caption:
             'CodeCraft Expo 2026 Certificate of Participation — May 28, 2026 at Dr. Luisa E. Tinio Gymnasium, UM Digos College',
         },
         {
-          src: '/projects/eduwallet/03-team-expo-standee.jpg',
+          src: '/projects/eduwallet/03-team-expo-standee.webp',
           alt: 'Jhuvanie Cagampang, Jireh Bernales, and Cliff Keifer Datuin standing beside the EduWallet standee at CodeCraft Expo 2026',
           caption:
             'EduWallet project team — Jhuvanie Cagampang, Jireh Bernales & Cliff Keifer Datuin at CodeCraft Expo 2026',
         },
         {
-          src: '/projects/eduwallet/01-eduwallet-poster.jpg',
+          src: '/projects/eduwallet/01-eduwallet-poster.webp',
           alt: 'Full EduWallet promotional poster detailing Student and Guardian dashboards, walkthrough steps, and Expo download',
           caption:
             'Official EduWallet poster showcasing Student & Guardian dashboards, budgeting walkthrough, and Expo build',
         },
         {
-          src: '/projects/eduwallet/05-jhuvanie-standee.jpg',
+          src: '/projects/eduwallet/05-jhuvanie-standee.webp',
           alt: 'Jhuvanie Cagampang smiling beside the EduWallet standee at Dr. Luisa E. Tinio Gymnasium',
           caption:
             'Presenting EduWallet at Dr. Luisa E. Tinio Gymnasium, UM Digos College',
         },
         {
-          src: '/projects/eduwallet/04-team-thumbs-up.jpg',
+          src: '/projects/eduwallet/04-team-thumbs-up.webp',
           alt: 'EduWallet team giving thumbs-up beside the promotional standee during CodeCraft Expo 2026',
           caption:
             'Team showcase photo beside the EduWallet display banner during CodeCraft Expo 2026',
         },
         {
-          src: '/projects/eduwallet/06-team-selfie.jpg',
+          src: '/projects/eduwallet/06-team-selfie.webp',
           alt: 'Team selfie of Jhuvanie Cagampang, Jireh Bernales, and Cliff Keifer Datuin inside the expo gymnasium',
           caption:
             'Behind-the-scenes team selfie at Dr. Luisa E. Tinio Gymnasium during CodeCraft Expo 2026',
         },
         {
-          src: '/projects/eduwallet/07-expo-showcase.jpg',
+          src: '/projects/eduwallet/07-expo-showcase.webp',
           alt: 'Jhuvanie standing beside the EduWallet showcase booth during CodeCraft Expo 2026',
           caption:
             'CodeCraft Expo 2026 exhibition floor showcasing student-built software projects',
@@ -1213,7 +1213,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Cross-platform React Native + Expo mobile architecture written in strict TypeScript (97.2%) separating Student and Guardian roles, paired with PostgreSQL PLpgSQL functions (2.8%) enforcing allowance limits and balance consistency.',
-      coverImage: '/projects/eduwallet/cover.jpg',
+      coverImage: '/projects/eduwallet/cover.webp',
       isPlaceholder: false,
     },
     {
@@ -1248,7 +1248,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Enforces a read-only telemetry boundary over HWiNFO shared memory and isolates manual power-preference switching so OEM fan tables and Fn+F hotkeys remain untouched.',
-      coverImage: '/PDM.jpg',
+      coverImage: '/PDM.webp',
       isPlaceholder: false,
     },
     {
@@ -1276,7 +1276,7 @@ export const PORTFOLIO: PortfolioData = {
       ],
       architectureNote:
         'Lightweight static React + Vite bundle paired with dual-layer Node unit and Playwright browser checks to keep regressions out of public schedule pages.',
-      coverImage: '/SK-Tourna.jpg',
+      coverImage: '/SK-Tourna.webp',
       isPlaceholder: false,
     },
     {

@@ -292,6 +292,8 @@ export function ProjectModal({
                         <img
                           src={project.coverImage}
                           alt={`${project.title} brand cover`}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-contain"
                         />
                       )}
@@ -315,6 +317,8 @@ export function ProjectModal({
                           <img
                             src={photo.src}
                             alt={photo.alt}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover object-center"
                           />
                         </button>
