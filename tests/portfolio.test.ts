@@ -725,4 +725,13 @@ test('Bi-directional ScrollMotion binds continuously to scroll progress and resp
   assert.match(scrollMotionSource, /useReducedMotion\(\)/, 'ScrollMotion must respect useReducedMotion()');
   assert.match(scrollMotionSource, /useScroll\(/, 'ScrollMotion must bind animations continuously to scrollYProgress');
   assert.doesNotMatch(appSource, /ScrollCompass/, 'Floating ScrollCompass pill should stay removed for clean minimalism');
+
+  const loaderSource = readFileSync(
+    new URL('../src/components/ui/IntroLoader.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(appSource, /<IntroLoader\s*\/>/, 'App must mount IntroLoader');
+  assert.match(loaderSource, /useReducedMotion\(\)/, 'IntroLoader must skip motion under prefers-reduced-motion');
+  assert.match(loaderSource, /Skip Intro/, 'IntroLoader must offer an accessible Skip Intro dismiss control');
+  assert.match(loaderSource, /Escape/, 'IntroLoader must allow Escape key dismissal');
 });
