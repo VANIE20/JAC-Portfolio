@@ -447,7 +447,7 @@ export const PORTFOLIO: PortfolioData = {
     phoneHref: 'tel:+639655297933',
     smsHref: 'sms:+639655297933',
     roleTag: 'Full-Stack',
-    heroEyebrow: "HI, I'M JHUVANIE",
+    heroEyebrow: "HI, I'M",
     heroLine1: "I'M A FULL STACK",
     heroLine2: 'DEVELOPER',
     headline: 'Jhuvanie — Full-stack web apps & practical systems software.',

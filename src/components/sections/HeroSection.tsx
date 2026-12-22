@@ -131,6 +131,7 @@ export function HeroSection({
 
   const currentSpecialty =
     SPECIALTY_ROTATION[specialtyIdx] ?? SPECIALTY_ROTATION[0];
+  const heroDelay = shouldReduceMotion ? 0 : DURATIONS.heroDelay;
 
   return (
     <section
@@ -191,7 +192,8 @@ export function HeroSection({
             <motion.div variants={heroItemVariants} className="space-y-3.5">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.22em] text-text-muted sm:text-[13px]">
-                  {PORTFOLIO.profile.heroEyebrow}
+                  {PORTFOLIO.profile.heroEyebrow}{' '}
+                  <span id="hero-name">{PORTFOLIO.profile.name}</span>
                 </p>
                 <span
                   aria-hidden="true"
@@ -257,6 +259,7 @@ export function HeroSection({
                     animate={{ y: '0%', opacity: 1 }}
                     transition={{
                       duration: shouldReduceMotion ? 0 : 0.56,
+                      delay: heroDelay,
                       ease: EASE_CRISP,
                     }}
                     className="inline-block whitespace-nowrap"
@@ -272,7 +275,7 @@ export function HeroSection({
                     animate={{ y: '0%', opacity: 1 }}
                     transition={{
                       duration: shouldReduceMotion ? 0 : 0.56,
-                      delay: shouldReduceMotion ? 0 : 0.09,
+                      delay: shouldReduceMotion ? 0 : heroDelay + 0.09,
                       ease: EASE_CRISP,
                     }}
                     className="inline-block"
@@ -286,7 +289,7 @@ export function HeroSection({
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
-                          : { ...SPRING_TIGHT, delay: 0.36 }
+                          : { ...SPRING_TIGHT, delay: heroDelay + 0.36 }
                       }
                       className="inline-block text-tier-flagship-text"
                     >

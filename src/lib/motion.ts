@@ -13,6 +13,7 @@ export const DURATIONS = {
   micro: 0.16,
   ui: 0.24,
   reveal: 0.44,
+  heroDelay: 0.32,
   scroll: 0.52,
 } as const;
 
@@ -27,7 +28,7 @@ export const heroContainerVariants: Variants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.06,
-      delayChildren: 0.04,
+      delayChildren: DURATIONS.heroDelay,
     },
   },
 };

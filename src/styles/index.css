@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+.measure-intro :is(header, #home *) {
+  transform: none !important;
+}
+
 @theme {
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;

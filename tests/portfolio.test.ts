@@ -734,8 +734,14 @@ test('Welcome intro delays the portfolio entrance until completion or dismissal'
     'utf8',
   );
   assert.match(mainSource, /<IntroLoader>\s*<App \/>\s*<\/IntroLoader>/);
-  assert.match(loaderSource, /onAnimationComplete=\{dismiss\}/);
-  assert.match(loaderSource, /Welcome[\s\S]*\{PORTFOLIO.profile.name\} Portfolio[\s\S]*Loading/);
+  assert.match(loaderSource, /onAnimationComplete=.*setPhase\('merging'\)/);
+  const heroSource = readFileSync(
+    new URL('../src/components/sections/HeroSection.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(loaderSource, /letters\('Welcome'\)[\s\S]*letters\(PORTFOLIO.profile.name\)[\s\S]*letters\('Portfolio'\)[\s\S]*letters\('Loading'\)/);
+  assert.match(loaderSource, /letterTargets\('#hero-name'\)/);
+  assert.match(heroSource, /id="hero-name">\{PORTFOLIO.profile.name\}/);
   assert.doesNotMatch(loaderSource, /Portfolio · 2026|Full-Stack Developer|Ready\./);
   assert.match(loaderSource, /useReducedMotion\(\)/, 'IntroLoader must skip motion under prefers-reduced-motion');
   assert.match(loaderSource, /Skip Intro/, 'IntroLoader must offer an accessible Skip Intro dismiss control');
