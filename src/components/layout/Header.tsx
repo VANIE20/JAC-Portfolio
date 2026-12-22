@@ -41,7 +41,10 @@ export function Header({
   }, [mobileMenuOpen]);
 
   return (
-    <header
+    <motion.header
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: DURATIONS.reveal, ease: EASE_CRISP }}
       style={{ backgroundColor: 'var(--header-bg)' }}
       className="sticky top-0 z-40 border-b border-border-subtle backdrop-blur-md"
     >
@@ -253,6 +256,6 @@ export function Header({
       </AnimatePresence>
 
       <ScrollProgress />
-    </header>
+    </motion.header>
   );
 }

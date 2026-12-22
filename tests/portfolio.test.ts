@@ -725,12 +725,18 @@ test('Bi-directional ScrollMotion binds continuously to scroll progress and resp
   assert.match(scrollMotionSource, /useReducedMotion\(\)/, 'ScrollMotion must respect useReducedMotion()');
   assert.match(scrollMotionSource, /useScroll\(/, 'ScrollMotion must bind animations continuously to scrollYProgress');
   assert.doesNotMatch(appSource, /ScrollCompass/, 'Floating ScrollCompass pill should stay removed for clean minimalism');
+});
 
+test('Welcome intro delays the portfolio entrance until completion or dismissal', () => {
+  const mainSource = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
   const loaderSource = readFileSync(
     new URL('../src/components/ui/IntroLoader.tsx', import.meta.url),
     'utf8',
   );
-  assert.match(appSource, /<IntroLoader\s*\/>/, 'App must mount IntroLoader');
+  assert.match(mainSource, /<IntroLoader>\s*<App \/>\s*<\/IntroLoader>/);
+  assert.match(loaderSource, /onAnimationComplete=\{dismiss\}/);
+  assert.match(loaderSource, /Welcome[\s\S]*\{PORTFOLIO.profile.name\} Portfolio[\s\S]*Loading/);
+  assert.doesNotMatch(loaderSource, /Portfolio · 2026|Full-Stack Developer|Ready\./);
   assert.match(loaderSource, /useReducedMotion\(\)/, 'IntroLoader must skip motion under prefers-reduced-motion');
   assert.match(loaderSource, /Skip Intro/, 'IntroLoader must offer an accessible Skip Intro dismiss control');
   assert.match(loaderSource, /Escape/, 'IntroLoader must allow Escape key dismissal');

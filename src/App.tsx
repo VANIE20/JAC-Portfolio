@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   NAV_SECTIONS,
   PORTFOLIO,
@@ -22,7 +22,6 @@ import { CertificationModal } from './components/ui/CertificationModal';
 import { AchievementModal } from './components/ui/AchievementModal';
 import { PersonalInfoModal } from './components/ui/PersonalInfoModal';
 import { CommandPalette } from './components/ui/CommandPalette';
-import { IntroLoader } from './components/ui/IntroLoader';
 
 const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
 
@@ -227,6 +226,12 @@ export function App() {
     }
   }, []);
 
+  useLayoutEffect(() => {
+    // The intro delays mounting anchor targets until after the browser's initial scroll.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
     const handleGlobalKeyDown = (event: KeyboardEvent) => {
       if (
@@ -259,7 +264,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-text-primary">
-      <IntroLoader />
       <Header
         theme={theme}
         previewMode={previewMode}
