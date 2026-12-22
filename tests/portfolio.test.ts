@@ -780,4 +780,12 @@ test('Finalized portfolio locks placeholders hidden, removes preview toggle, and
   assert.doesNotMatch(portraitSource, /identity-card\.svg/, 'ProfilePortrait Personal Info badge must omit the ID card icon');
   assert.doesNotMatch(heroSource, /identity-card\.svg/, 'HeroSection mobile Personal Info button must omit the ID card icon');
   assert.match(portraitSource, /\/profile-icons\/ph\.svg/, 'ProfilePortrait Country badge must retain the Philippine flag');
+
+  const footerSource = readFileSync(new URL('../src/components/layout/Footer.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(
+    footerSource,
+    /Built with React|Ctrl\+K to navigate/,
+    'Footer must omit the built-with credit and Ctrl+K hint while keeping the Top button',
+  );
+  assert.match(footerSource, /<span>Top<\/span>/, 'Footer must retain the Top button');
 });
