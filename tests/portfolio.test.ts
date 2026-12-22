@@ -6,6 +6,7 @@ import {
   resolveInitialTheme,
 } from '../src/lib/theme.ts';
 import {
+  NAV_SECTIONS,
   PORTFOLIO,
   PROJECT_CATEGORIES,
   TECH_CATEGORIES,
@@ -791,6 +792,17 @@ test('Finalized portfolio locks placeholders hidden, removes preview toggle, and
     'Footer must omit the built-with credit and Ctrl+K hint while keeping the Top button',
   );
   assert.match(footerSource, /<span>Top<\/span>/, 'Footer must retain the Top button');
+
+  assert.deepEqual(
+    NAV_SECTIONS.map((s) => s.id),
+    ['home', 'about', 'experience', 'certifications', 'projects', 'contributions', 'contacts'],
+    'NAV_SECTIONS must place Projects before Contributions and keep Contacts last',
+  );
+  assert.ok(
+    appSource.indexOf('<ProjectsSection') < appSource.indexOf('<ContributionsSection') &&
+      appSource.indexOf('<ContributionsSection') < appSource.indexOf('<ContactSection'),
+    'App must render Contributions directly after Projects and before Contacts',
+  );
 });
 
 test('All local portfolio media assets exist on disk as optimized WebP/SVG and use smart loading + cache headers', () => {

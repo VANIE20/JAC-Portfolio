@@ -297,8 +297,8 @@ export const NAV_SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'certifications', label: 'Certifications' },
-  { id: 'contributions', label: 'Contributions' },
   { id: 'projects', label: 'Projects' },
+  { id: 'contributions', label: 'Contributions' },
   { id: 'contacts', label: 'Contacts' },
 ] as const;
 
