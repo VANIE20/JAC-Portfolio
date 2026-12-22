@@ -276,8 +276,6 @@ export function App() {
       <main id="main-content">
         <HeroSection
           previewMode={previewMode}
-          copyStatus={copyStatus}
-          onCopyEmail={handleCopyEmail}
           onOpenPersonalInfo={handleOpenPersonalInfo}
         />
 

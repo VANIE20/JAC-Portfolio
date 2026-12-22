@@ -9,14 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 import {
   DURATIONS,
@@ -30,8 +23,6 @@ import { SocialIcon } from '../ui/SocialIcon';
 
 interface HeroSectionProps {
   previewMode: boolean;
-  copyStatus: 'idle' | 'copied' | 'error';
-  onCopyEmail: () => void;
   onOpenPersonalInfo: (trigger: HTMLElement | null) => void;
 }
 
@@ -46,8 +37,6 @@ const FACT_TARGETS = ['#about', '#about', '#contacts'] as const;
 
 export function HeroSection({
   previewMode,
-  copyStatus,
-  onCopyEmail,
   onOpenPersonalInfo,
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -122,8 +111,6 @@ export function HeroSection({
     ctaYRaw.set(0);
   };
 
-  const hidePlaceholderEmail =
-    previewMode && PORTFOLIO.profile.emailIsPlaceholder;
   const visibleSocials = previewMode
     ? PORTFOLIO.profile.socials.filter((social) => !social.isPlaceholder)
     : PORTFOLIO.profile.socials;
@@ -334,77 +321,7 @@ export function HeroSection({
                 <img src="/profile-icons/identity-card.svg" alt="" className="size-6 -translate-y-1" />
                 <span>Personal Info</span>
               </button>
-
-              <a
-                href="#contacts"
-                className="group/link inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 opacity-60 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5 group-hover/link:opacity-100 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-              </a>
-
-              {!hidePlaceholderEmail && (
-                <button
-                  type="button"
-                  onClick={onCopyEmail}
-                  className="inline-flex min-h-[44px] items-center gap-2 px-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
-                >
-                  <AnimatePresence mode="wait" initial={false}>
-                    {copyStatus === 'copied' ? (
-                      <motion.span
-                        key="copied"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{
-                          duration: DURATIONS.micro,
-                          ease: EASE_CRISP,
-                        }}
-                        className="inline-flex items-center gap-1.5 text-tier-live-tint-ink"
-                      >
-                        <Check className="h-4 w-4" aria-hidden="true" />
-                        <span>Copied!</span>
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key="copy"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{
-                          duration: DURATIONS.micro,
-                          ease: EASE_CRISP,
-                        }}
-                        className="inline-flex items-center gap-1.5"
-                      >
-                        <Copy
-                          className="h-4 w-4 text-text-muted"
-                          aria-hidden="true"
-                        />
-                        <span>Copy Email</span>
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </button>
-              )}
             </motion.div>
-
-            <div className="sr-only" aria-live="polite">
-              {copyStatus === 'copied'
-                ? 'Email address copied to clipboard.'
-                : copyStatus === 'error'
-                  ? 'Clipboard blocked. Copy the email manually from the contacts section.'
-                  : ''}
-            </div>
-
-            {!hidePlaceholderEmail && copyStatus === 'error' && (
-              <p className="rounded-lg border border-tier-error-border/40 bg-tier-error-tint px-3 py-1.5 font-mono text-[13px] text-tier-error-ink">
-                Clipboard blocked — copy manually: {PORTFOLIO.profile.email}
-              </p>
-            )}
 
             <motion.dl
               variants={heroItemVariants}

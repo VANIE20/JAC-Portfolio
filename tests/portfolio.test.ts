@@ -587,11 +587,10 @@ test('Recruiter Preview Mode hides placeholder email, mailto, and social destina
     'ContactSection must render the recruiter-safe channels notice when no public socials are available',
   );
 
-  // HeroSection must gate Copy Email behind !(previewMode && PORTFOLIO.profile.emailIsPlaceholder)
-  assert.match(
+  assert.doesNotMatch(
     heroSource,
-    /previewMode\s*&&\s*PORTFOLIO\.profile\.emailIsPlaceholder/,
-    'HeroSection must hide Copy Email when previewMode && PORTFOLIO.profile.emailIsPlaceholder',
+    /Get in Touch|Copy Email|onCopyEmail|PORTFOLIO\.profile\.email/,
+    'Hero should omit the secondary contact actions in both modes',
   );
 
   // CommandPalette must omit Copy Contact Email when previewMode && PORTFOLIO.profile.emailIsPlaceholder
