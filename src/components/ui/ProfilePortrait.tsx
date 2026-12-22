@@ -237,10 +237,10 @@ export function ProfilePortrait({
         </span>
       </motion.button>
 
-      {/* Seamless Borderless Portrait Stage */}
-      <div className="relative z-10 aspect-[24/25] w-full overflow-hidden">
+      {/* Matching insets and padding let the shadow fade outside the photo without resizing it. */}
+      <div className="relative z-10 aspect-[24/25] w-full">
         {activeSrc ? (
-          <>
+          <div className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 mask-x-from-92% mask-t-from-92% mask-b-from-86% px-12 pt-12">
             <motion.div
               initial={
                 shouldReduceMotion
@@ -267,16 +267,7 @@ export function ProfilePortrait({
                 className="h-full w-full object-cover object-top drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
               />
             </motion.div>
-            {/* Subtle bottom-edge floor melt so the portrait blends smoothly into the hero divider */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
-              style={{
-                background:
-                  'linear-gradient(to top, var(--studio-vignette-base) 0%, transparent 100%)',
-              }}
-            />
-          </>
+          </div>
         ) : (
           <div className="relative flex h-full w-full items-end justify-center text-text-primary">
             <svg

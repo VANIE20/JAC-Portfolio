@@ -21,7 +21,6 @@
   --studio-spot-core: rgba(255, 255, 255, 0.14);
   --studio-spot-mid: rgba(255, 255, 255, 0.055);
   --studio-spot-edge: rgba(20, 20, 20, 0);
-  --studio-vignette-base: #141414;
 
   /* Restrained Bright Semantic Tiers (Functional Signals Only) */
   /* Tier 1: Vivid Sky / Cobalt — Flagship, React Primary, Active Nav, Focus */
@@ -86,7 +85,6 @@
   --studio-spot-core: rgba(20, 20, 20, 0.085);
   --studio-spot-mid: rgba(20, 20, 20, 0.03);
   --studio-spot-edge: rgba(247, 247, 245, 0);
-  --studio-vignette-base: #F7F7F5;
 
   /* Restrained Bright Semantic Tiers (Light-Calibrated) */
   --tier-flagship-bg: #1D4ED8;
